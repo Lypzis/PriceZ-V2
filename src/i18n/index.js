@@ -53,6 +53,14 @@ function readStoredLocale () {
 
 const locale = ref(readStoredLocale())
 
+function applyHtmlLang (value) {
+  if (typeof document === "undefined") {
+    return
+  }
+
+  document.documentElement.setAttribute("lang", value)
+}
+
 function persistLocale (value) {
   if (typeof window === "undefined") {
     return
@@ -74,6 +82,7 @@ export function setLocale (value) {
   const normalized = normalizeLocale(value)
   locale.value = normalized
   persistLocale(normalized)
+  applyHtmlLang(normalized)
 }
 
 export function t (key, params = {}) {
@@ -97,5 +106,7 @@ export function useI18nText () {
     tm
   }
 }
+
+applyHtmlLang(locale.value)
 
 export const availableLocales = SUPPORTED_LOCALES
