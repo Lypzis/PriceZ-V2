@@ -1,2 +1,5 @@
-# https://pnpm.io/settings
-shamefullyHoist: true
+packages:
+  - "."
+
+settings:
+  shamefullyHoist: true
