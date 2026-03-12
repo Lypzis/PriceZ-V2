@@ -2,7 +2,7 @@
   <q-page padding>
     <div class="tool-layout q-mx-auto">
       <header class="q-mb-lg">
-        <h1 class="text-h4 q-my-none">{{ props.title }}</h1>
+        <h1 class="text-h4 q-my-none">{{ props.title || t("components.toolLayout.defaultTitle") }}</h1>
         <p
           v-if="props.subtitle"
           class="text-body1 text-grey-7 q-mt-sm"
@@ -24,10 +24,14 @@
 </template>
 
 <script setup>
+import { useI18nText } from "src/i18n"
+
+const { t } = useI18nText()
+
 const props = defineProps({
   title: {
     type: String,
-    default: "Calculator"
+    default: ""
   },
   subtitle: {
     type: String,

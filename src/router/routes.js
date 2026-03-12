@@ -10,6 +10,10 @@ const routes = [
       { path: "terms-of-service", redirect: "/terms" },
       { path: "contact", component: () => import("pages/ContactPage.vue") },
       {
+        path: ":shortcut(ml|shp|amz|etsy|sfy)",
+        component: () => import("pages/calculator/CalculatorPlatformPage.vue")
+      },
+      {
         path: "calculators/:platform",
         component: () => import("pages/calculator/CalculatorPlatformPage.vue")
       },

@@ -4,7 +4,7 @@
     bordered
   >
     <q-card-section>
-      <div class="text-h6">{{ props.title }}</div>
+      <div class="text-h6">{{ props.title || t("components.platformInfo.defaultTitle") }}</div>
       <p
         v-if="props.summary"
         class="text-body2 text-grey-7 q-mt-sm q-mb-none"
@@ -31,10 +31,14 @@
 </template>
 
 <script setup>
+import { useI18nText } from "src/i18n"
+
+const { t } = useI18nText()
+
 const props = defineProps({
   title: {
     type: String,
-    default: "Platform Info"
+    default: ""
   },
   summary: {
     type: String,

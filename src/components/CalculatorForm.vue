@@ -4,12 +4,19 @@
     bordered
   >
     <q-card-section>
-      <div class="text-h6">{{ props.title }}</div>
-      <div
-        v-if="props.description"
-        class="text-body2 text-grey-7 q-mt-xs"
-      >
-        {{ props.description }}
+      <div class="row items-start justify-between q-col-gutter-md">
+        <div class="col">
+          <div class="text-h6">{{ props.title || t("components.calculatorForm.defaultTitle") }}</div>
+          <div
+            v-if="props.description"
+            class="text-body2 text-grey-7 q-mt-xs"
+          >
+            {{ props.description }}
+          </div>
+        </div>
+        <div class="col-auto">
+          <slot name="header-actions" />
+        </div>
       </div>
     </q-card-section>
 
@@ -25,7 +32,7 @@
         <q-btn
           color="primary"
           type="submit"
-          :label="props.submitLabel"
+          :label="props.submitLabel || t('components.calculatorForm.submit')"
           :loading="props.loading"
         />
       </div>
@@ -34,10 +41,14 @@
 </template>
 
 <script setup>
+import { useI18nText } from "src/i18n"
+
+const { t } = useI18nText()
+
 const props = defineProps({
   title: {
     type: String,
-    default: "Calculator Form"
+    default: ""
   },
   description: {
     type: String,
@@ -45,7 +56,7 @@ const props = defineProps({
   },
   submitLabel: {
     type: String,
-    default: "Calculate"
+    default: ""
   },
   loading: {
     type: Boolean,

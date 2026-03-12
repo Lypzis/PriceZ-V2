@@ -4,15 +4,15 @@
     bordered
   >
     <q-card-section>
-      <div class="text-h6">{{ props.title }}</div>
+      <div class="text-h6">{{ props.title || t("components.example.defaultTitle") }}</div>
 
       <div v-if="props.scenario" class="q-mt-sm">
-        <div class="text-subtitle2">Scenario</div>
+        <div class="text-subtitle2">{{ t("components.example.scenario") }}</div>
         <div class="text-body2 text-grey-7">{{ props.scenario }}</div>
       </div>
 
       <div v-if="props.inputs.length" class="q-mt-md">
-        <div class="text-subtitle2 q-mb-xs">Inputs</div>
+        <div class="text-subtitle2 q-mb-xs">{{ t("components.example.inputs") }}</div>
         <ul class="q-my-none">
           <li
             v-for="item in props.inputs"
@@ -25,7 +25,7 @@
       </div>
 
       <div v-if="props.result" class="q-mt-md">
-        <div class="text-subtitle2">Expected Result</div>
+        <div class="text-subtitle2">{{ t("components.example.expectedResult") }}</div>
         <div class="text-body2 text-grey-7">{{ props.result }}</div>
       </div>
 
@@ -35,10 +35,14 @@
 </template>
 
 <script setup>
+import { useI18nText } from "src/i18n"
+
+const { t } = useI18nText()
+
 const props = defineProps({
   title: {
     type: String,
-    default: "Example Calculation"
+    default: ""
   },
   scenario: {
     type: String,

@@ -6,7 +6,7 @@
       </div>
 
       <div class="text-h2" style="opacity:.4">
-        Oops. Nothing here...
+        {{ t("pages.notFound.title") }}
       </div>
 
       <q-btn
@@ -15,7 +15,7 @@
         text-color="blue"
         unelevated
         to="/"
-        label="Go Home"
+        :label="t('pages.notFound.goHome')"
         no-caps
       />
     </div>
@@ -23,5 +23,7 @@
 </template>
 
 <script setup>
-//
+import { useI18nText } from "src/i18n"
+
+const { t } = useI18nText()
 </script>

@@ -1,40 +1,46 @@
 <template>
-  <q-page class="index-page">
+  <q-page>
     <section class="hero-section">
-      <div class="content-wrapper">
-        <p class="text-overline text-primary text-weight-bold q-mb-sm">PriceZ</p>
-        <h1 class="text-h2 text-weight-bold q-my-none">
-          Smart pricing calculators for marketplace sellers
-        </h1>
-        <p class="text-subtitle1 text-grey-8 q-mt-md q-mb-lg">
-          Compare marketplace fees, estimate margins, and choose profitable prices before you publish
-          listings.
-        </p>
-        <div class="row q-gutter-sm">
-          <q-btn
-            color="primary"
-            no-caps
-            label="Start with a calculator"
-            :to="primaryCalculatorLink"
-          />
-          <q-btn
-            outline
-            color="primary"
-            no-caps
-            label="Learn more"
-            to="/about"
-          />
+      <div class="content-wrapper hero-grid">
+        <div>
+          <p class="text-overline text-primary text-weight-bold q-mb-sm">{{ t("home.overline") }}</p>
+          <h1 class="text-h2 text-weight-bold q-my-none">
+            {{ t("home.heroTitle") }}
+          </h1>
+          <p class="text-subtitle1 text-grey-8 q-mt-md q-mb-lg">
+            {{ t("home.heroSubtitle") }}
+          </p>
+          <div class="row q-gutter-sm">
+            <q-btn
+              color="primary"
+              no-caps
+              :label="t('home.startCalculator')"
+              :to="primaryCalculatorLink"
+            />
+            <q-btn
+              outline
+              color="primary"
+              no-caps
+              :label="t('home.learnMore')"
+              to="/about"
+            />
+          </div>
+        </div>
+        <div class="hero-logo-wrap">
+          <img
+            :src="heroLogo"
+            :alt="t('brand.logoAlt')"
+            class="hero-logo"
+          >
         </div>
       </div>
     </section>
 
     <section class="section-block">
       <div class="content-wrapper">
-        <h2 class="text-h4 q-mt-none q-mb-sm">What is PriceZ?</h2>
+        <h2 class="text-h4 q-mt-none q-mb-sm">{{ t("home.whatIsTitle") }}</h2>
         <p class="text-body1 text-grey-8 q-ma-none">
-          PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one
-          interface to estimate platform fees, check gross margin, and plan your selling price for
-          Mercado Livre, Shopee, Amazon, Etsy, and Shopify.
+          {{ t("home.whatIsDescription") }}
         </p>
       </div>
     </section>
@@ -44,9 +50,9 @@
       class="section-block"
     >
       <div class="content-wrapper">
-        <h2 class="text-h4 q-mt-none q-mb-sm">Tools</h2>
+        <h2 class="text-h4 q-mt-none q-mb-sm">{{ t("home.toolsTitle") }}</h2>
         <p class="text-body1 text-grey-8 q-mt-none q-mb-lg">
-          Pick a calculator by platform:
+          {{ t("home.toolsIntro") }}
         </p>
 
         <div class="calculator-grid">
@@ -71,7 +77,7 @@
                 flat
                 color="primary"
                 no-caps
-                label="Open calculator"
+                :label="t('home.openCalculator')"
                 :to="calculator.to"
               />
             </q-card-actions>
@@ -83,7 +89,7 @@
     <section class="section-block">
       <div class="content-wrapper">
         <FAQSection
-          title="FAQ"
+          :title="t('home.faqTitle')"
           :items="faqItems"
         />
       </div>
@@ -96,37 +102,24 @@
 import { computed } from "vue"
 import { useMeta } from "quasar"
 import FAQSection from "src/components/FAQSection.vue"
+import heroLogo from "src/assets/logo.png"
 import { calculators } from "src/data/calculators"
+import { useI18nText } from "src/i18n"
 
-const faqItems = [
-  {
-    question: "What is a marketplace pricing calculator?",
-    answer:
-      "It estimates selling price, fees, and profit margin so you can price products with a target profit."
-  },
-  {
-    question: "Which marketplaces are supported by PriceZ?",
-    answer: "PriceZ currently supports Mercado Livre, Shopee, Amazon, Etsy, and Shopify."
-  },
-  {
-    question: "How do I choose the right selling price?",
-    answer:
-      "Use your product cost, shipping, marketplace fee, and desired profit. PriceZ computes a recommended selling price from these inputs."
-  }
-]
+const { t, tm } = useI18nText()
+
+const faqItems = computed(() => tm("home.faqItems") || [])
 
 useMeta(() => ({
-  title: "PriceZ | Smart pricing calculators for marketplace sellers",
+  title: t("home.meta.title"),
   meta: {
     description: {
       name: "description",
-      content:
-        "PriceZ offers marketplace fee and profit calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify."
+      content: t("home.meta.description")
     },
     keywords: {
       name: "keywords",
-      content:
-        "marketplace calculator, amazon fee calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
+      content: t("home.meta.keywords")
     }
   }
 }))
@@ -134,8 +127,8 @@ useMeta(() => ({
 const calculatorCards = computed(() =>
   calculators.map((calculator) => ({
     slug: calculator.slug,
-    title: calculator.toolName || `${calculator.name} Calculator`,
-    summary: calculator.summary,
+    title: t(`calculators.${calculator.key}.toolName`),
+    summary: t(`calculators.${calculator.key}.summary`),
     to: `/calculators/${calculator.slug}`
   }))
 )
@@ -144,10 +137,6 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || "/"
 </script>
 
 <style scoped>
-.index-page {
-  background: #f8fafc;
-}
-
 .content-wrapper {
   max-width: 1100px;
   margin: 0 auto;
@@ -156,7 +145,24 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || "/"
 
 .hero-section {
   padding: 56px 0 40px;
-  background: linear-gradient(180deg, #edf3ff 0%, #f8fafc 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-logo {
+  width: min(100%, 320px);
+  height: auto;
+  object-fit: contain;
 }
 
 .section-block {
@@ -182,6 +188,15 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || "/"
 @media (min-width: 1024px) {
   .hero-section {
     padding: 72px 0 52px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+  }
+
+  .hero-logo-wrap {
+    justify-content: flex-end;
   }
 
   .calculator-grid {

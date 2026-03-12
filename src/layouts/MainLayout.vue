@@ -7,7 +7,7 @@
           dense
           round
           icon="menu"
-          aria-label="Menu"
+          :aria-label="t('nav.menu')"
           class="lt-md"
           @click="leftDrawerOpen = !leftDrawerOpen"
         />
@@ -17,7 +17,14 @@
             to="/"
             class="brand-link"
           >
-            Pricez
+            <span class="brand-icon-wrap">
+              <img
+                src="/icons/icon-192.png"
+                :alt="t('brand.iconAlt')"
+                class="brand-icon"
+              >
+            </span>
+            <span>Pricez</span>
           </router-link>
         </q-toolbar-title>
 
@@ -26,7 +33,7 @@
             flat
             dense
             no-caps
-            label="Calculators"
+            :label="t('nav.calculators')"
             auto-close
           >
             <q-list style="min-width: 220px">
@@ -51,6 +58,30 @@
             :to="item.to"
           />
         </div>
+
+        <q-btn-toggle
+          v-model="currentLocale"
+          dense
+          flat
+          no-caps
+          class="q-ml-sm language-toggle"
+          :options="languageOptions"
+          toggle-color="white"
+          color="white"
+          text-color="white"
+        />
+
+        <q-btn
+          flat
+          dense
+          round
+          class="q-ml-sm"
+          :icon="isDarkMode ? 'dark_mode' : 'light_mode'"
+          :aria-label="isDarkMode ? t('theme.enableLight') : t('theme.enableDark')"
+          @click="toggleDarkMode"
+        >
+          <q-tooltip>{{ isDarkMode ? t('theme.darkOn') : t('theme.darkOff') }}</q-tooltip>
+        </q-btn>
       </q-toolbar>
     </q-header>
 
@@ -61,7 +92,7 @@
       class="lt-md"
     >
       <q-list padding>
-        <q-item-label header>Calculators</q-item-label>
+        <q-item-label header>{{ t('nav.calculators') }}</q-item-label>
         <q-item
           v-for="item in calculatorNavItems"
           :key="item.to"
@@ -74,7 +105,7 @@
 
         <q-separator class="q-my-sm" />
 
-        <q-item-label header>Pages</q-item-label>
+        <q-item-label header>{{ t('nav.pages') }}</q-item-label>
         <q-item
           v-for="item in baseNavItems"
           :key="item.to"
@@ -96,25 +127,83 @@
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { computed, onMounted, ref, watch } from "vue"
+import { useQuasar } from "quasar"
 import SiteFooter from "src/components/SiteFooter.vue"
 import { calculators } from "src/data/calculators"
+import { setLocale, useI18nText } from "src/i18n"
 
+const $q = useQuasar()
+const { locale, t } = useI18nText()
 const leftDrawerOpen = ref(false)
+const isDarkMode = computed(() => $q.dark.isActive)
+const currentLocale = computed({
+  get: () => locale.value,
+  set: (value) => setLocale(value)
+})
 
-const baseNavItems = [
-  { label: "About", to: "/about" }
-]
+const languageOptions = computed(() => [
+  { label: t("language.en"), value: "en" },
+  { label: t("language.ptBr"), value: "pt-BR" }
+])
 
-const calculatorNavItems = calculators.map((calculator) => ({
-  label: calculator.name,
-  to: `/calculators/${calculator.slug}`
-}))
+const baseNavItems = computed(() => [
+  { label: t("nav.about"), to: "/about" }
+])
+
+const calculatorNavItems = computed(() =>
+  calculators.map((calculator) => ({
+    label: t(`calculators.${calculator.key}.name`),
+    to: `/calculators/${calculator.slug}`
+  }))
+)
+
+onMounted(() => {
+  const storedPreference = localStorage.getItem("pricez-theme")
+
+  if (storedPreference === "dark") {
+    $q.dark.set(true)
+  } else if (storedPreference === "light") {
+    $q.dark.set(false)
+  }
+})
+
+watch(isDarkMode, (value) => {
+  localStorage.setItem("pricez-theme", value ? "dark" : "light")
+})
+
+function toggleDarkMode () {
+  $q.dark.toggle()
+}
 </script>
 
 <style scoped>
 .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: inherit;
   text-decoration: none;
+}
+
+.brand-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.brand-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: #ffffff;
+  border-radius: 8px;
+}
+
+.language-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
 }
 </style>

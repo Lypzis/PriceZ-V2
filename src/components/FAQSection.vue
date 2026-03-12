@@ -4,7 +4,7 @@
     bordered
   >
     <q-card-section>
-      <div class="text-h6">{{ props.title }}</div>
+      <div class="text-h6">{{ props.title || t("components.faq.defaultTitle") }}</div>
     </q-card-section>
 
     <q-separator />
@@ -28,16 +28,20 @@
       v-else
       class="text-grey-7"
     >
-      No FAQ items yet.
+      {{ t("components.faq.empty") }}
     </q-card-section>
   </q-card>
 </template>
 
 <script setup>
+import { useI18nText } from "src/i18n"
+
+const { t } = useI18nText()
+
 const props = defineProps({
   title: {
     type: String,
-    default: "Frequently Asked Questions"
+    default: ""
   },
   items: {
     type: Array,
