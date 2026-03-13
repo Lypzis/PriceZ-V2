@@ -1,7 +1,7 @@
 {
   "name": "pricez",
   "version": "0.0.1",
-  "description": "A Quasar Project",
+  "description": "Smart pricing calculators for marketplace sellers.",
   "productName": "PriceZ",
   "author": "lypzis",
   "type": "module",
