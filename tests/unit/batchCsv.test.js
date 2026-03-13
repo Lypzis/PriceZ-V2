@@ -2,9 +2,12 @@ import * as XLSX from "xlsx"
 import {
   analyzeBatchCsv,
   analyzeBatchFile,
+  analyzeBatchRows,
+  buildBatchErrorReportRows,
   createBatchResultFile,
   getBatchFileFormat,
-  processBatchRows
+  processBatchRows,
+  suggestBatchHeaderMappings
 } from "src/utils/batchCsv"
 
 const batchHeaders = [
@@ -88,5 +91,70 @@ describe("batchCsv", () => {
     expect(extension).toBe("xlsx")
     expect(resultRows[0]).toContain("recommended_price")
     expect(resultRows[1]).toContain("42.86")
+  })
+
+  it("suggests header mappings for common aliases", () => {
+    const mappings = suggestBatchHeaderMappings(["cost", "freight", "profit", "commission", "processing fee", "ad fee"])
+
+    expect(mappings).toEqual({
+      product_cost: "cost",
+      shipping: "freight",
+      desired_profit: "profit",
+      marketplace_fee_percent: "commission",
+      payment_fee_percent: "processing fee",
+      ads_fee_percent: "ad fee"
+    })
+  })
+
+  it("applies header mappings before validation", () => {
+    const analysis = analyzeBatchRows(
+      [
+        {
+          cost: "20",
+          freight: "6",
+          profit: "10",
+          commission: "16",
+          "processing fee": "0",
+          "ad fee": "0"
+        }
+      ],
+      ["cost", "freight", "profit", "commission", "processing fee", "ad fee"],
+      {
+        headerMappings: {
+          product_cost: "cost",
+          shipping: "freight",
+          desired_profit: "profit",
+          marketplace_fee_percent: "commission",
+          payment_fee_percent: "processing fee",
+          ads_fee_percent: "ad fee"
+        }
+      }
+    )
+
+    expect(analysis.isValid).toBe(true)
+    expect(analysis.rows[0].product_cost).toBe("20")
+    expect(analysis.rows[0].shipping).toBe("6")
+  })
+
+  it("builds error report rows with original source data", () => {
+    const reportRows = buildBatchErrorReportRows(
+      [{ code: "invalid_number", field: "shipping", row: 2 }],
+      [
+        {
+          sku: "ABC-1",
+          shipping: "oops"
+        }
+      ]
+    )
+
+    expect(reportRows).toEqual([
+      {
+        validation_row: 2,
+        validation_field: "shipping",
+        validation_code: "invalid_number",
+        sku: "ABC-1",
+        shipping: "oops"
+      }
+    ])
   })
 })

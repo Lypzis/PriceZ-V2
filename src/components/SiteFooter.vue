@@ -6,6 +6,10 @@
           src="/icons/icon-192.png"
           :alt="t('brand.iconAlt')"
           class="footer-logo"
+          width="18"
+          height="18"
+          loading="lazy"
+          decoding="async"
         >
         <span v-html="t('footer.copyright', { year: currentYear })" />
       </div>

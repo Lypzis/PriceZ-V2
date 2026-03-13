@@ -22,9 +22,12 @@
                 src="/icons/icon-192.png"
                 :alt="t('brand.iconAlt')"
                 class="brand-icon"
+                width="20"
+                height="20"
+                decoding="async"
               >
             </span>
-            <span>Pricez</span>
+            <span class="brand-label">Pricez</span>
           </router-link>
         </q-toolbar-title>
 
@@ -253,5 +256,32 @@ function applyCountryLocale (isBrazil) {
 .language-toggle {
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 8px;
+}
+
+@media (max-width: 599px) {
+  .brand-link {
+    gap: 6px;
+  }
+
+  .brand-label {
+    font-size: 0.95rem;
+  }
+
+  .brand-icon-wrap {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+
+  .brand-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .language-toggle {
+    margin-left: 6px;
+    transform: scale(0.92);
+    transform-origin: right center;
+  }
 }
 </style>

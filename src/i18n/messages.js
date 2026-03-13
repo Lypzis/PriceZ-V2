@@ -171,6 +171,14 @@ export const messages = {
         adsFee: "Ads fee (%)",
         desiredProfit: "Desired profit"
       },
+      preset: {
+        label: "Fee preset",
+        hint: "Choose a starting preset, then adjust if needed.",
+        custom: "Custom",
+        customDescription: "Using your own fee mix instead of a saved platform preset.",
+        customNote: "Manual setup. No preset assumptions are applied.",
+        defaultNote: "Reference preset only. Verify current marketplace fees before pricing."
+      },
       batch: {
         title: "Batch calculator tool",
         description:
@@ -179,6 +187,7 @@ export const messages = {
         dropHint: "Drag a CSV or spreadsheet here or click to upload",
         run: "Run batch calculation",
         downloadSample: "Download sample CSV",
+        downloadErrors: "Download error report",
         download: "Download result file",
         noRows: "No valid rows found in file.",
         unsupported: "Unsupported file format. Please upload a CSV, XLSX, XLS, or ODS file.",
@@ -189,6 +198,13 @@ export const messages = {
         processing: "Processing batch file...",
         validationTitle: "Fix these file issues",
         previewTitle: "File preview",
+        summaryTitle: "File summary",
+        columnsDetected: "Columns detected: {count}",
+        mappedTitle: "Mapped required fields",
+        mappingTitle: "Match your columns",
+        mappingDescription: "If your file uses different column names, map them to the required calculator fields before running.",
+        mappingSelect: "Use column for {field}",
+        mappingApplied: "{field} <- {column}",
         rowsDetected: "{count} rows detected",
         headersOk: "All required columns found.",
         errorEmptyFile: "The uploaded file is empty.",
@@ -197,6 +213,15 @@ export const messages = {
         errorInvalidNumber: "Row {row}: {field} must be a number",
         errorNegative: "Row {row}: {field} cannot be negative",
         errorPercentRange: "Row {row}: {field} must be between 0 and 100",
+        errorDuplicateMapping: "Column mapped more than once: {field}",
+        fieldLabels: {
+          product_cost: "Product cost",
+          shipping: "Shipping",
+          desired_profit: "Desired profit",
+          marketplace_fee_percent: "Marketplace fee (%)",
+          payment_fee_percent: "Payment fee (%)",
+          ads_fee_percent: "Ads fee (%)"
+        },
         expectedHeaders: "Expected calculation headers",
         expectedList: [
           "product_cost = product cost",
@@ -309,6 +334,21 @@ export const messages = {
         name: "Mercado Livre",
         toolName: "Mercado Livre Calculator",
         summary: "Estimate selling fees and margin for Mercado Livre listings.",
+        presets: {
+          classico: "Classico",
+          premium: "Premium",
+          premiumAds: "Premium + Ads"
+        },
+        presetDescriptions: {
+          classico: "Lower marketplace-fee starting point for standard Mercado Livre listings.",
+          premium: "Higher-fee preset for premium exposure and stronger listing placement.",
+          premiumAds: "Premium listing plus an extra ad spend percentage for promoted visibility."
+        },
+        presetNotes: {
+          classico: "Assumes a standard listing plan and excludes category-specific fixed charges.",
+          premium: "Assumes a premium listing plan and excludes any extra fixed charges by price range.",
+          premiumAds: "Adds a simple ad allowance on top of the premium plan as a planning assumption."
+        },
         marketplaceInfo: {
           description:
             "Mercado Livre fees vary by listing type, category, and product price. In Brazil, official help docs indicate different ranges for Classico and Premium listings, plus possible fixed charges depending on product value and category.",
@@ -323,6 +363,21 @@ export const messages = {
         name: "Shopee",
         toolName: "Shopee Calculator",
         summary: "Model Shopee fees, shipping impact, and expected profit.",
+        presets: {
+          standard: "Standard",
+          freeShipping: "Free Shipping Program",
+          adsBoost: "Ads Boost"
+        },
+        presetDescriptions: {
+          standard: "Baseline Shopee commission without extra ad spend.",
+          freeShipping: "Higher-fee preset to reflect free-shipping program participation.",
+          adsBoost: "Standard commission plus a separate ads percentage for campaign spend."
+        },
+        presetNotes: {
+          standard: "Reference starting point for a common Shopee commission setup.",
+          freeShipping: "Assumes participation in a fee-adding program such as free-shipping support.",
+          adsBoost: "Uses a small ad allocation as a planning assumption, not an official rate."
+        },
         marketplaceInfo: {
           description:
             "Shopee fee rules in Brazil change frequently and depend on seller profile and programs (such as free-shipping programs). Typical market references show a base commission model with additional program and per-item charges.",
@@ -339,6 +394,21 @@ export const messages = {
         name: "Amazon",
         toolName: "Amazon Fee Calculator",
         summary: "Preview Amazon marketplace fees before publishing your product.",
+        presets: {
+          electronics: "Electronics",
+          general: "General Category",
+          adsBoost: "General + Ads"
+        },
+        presetDescriptions: {
+          electronics: "Lower referral-fee starting point commonly used for electronics categories.",
+          general: "General referral-fee preset for many standard Amazon categories.",
+          adsBoost: "General category referral fee plus a small advertising budget."
+        },
+        presetNotes: {
+          electronics: "Category rules vary. Use this as a quick planning baseline for electronics.",
+          general: "Assumes a common referral-fee band and excludes storage or fulfillment costs.",
+          adsBoost: "Adds a small ad budget for planning, separate from Amazon category fees."
+        },
         marketplaceInfo: {
           description:
             "Amazon referral fees depend on product category and are charged on total sale price (item price, shipping, and gift wrap when applicable). Many categories use percentage rates with a minimum per-item charge.",
@@ -353,6 +423,18 @@ export const messages = {
         name: "Etsy",
         toolName: "Etsy Fee Calculator",
         summary: "Calculate Etsy transaction and listing costs in advance.",
+        presets: {
+          standard: "Standard",
+          offsiteAds: "Offsite Ads"
+        },
+        presetDescriptions: {
+          standard: "Transaction plus payment-processing fee baseline for typical Etsy orders.",
+          offsiteAds: "Adds an offsite ads percentage on top of the standard Etsy fee mix."
+        },
+        presetNotes: {
+          standard: "Reference mix only and does not include listing renewals or special cases.",
+          offsiteAds: "Assumes offsite ads are active and modeled as a simple extra percentage."
+        },
         marketplaceInfo: {
           description:
             "Etsy charges both listing and transaction fees. Current policy documentation states a listing fee per item and a transaction percentage that also applies to shipping and gift wrapping.",
@@ -367,6 +449,21 @@ export const messages = {
         name: "Shopify",
         toolName: "Shopify Profit Calculator",
         summary: "Understand net profit after payment and operating costs on Shopify.",
+        presets: {
+          basic: "Basic",
+          grow: "Grow",
+          advanced: "Advanced"
+        },
+        presetDescriptions: {
+          basic: "Entry Shopify plan with a higher payment-processing rate.",
+          grow: "Mid-tier Shopify plan with slightly lower card processing.",
+          advanced: "Lower payment-processing preset aligned with higher Shopify plans."
+        },
+        presetNotes: {
+          basic: "Focuses on payment processing only and excludes subscription or app costs.",
+          grow: "Assumes a mid-tier plan with reduced card fees but no extra operating costs.",
+          advanced: "Uses a lower processing rate and still excludes fixed platform overhead."
+        },
         marketplaceInfo: {
           description:
             "Shopify is not a marketplace referral-fee model, but your effective selling cost depends on plan subscription and payment processing setup.",
@@ -551,6 +648,14 @@ export const messages = {
         adsFee: "Taxa de anúncios (%)",
         desiredProfit: "Lucro desejado"
       },
+      preset: {
+        label: "Preset de taxas",
+        hint: "Escolha um preset inicial e ajuste se precisar.",
+        custom: "Personalizado",
+        customDescription: "Usando sua propria combinacao de taxas em vez de um preset salvo da plataforma.",
+        customNote: "Configuracao manual. Nenhuma suposicao de preset esta sendo aplicada.",
+        defaultNote: "Preset de referencia apenas. Verifique as taxas atuais da plataforma antes de precificar."
+      },
       batch: {
         title: "Ferramenta de cálculo em lote",
         description:
@@ -559,6 +664,7 @@ export const messages = {
         dropHint: "Arraste um CSV ou planilha aqui, ou clique para enviar",
         run: "Executar cálculo em lote",
         downloadSample: "Baixar CSV de exemplo",
+        downloadErrors: "Baixar relatório de erros",
         download: "Baixar arquivo de resultado",
         noRows: "Nenhuma linha válida encontrada no arquivo.",
         unsupported: "Formato de arquivo não suportado. Envie um arquivo CSV, XLSX, XLS ou ODS.",
@@ -569,6 +675,13 @@ export const messages = {
         processing: "Processando arquivo em lote...",
         validationTitle: "Corrija estes problemas no arquivo",
         previewTitle: "Prévia do arquivo",
+        summaryTitle: "Resumo do arquivo",
+        columnsDetected: "Colunas detectadas: {count}",
+        mappedTitle: "Campos obrigatórios mapeados",
+        mappingTitle: "Associe suas colunas",
+        mappingDescription: "Se o arquivo usa nomes de coluna diferentes, associe-os aos campos obrigatórios antes de executar.",
+        mappingSelect: "Usar coluna para {field}",
+        mappingApplied: "{field} <- {column}",
         rowsDetected: "{count} linhas detectadas",
         headersOk: "Todos os cabeçalhos obrigatórios foram encontrados.",
         errorEmptyFile: "O arquivo enviado está vazio.",
@@ -577,6 +690,15 @@ export const messages = {
         errorInvalidNumber: "Linha {row}: {field} deve ser um número",
         errorNegative: "Linha {row}: {field} não pode ser negativo",
         errorPercentRange: "Linha {row}: {field} deve estar entre 0 e 100",
+        errorDuplicateMapping: "Coluna mapeada mais de uma vez: {field}",
+        fieldLabels: {
+          product_cost: "Custo do produto",
+          shipping: "Frete",
+          desired_profit: "Lucro desejado",
+          marketplace_fee_percent: "Taxa do marketplace (%)",
+          payment_fee_percent: "Taxa de pagamento (%)",
+          ads_fee_percent: "Taxa de anúncios (%)"
+        },
         expectedHeaders: "Cabeçalhos esperados para cálculo",
         expectedList: [
           "product_cost = preço do produto",
@@ -689,6 +811,21 @@ export const messages = {
         name: "Mercado Livre",
         toolName: "Calculadora Mercado Livre",
         summary: "Estime taxas de venda e margem para anúncios no Mercado Livre.",
+        presets: {
+          classico: "Clássico",
+          premium: "Premium",
+          premiumAds: "Premium + Anúncios"
+        },
+        presetDescriptions: {
+          classico: "Ponto de partida com taxa menor para anúncios padrão do Mercado Livre.",
+          premium: "Preset com taxa maior para exposição premium e melhor posicionamento.",
+          premiumAds: "Anúncio premium com percentual extra de anúncios para mais visibilidade."
+        },
+        presetNotes: {
+          classico: "Supõe um plano de anúncio padrão e não inclui cobranças fixas por categoria.",
+          premium: "Supõe um plano premium e não inclui cobranças fixas extras por faixa de preço.",
+          premiumAds: "Adiciona uma reserva simples para anúncios sobre o plano premium como hipótese."
+        },
         marketplaceInfo: {
           description:
             "As taxas do Mercado Livre variam por tipo de anúncio, categoria e valor do produto. No Brasil, as páginas oficiais indicam faixas diferentes para Clássico e Premium, além de possíveis custos fixos conforme faixa de preço e categoria.",
@@ -703,6 +840,21 @@ export const messages = {
         name: "Shopee",
         toolName: "Calculadora Shopee",
         summary: "Modele taxas da Shopee, impacto do frete e lucro esperado.",
+        presets: {
+          standard: "Padrão",
+          freeShipping: "Programa de Frete Grátis",
+          adsBoost: "Impulso de Anúncios"
+        },
+        presetDescriptions: {
+          standard: "Comissão base da Shopee sem gasto adicional com anúncios.",
+          freeShipping: "Preset com taxa maior para refletir participação no programa de frete grátis.",
+          adsBoost: "Comissão padrão mais um percentual separado para investimento em anúncios."
+        },
+        presetNotes: {
+          standard: "Ponto de partida de referência para uma configuração comum de comissão da Shopee.",
+          freeShipping: "Supõe participação em um programa que adiciona taxa, como frete grátis.",
+          adsBoost: "Usa uma pequena reserva de anúncios como hipótese de planejamento, não taxa oficial."
+        },
         marketplaceInfo: {
           description:
             "As regras de taxa da Shopee no Brasil mudam com frequência e dependem do perfil do vendedor e dos programas ativos (como frete grátis). Referências de mercado indicam comissão base com taxas adicionais de programas e cobranças por item.",
@@ -719,6 +871,21 @@ export const messages = {
         name: "Amazon",
         toolName: "Calculadora de Taxa Amazon",
         summary: "Simule taxas da Amazon antes de publicar seu produto.",
+        presets: {
+          electronics: "Eletrônicos",
+          general: "Categoria Geral",
+          adsBoost: "Geral + Anúncios"
+        },
+        presetDescriptions: {
+          electronics: "Ponto de partida com comissão menor, comum em categorias de eletrônicos.",
+          general: "Preset de comissão geral para várias categorias padrão da Amazon.",
+          adsBoost: "Comissão da categoria geral com um pequeno orçamento de anúncios."
+        },
+        presetNotes: {
+          electronics: "As regras variam por categoria. Use como base rápida para eletrônicos.",
+          general: "Supõe uma faixa comum de comissão e não inclui armazenagem ou fulfillment.",
+          adsBoost: "Adiciona um pequeno orçamento de anúncios separado das taxas da categoria."
+        },
         marketplaceInfo: {
           description:
             "As taxas de comissão da Amazon dependem da categoria e são cobradas sobre o valor total da venda (produto, frete e embrulho quando aplicável). Muitas categorias usam percentual com valor mínimo por item.",
@@ -733,6 +900,18 @@ export const messages = {
         name: "Etsy",
         toolName: "Calculadora Etsy",
         summary: "Calcule custos de listagem e transação no Etsy com antecedência.",
+        presets: {
+          standard: "Padrão",
+          offsiteAds: "Offsite Ads"
+        },
+        presetDescriptions: {
+          standard: "Base de taxa de transação com processamento de pagamento para pedidos comuns do Etsy.",
+          offsiteAds: "Adiciona um percentual de Offsite Ads sobre a combinação padrão de taxas do Etsy."
+        },
+        presetNotes: {
+          standard: "Mistura de referência que não inclui renovações de anúncio nem casos especiais.",
+          offsiteAds: "Supõe Offsite Ads ativo e modelado como um percentual adicional simples."
+        },
         marketplaceInfo: {
           description:
             "O Etsy cobra taxa de listagem e taxa de transação. A política atual indica taxa por anúncio e percentual sobre pedido, incluindo frete e embrulho para presente.",
@@ -747,6 +926,21 @@ export const messages = {
         name: "Shopify",
         toolName: "Calculadora de Lucro Shopify",
         summary: "Entenda o lucro líquido após custos de pagamento e operação no Shopify.",
+        presets: {
+          basic: "Basic",
+          grow: "Grow",
+          advanced: "Advanced"
+        },
+        presetDescriptions: {
+          basic: "Plano inicial do Shopify com taxa maior de processamento.",
+          grow: "Plano intermediário com taxa de cartão um pouco menor.",
+          advanced: "Preset com processamento menor, alinhado aos planos mais altos do Shopify."
+        },
+        presetNotes: {
+          basic: "Foca apenas no processamento de pagamento e não inclui assinatura nem apps.",
+          grow: "Supõe um plano intermediário com menor taxa de cartão, sem outros custos operacionais.",
+          advanced: "Usa uma taxa menor de processamento e ainda exclui custos fixos da plataforma."
+        },
         marketplaceInfo: {
           description:
             "Shopify não usa modelo de comissão de marketplace, mas seu custo efetivo de venda depende do plano e da configuração de pagamentos.",

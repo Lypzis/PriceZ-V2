@@ -60,6 +60,30 @@
           </template>
 
           <div class="column q-gutter-md">
+            <q-select
+              v-if="calculatorPresetOptions.length"
+              v-model="singlePresetSelection"
+              outlined
+              emit-value
+              map-options
+              :label="t('calculator.preset.label')"
+              :hint="t('calculator.preset.hint')"
+              :options="calculatorPresetOptions"
+            />
+            <q-banner
+              v-if="activeSinglePresetDescription"
+              dense
+              rounded
+              class="bg-blue-1 text-primary"
+            >
+              <div>{{ activeSinglePresetDescription }}</div>
+              <div
+                v-if="activeSinglePresetNote"
+                class="text-caption q-mt-xs"
+              >
+                {{ activeSinglePresetNote }}
+              </div>
+            </q-banner>
             <q-input
               v-model.number="formState.productCost"
               type="number"
@@ -147,6 +171,30 @@
           </template>
 
           <div class="column q-gutter-md">
+            <q-select
+              v-if="calculatorPresetOptions.length"
+              v-model="reversePresetSelection"
+              outlined
+              emit-value
+              map-options
+              :label="t('calculator.preset.label')"
+              :hint="t('calculator.preset.hint')"
+              :options="calculatorPresetOptions"
+            />
+            <q-banner
+              v-if="activeReversePresetDescription"
+              dense
+              rounded
+              class="bg-blue-1 text-primary"
+            >
+              <div>{{ activeReversePresetDescription }}</div>
+              <div
+                v-if="activeReversePresetNote"
+                class="text-caption q-mt-xs"
+              >
+                {{ activeReversePresetNote }}
+              </div>
+            </q-banner>
             <q-input
               v-model.number="reverseFormState.salePrice"
               type="number"
@@ -242,6 +290,70 @@
               <div class="text-caption text-grey-7 q-mt-xs">{{ t("calculator.batch.outputNote") }}</div>
             </div>
 
+            <q-card
+              v-if="batchSourceHeaders.length"
+              flat
+              bordered
+              class="batch-summary-card"
+            >
+              <q-card-section class="q-gutter-y-sm">
+                <div class="text-subtitle2">{{ t("calculator.batch.summaryTitle") }}</div>
+                <div class="text-body2 text-grey-7">
+                  {{ t("calculator.batch.columnsDetected", { count: batchSourceHeaders.length }) }}
+                </div>
+                <div class="text-body2 text-grey-7">
+                  {{ t("calculator.batch.rowsDetected", { count: batchRowCount }) }}
+                </div>
+                <div
+                  v-if="batchResolvedMappingEntries.length"
+                  class="q-mt-sm"
+                >
+                  <div class="text-body2 text-weight-medium">{{ t("calculator.batch.mappedTitle") }}</div>
+                  <ul class="q-mt-xs q-mb-none text-body2 text-grey-7">
+                    <li
+                      v-for="entry in batchResolvedMappingEntries"
+                      :key="entry.field"
+                    >
+                      {{ t("calculator.batch.mappingApplied", { field: entry.label, column: entry.source }) }}
+                    </li>
+                  </ul>
+                </div>
+              </q-card-section>
+            </q-card>
+
+            <q-card
+              v-if="batchMappingFields.length"
+              flat
+              bordered
+              class="batch-mapping-card"
+            >
+              <q-card-section>
+                <div class="text-subtitle2">{{ t("calculator.batch.mappingTitle") }}</div>
+                <div class="text-body2 text-grey-7 q-mt-xs">
+                  {{ t("calculator.batch.mappingDescription") }}
+                </div>
+
+                <div class="row q-col-gutter-md q-mt-sm">
+                  <div
+                    v-for="field in batchMappingFields"
+                    :key="field"
+                    class="col-12 col-md-6"
+                  >
+                    <q-select
+                      v-model="batchHeaderMappings[field]"
+                      outlined
+                      dense
+                      clearable
+                      emit-value
+                      map-options
+                      :label="t('calculator.batch.mappingSelect', { field: getBatchFieldLabel(field) })"
+                      :options="buildBatchHeaderOptions(field)"
+                    />
+                  </div>
+                </div>
+              </q-card-section>
+            </q-card>
+
             <q-banner
               v-if="batchValidationErrors.length"
               rounded
@@ -274,6 +386,15 @@
                 class="batch-action-btn"
                 :label="t('calculator.batch.downloadSample')"
                 @click="downloadBatchSample"
+              />
+              <q-btn
+                v-if="canDownloadBatchErrors"
+                outline
+                no-caps
+                color="negative"
+                class="batch-action-btn"
+                :label="t('calculator.batch.downloadErrors')"
+                @click="downloadBatchErrors"
               />
               <q-btn
                 color="primary"
@@ -342,7 +463,7 @@
         />
         <div
           v-if="canShareResult"
-          class="row justify-end q-gutter-sm"
+          class="row justify-end q-gutter-sm q-mt-sm"
         >
           <q-btn
             no-caps
@@ -373,7 +494,7 @@
         />
         <div
           v-if="reverseCanShareResult"
-          class="row justify-end q-gutter-sm"
+          class="row justify-end q-gutter-sm q-mt-sm"
         >
           <q-btn
             no-caps
@@ -506,10 +627,19 @@ import { useSingleCalculator } from "src/composables/useSingleCalculator"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import {
+  applyPresetToState,
+  CUSTOM_PRESET_ID,
+  findMatchingPresetId
+} from "src/utils/calculatorPresets"
+import {
+  REQUIRED_BATCH_HEADERS,
   SUPPORTED_BATCH_FILE_ACCEPT,
   analyzeBatchFile,
+  analyzeBatchRows,
+  buildBatchErrorReportRows,
   createBatchResultFile,
-  processBatchRows
+  processBatchRows,
+  suggestBatchHeaderMappings
 } from "src/utils/batchCsv"
 
 const $q = useQuasar()
@@ -563,7 +693,13 @@ const batchPreviewRows = ref([])
 const batchPreviewHeaders = ref([])
 const batchParsedRows = ref([])
 const batchValidationErrors = ref([])
+const batchValidationErrorItems = ref([])
 const batchOutputFormat = ref("csv")
+const batchSourceRows = ref([])
+const batchSourceHeaders = ref([])
+const batchHeaderMappings = ref({})
+const batchAppliedMappings = ref({})
+const batchInitialErrors = ref([])
 
 const pageTitle = computed(() => calculatorToolName.value || t("calculator.fallbackTitle"))
 const currencyConfig = computed(() => {
@@ -616,8 +752,59 @@ const batchProcessedCount = computed(() => batchProcessedRows.value.length)
 const canDownloadBatchResult = computed(() => batchProcessedRows.value.length > 0)
 const batchExpectedList = computed(() => tm("calculator.batch.expectedList") || [])
 const batchRowCount = computed(() => batchParsedRows.value.length)
-const batchCanRun = computed(() => batchParsedRows.value.length > 0 && batchValidationErrors.value.length === 0)
+const batchCanRun = computed(() => batchParsedRows.value.length > 0 && batchValidationErrorItems.value.length === 0)
 const showBatchPreview = computed(() => batchPreviewRows.value.length > 0 && !$q.screen.lt.sm)
+const batchFieldLabels = computed(() => tm("calculator.batch.fieldLabels") || {})
+const batchMappingFields = computed(() =>
+  REQUIRED_BATCH_HEADERS.filter(
+    (field) => !batchSourceHeaders.value.some((header) => String(header || "").trim().toLowerCase() === field)
+  )
+)
+const batchResolvedMappingEntries = computed(() =>
+  Object.entries(batchAppliedMappings.value).map(([field, source]) => ({
+    field,
+    source,
+    label: getBatchFieldLabel(field)
+  }))
+)
+const batchErrorReportRows = computed(() =>
+  buildBatchErrorReportRows(batchValidationErrorItems.value, batchSourceRows.value).map((row) => ({
+    ...row,
+    validation_field: row.validation_field ? getBatchFieldLabel(row.validation_field) : "",
+    validation_message: formatBatchValidationError({
+      code: row.validation_code,
+      field: row.validation_field,
+      row: row.validation_row || undefined
+    })
+  }))
+)
+const canDownloadBatchErrors = computed(() => batchErrorReportRows.value.length > 0)
+const calculatorPresets = computed(() => calculator.value?.presets || [])
+const calculatorPresetOptions = computed(() => [
+  { label: t("calculator.preset.custom"), value: CUSTOM_PRESET_ID, disable: true },
+  ...calculatorPresets.value.map((preset) => ({
+    label: getPresetLabel(preset.id),
+    value: preset.id
+  }))
+])
+const activeSinglePresetId = computed(() =>
+  findMatchingPresetId(calculatorPresets.value, formState.value, optionalFields.value)
+)
+const activeReversePresetId = computed(() =>
+  findMatchingPresetId(calculatorPresets.value, reverseFormState.value, reverseOptionalFields.value)
+)
+const activeSinglePresetDescription = computed(() => getPresetDescription(activeSinglePresetId.value))
+const activeSinglePresetNote = computed(() => getPresetNote(activeSinglePresetId.value))
+const activeReversePresetDescription = computed(() => getPresetDescription(activeReversePresetId.value))
+const activeReversePresetNote = computed(() => getPresetNote(activeReversePresetId.value))
+const singlePresetSelection = computed({
+  get: () => activeSinglePresetId.value,
+  set: (presetId) => selectSinglePreset(presetId)
+})
+const reversePresetSelection = computed({
+  get: () => activeReversePresetId.value,
+  set: (presetId) => selectReversePreset(presetId)
+})
 const reverseInputs = computed(() => ({
   salePrice: normalizeNumber(reverseFormState.value.salePrice),
   productCost: normalizeNumber(reverseFormState.value.productCost),
@@ -885,11 +1072,27 @@ useMeta(() => ({
 onMounted(() => {
   applySharedQueryState()
   applyReverseQueryState()
+
+  if (!hasSingleSharedQuery()) {
+    restoreStoredPreset("single")
+  }
+
+  if (!hasReverseSharedQuery()) {
+    restoreStoredPreset("reverse")
+  }
 })
 
 watch(batchFile, () => {
   void validateBatchFile()
 })
+
+watch(
+  batchHeaderMappings,
+  () => {
+    updateBatchAnalysis()
+  },
+  { deep: true }
+)
 
 async function handleBatchSubmit () {
   if (batchProcessing.value) {
@@ -1005,6 +1208,40 @@ function handleReverseSubmit () {
   })
 }
 
+function selectSinglePreset (presetId) {
+  if (presetId === CUSTOM_PRESET_ID) {
+    clearStoredPreset("single")
+    return
+  }
+
+  const preset = calculatorPresets.value.find((item) => item.id === presetId)
+  if (!preset) {
+    return
+  }
+
+  const nextState = applyPresetToState(formState.value, optionalFields.value, preset)
+  formState.value = nextState.formState
+  optionalFields.value = nextState.optionalFields
+  persistPreset("single", presetId)
+}
+
+function selectReversePreset (presetId) {
+  if (presetId === CUSTOM_PRESET_ID) {
+    clearStoredPreset("reverse")
+    return
+  }
+
+  const preset = calculatorPresets.value.find((item) => item.id === presetId)
+  if (!preset) {
+    return
+  }
+
+  const nextState = applyPresetToState(reverseFormState.value, reverseOptionalFields.value, preset)
+  reverseFormState.value = nextState.formState
+  reverseOptionalFields.value = nextState.optionalFields
+  persistPreset("reverse", presetId)
+}
+
 async function copyReverseShareLink () {
   try {
     await copyToClipboard(reverseShareLink.value)
@@ -1039,11 +1276,17 @@ async function validateBatchFile () {
   const file = extractFile(batchFile.value)
   batchProcessedRows.value = []
   batchProcessed.value = false
+  batchSourceRows.value = []
+  batchSourceHeaders.value = []
   batchParsedRows.value = []
   batchPreviewRows.value = []
   batchPreviewHeaders.value = []
   batchValidationErrors.value = []
+  batchValidationErrorItems.value = []
   batchOutputFormat.value = "csv"
+  batchHeaderMappings.value = {}
+  batchAppliedMappings.value = {}
+  batchInitialErrors.value = []
 
   if (!file) {
     return
@@ -1053,11 +1296,13 @@ async function validateBatchFile () {
     const analysis = await analyzeBatchFile(file, { previewLimit: 5, maxErrors: 20 })
 
     batchOutputFormat.value = analysis.format || "csv"
-    batchParsedRows.value = analysis.rows
-    batchPreviewRows.value = analysis.previewRows
-    batchPreviewHeaders.value = analysis.headers.slice(0, 8)
-    batchValidationErrors.value = analysis.errors.map(formatBatchValidationError)
+    batchSourceRows.value = analysis.rows
+    batchSourceHeaders.value = analysis.sourceHeaders || analysis.headers
+    batchInitialErrors.value = analysis.rows.length ? [] : analysis.errors
+    batchHeaderMappings.value = suggestBatchHeaderMappings(batchSourceHeaders.value)
+    updateBatchAnalysis()
   } catch {
+    batchValidationErrorItems.value = [{ code: "invalid_file" }]
     batchValidationErrors.value = [t("calculator.batch.invalidCsv")]
   }
 }
@@ -1078,10 +1323,44 @@ function downloadBatchResult () {
   batchFile.value = null
   batchProcessedRows.value = []
   batchProcessed.value = false
+  batchSourceRows.value = []
+  batchSourceHeaders.value = []
   batchParsedRows.value = []
   batchPreviewRows.value = []
   batchPreviewHeaders.value = []
   batchValidationErrors.value = []
+  batchValidationErrorItems.value = []
+  batchHeaderMappings.value = {}
+  batchAppliedMappings.value = {}
+  batchInitialErrors.value = []
+}
+
+function downloadBatchErrors () {
+  if (!canDownloadBatchErrors.value) {
+    return
+  }
+
+  const { blob, extension } = createBatchResultFile(batchErrorReportRows.value, batchOutputFormat.value)
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = url
+  link.download = `${calculator.value?.slug || "calculator"}-batch-errors.${extension}`
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+function restoreStoredPreset (mode) {
+  const storedPresetId = readStoredPreset(mode)
+  if (!storedPresetId) {
+    return
+  }
+
+  if (mode === "single") {
+    selectSinglePreset(storedPresetId)
+    return
+  }
+
+  selectReversePreset(storedPresetId)
 }
 
 function downloadBatchSample () {
@@ -1099,6 +1378,84 @@ function extractFile (value) {
   return Array.isArray(value) ? value[0] || null : value
 }
 
+function hasSingleSharedQuery () {
+  return ["cost", "profit", "fee", "ship", "shipping", "pfee", "paymentFee", "afee", "adsFee"]
+    .some((key) => Object.prototype.hasOwnProperty.call(route.query, key))
+}
+
+function hasReverseSharedQuery () {
+  return String(route.query.mode || "").toLowerCase() === "reverse"
+}
+
+function getPresetLabel (presetId) {
+  if (!calculator.value) {
+    return presetId
+  }
+
+  return t(`calculators.${calculator.value.key}.presets.${presetId}`)
+}
+
+function getPresetDescription (presetId) {
+  if (!calculator.value || presetId === CUSTOM_PRESET_ID) {
+    return t("calculator.preset.customDescription")
+  }
+
+  const value = tm(`calculators.${calculator.value.key}.presetDescriptions.${presetId}`)
+  return typeof value === "string" ? value : ""
+}
+
+function getPresetNote (presetId) {
+  if (!calculator.value || presetId === CUSTOM_PRESET_ID) {
+    return t("calculator.preset.customNote")
+  }
+
+  const value = tm(`calculators.${calculator.value.key}.presetNotes.${presetId}`)
+  return typeof value === "string" ? value : t("calculator.preset.defaultNote")
+}
+
+function getPresetStorageKey (mode) {
+  if (!calculator.value) {
+    return ""
+  }
+
+  return `pricez-preset:${calculator.value.slug}:${mode}`
+}
+
+function readStoredPreset (mode) {
+  if (typeof window === "undefined") {
+    return ""
+  }
+
+  const key = getPresetStorageKey(mode)
+  return key ? window.localStorage.getItem(key) || "" : ""
+}
+
+function persistPreset (mode, presetId) {
+  if (typeof window === "undefined") {
+    return
+  }
+
+  const key = getPresetStorageKey(mode)
+  if (!key) {
+    return
+  }
+
+  window.localStorage.setItem(key, presetId)
+}
+
+function clearStoredPreset (mode) {
+  if (typeof window === "undefined") {
+    return
+  }
+
+  const key = getPresetStorageKey(mode)
+  if (!key) {
+    return
+  }
+
+  window.localStorage.removeItem(key)
+}
+
 function formatBatchValidationError (error) {
   if (!error || !error.code) {
     return t("calculator.batch.invalidCsv")
@@ -1107,26 +1464,78 @@ function formatBatchValidationError (error) {
   if (error.code === "empty_file") {
     return t("calculator.batch.errorEmptyFile")
   }
+  if (error.code === "invalid_file") {
+    return t("calculator.batch.invalidCsv")
+  }
   if (error.code === "unsupported_file") {
     return t("calculator.batch.unsupported")
   }
+  if (error.code === "duplicate_mapping") {
+    return t("calculator.batch.errorDuplicateMapping", { field: error.field })
+  }
   if (error.code === "missing_header") {
-    return t("calculator.batch.errorMissingHeader", { field: error.field })
+    return t("calculator.batch.errorMissingHeader", { field: getBatchFieldLabel(error.field) })
   }
   if (error.code === "required") {
-    return t("calculator.batch.errorRequired", { row: error.row, field: error.field })
+    return t("calculator.batch.errorRequired", { row: error.row, field: getBatchFieldLabel(error.field) })
   }
   if (error.code === "invalid_number") {
-    return t("calculator.batch.errorInvalidNumber", { row: error.row, field: error.field })
+    return t("calculator.batch.errorInvalidNumber", { row: error.row, field: getBatchFieldLabel(error.field) })
   }
   if (error.code === "negative") {
-    return t("calculator.batch.errorNegative", { row: error.row, field: error.field })
+    return t("calculator.batch.errorNegative", { row: error.row, field: getBatchFieldLabel(error.field) })
   }
   if (error.code === "percent_range") {
-    return t("calculator.batch.errorPercentRange", { row: error.row, field: error.field })
+    return t("calculator.batch.errorPercentRange", { row: error.row, field: getBatchFieldLabel(error.field) })
   }
 
   return t("calculator.batch.invalidCsv")
+}
+
+function updateBatchAnalysis () {
+  if (!batchSourceHeaders.value.length && !batchSourceRows.value.length) {
+    batchParsedRows.value = []
+    batchPreviewRows.value = []
+    batchPreviewHeaders.value = []
+    batchValidationErrorItems.value = [...batchInitialErrors.value]
+    batchValidationErrors.value = batchInitialErrors.value.map(formatBatchValidationError)
+    batchAppliedMappings.value = {}
+    return
+  }
+
+  const analysis = analyzeBatchRows(batchSourceRows.value, batchSourceHeaders.value, {
+    previewLimit: 5,
+    maxErrors: 20,
+    initialErrors: batchInitialErrors.value,
+    headerMappings: batchHeaderMappings.value
+  })
+
+  batchParsedRows.value = analysis.rows
+  batchPreviewRows.value = analysis.previewRows
+  batchPreviewHeaders.value = analysis.headers.slice(0, 8)
+  batchValidationErrorItems.value = analysis.errors
+  batchValidationErrors.value = analysis.errors.map(formatBatchValidationError)
+  batchAppliedMappings.value = analysis.appliedMappings
+}
+
+function buildBatchHeaderOptions (field) {
+  const currentValue = batchHeaderMappings.value[field]
+  const selectedElsewhere = new Set(
+    Object.entries(batchHeaderMappings.value)
+      .filter(([currentField, value]) => currentField !== field && value)
+      .map(([, value]) => value)
+  )
+
+  return batchSourceHeaders.value
+    .filter((header) => header === currentValue || !selectedElsewhere.has(header))
+    .map((header) => ({
+      label: header,
+      value: header
+    }))
+}
+
+function getBatchFieldLabel (field) {
+  return batchFieldLabels.value[field] || field
 }
 
 function applyReverseQueryState () {
@@ -1256,6 +1665,8 @@ function createInitialOptionalFields () {
   overflow-x: hidden;
 }
 
+.batch-summary-card,
+.batch-mapping-card,
 .batch-preview {
   min-width: 0;
 }

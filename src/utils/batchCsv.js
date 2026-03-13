@@ -12,6 +12,15 @@ export const REQUIRED_BATCH_HEADERS = [
 
 export const SUPPORTED_BATCH_FILE_ACCEPT = ".csv,.xlsx,.xls,.ods"
 
+const BATCH_HEADER_ALIASES = {
+  product_cost: ["cost", "product cost", "unit cost", "cost price", "custo", "custo produto", "custo do produto"],
+  shipping: ["freight", "shipping cost", "shipping value", "frete", "valor frete"],
+  desired_profit: ["profit", "target profit", "profit target", "lucro", "lucro desejado"],
+  marketplace_fee_percent: ["marketplace fee", "marketplace_fee", "commission", "comissao", "comissão", "fee percent"],
+  payment_fee_percent: ["payment fee", "payment_fee", "processing fee", "transaction fee", "taxa pagamento"],
+  ads_fee_percent: ["ads fee", "ad fee", "advertising fee", "ads percent", "taxa anuncios", "taxa anúncios"]
+}
+
 const BATCH_FORMATS = {
   csv: {
     extension: "csv",
@@ -43,11 +52,91 @@ export function processBatchCsv (content) {
 export async function analyzeBatchFile (file, options = {}) {
   const format = getBatchFileFormat(file?.name)
   if (!format) {
-    return createBatchAnalysisResult([], [{ code: "unsupported_file" }], options, null)
+    return createBatchAnalysisResult([], [{ code: "unsupported_file" }], options, null, {})
   }
 
   const records = await readBatchRecords(file, format)
-  return createBatchAnalysisResult(records, [], options, format)
+  return createBatchAnalysisResult(records, [], options, format, {})
+}
+
+export function analyzeBatchRows (sourceRows, sourceHeaders, options = {}) {
+  const maxErrors = Number(options.maxErrors ?? 50)
+  const previewLimit = Number(options.previewLimit ?? 10)
+  const initialErrors = [...(options.initialErrors || [])]
+  const appliedMappings = normalizeHeaderMappings(options.headerMappings || {}, sourceHeaders)
+  const duplicateMappingSources = findDuplicateMappingSources(appliedMappings)
+  const errors = [
+    ...initialErrors,
+    ...duplicateMappingSources.map((source) => ({ code: "duplicate_mapping", field: source }))
+  ]
+
+  const resolvedRows = (sourceRows || []).map((rowObject) => applyHeaderMappings(rowObject, appliedMappings))
+  const headers = buildResolvedHeaders(sourceHeaders, appliedMappings)
+  const normalizedHeaders = headers.map((header) => normalizeHeader(header))
+  const missingHeaders = REQUIRED_BATCH_HEADERS.filter((requiredHeader) => !normalizedHeaders.includes(requiredHeader))
+
+  missingHeaders.forEach((header) => {
+    errors.push({ code: "missing_header", field: header })
+  })
+
+  if (!missingHeaders.length && !duplicateMappingSources.length) {
+    resolvedRows.forEach((rowObject, rowIndex) => {
+      const rowNumber = rowIndex + 2
+      validateRowValues(rowObject, rowNumber, errors, maxErrors)
+    })
+  }
+
+  return {
+    isValid: errors.length === 0,
+    headers,
+    sourceHeaders: sourceHeaders || [],
+    previewRows: resolvedRows.slice(0, previewLimit),
+    rows: resolvedRows,
+    rowCount: resolvedRows.length,
+    missingHeaders,
+    errors,
+    appliedMappings
+  }
+}
+
+export function suggestBatchHeaderMappings (headers) {
+  const availableHeaders = Array.isArray(headers) ? headers : []
+  const normalizedHeaders = new Map(
+    availableHeaders.map((header) => [normalizeLooseHeader(header), String(header || "").trim()])
+  )
+  const mappings = {}
+
+  REQUIRED_BATCH_HEADERS.forEach((requiredHeader) => {
+    const alreadyPresent = availableHeaders.some((header) => normalizeHeader(header) === requiredHeader)
+    if (alreadyPresent) {
+      return
+    }
+
+    const candidates = [requiredHeader, ...(BATCH_HEADER_ALIASES[requiredHeader] || [])]
+    const match = candidates
+      .map((candidate) => normalizedHeaders.get(normalizeLooseHeader(candidate)))
+      .find(Boolean)
+
+    if (match) {
+      mappings[requiredHeader] = match
+    }
+  })
+
+  return mappings
+}
+
+export function buildBatchErrorReportRows (errors, sourceRows = []) {
+  return (errors || []).map((error) => {
+    const rowNumber = Number(error?.row)
+    const sourceRow = Number.isFinite(rowNumber) && rowNumber >= 2 ? sourceRows[rowNumber - 2] || {} : {}
+
+    return {
+      validation_row: Number.isFinite(rowNumber) ? rowNumber : "",
+      validation_field: error?.field ?? "",
+      validation_code: error?.code ?? "unknown",
+      ...sourceRow
+    }
+  })
 }
 
 export function processBatchRows (rows) {
@@ -158,11 +247,8 @@ async function readBatchRecords (file, format) {
   })
 }
 
-function createBatchAnalysisResult (records, initialErrors, options, format) {
-  const maxErrors = Number(options.maxErrors ?? 50)
-  const previewLimit = Number(options.previewLimit ?? 10)
+function createBatchAnalysisResult (records, initialErrors, options, format, headerMappings) {
   const rows = normalizeRecords(records)
-  const errors = [...initialErrors]
 
   if (!rows.length) {
     return {
@@ -173,36 +259,23 @@ function createBatchAnalysisResult (records, initialErrors, options, format) {
       rows: [],
       rowCount: 0,
       missingHeaders: [],
-      errors: errors.length ? errors : [{ code: "empty_file" }]
+      errors: initialErrors.length ? initialErrors : [{ code: "empty_file" }],
+      appliedMappings: {}
     }
   }
 
-  const headers = rows[0].map((header) => String(header || "").trim())
-  const normalizedHeaders = headers.map((header) => normalizeHeader(header))
+  const sourceHeaders = rows[0].map((header) => String(header || "").trim())
   const dataRows = rows.slice(1).filter((row) => row.some((cell) => String(cell || "").trim() !== ""))
-  const rowObjects = dataRows.map((cells) => rowToObject(headers, cells))
-  const missingHeaders = REQUIRED_BATCH_HEADERS.filter((requiredHeader) => !normalizedHeaders.includes(requiredHeader))
-
-  missingHeaders.forEach((header) => {
-    errors.push({ code: "missing_header", field: header })
+  const rowObjects = dataRows.map((cells) => rowToObject(sourceHeaders, cells))
+  const analysis = analyzeBatchRows(rowObjects, sourceHeaders, {
+    ...options,
+    initialErrors,
+    headerMappings
   })
 
-  if (!missingHeaders.length) {
-    rowObjects.forEach((rowObject, rowIndex) => {
-      const rowNumber = rowIndex + 2
-      validateRowValues(rowObject, rowNumber, errors, maxErrors)
-    })
-  }
-
   return {
-    isValid: errors.length === 0,
-    format,
-    headers,
-    previewRows: rowObjects.slice(0, previewLimit),
-    rows: rowObjects,
-    rowCount: rowObjects.length,
-    missingHeaders,
-    errors
+    ...analysis,
+    format
   }
 }
 
@@ -250,6 +323,57 @@ function rowToObject (headers, cells) {
 
 function normalizeHeader (header) {
   return String(header || "").trim().toLowerCase()
+}
+
+function normalizeLooseHeader (header) {
+  return normalizeHeader(header).replace(/[^a-z0-9]+/g, "")
+}
+
+function normalizeHeaderMappings (headerMappings, sourceHeaders) {
+  const sourceHeaderSet = new Set((sourceHeaders || []).map((header) => String(header || "").trim()))
+  return Object.entries(headerMappings || {}).reduce((result, [target, source]) => {
+    const normalizedTarget = normalizeHeader(target)
+    const normalizedSource = String(source || "").trim()
+    if (!normalizedTarget || !normalizedSource || !sourceHeaderSet.has(normalizedSource)) {
+      return result
+    }
+
+    result[normalizedTarget] = normalizedSource
+    return result
+  }, {})
+}
+
+function findDuplicateMappingSources (headerMappings) {
+  const counts = Object.values(headerMappings || {}).reduce((result, source) => {
+    result[source] = (result[source] || 0) + 1
+    return result
+  }, {})
+
+  return Object.entries(counts)
+    .filter(([, count]) => count > 1)
+    .map(([source]) => source)
+}
+
+function applyHeaderMappings (rowObject, headerMappings) {
+  const nextRow = { ...rowObject }
+
+  Object.entries(headerMappings || {}).forEach(([target, source]) => {
+    const mappedValue = getRowValue(rowObject, source)
+    if (mappedValue !== undefined && !(target in nextRow)) {
+      nextRow[target] = mappedValue
+    }
+  })
+
+  return nextRow
+}
+
+function buildResolvedHeaders (sourceHeaders, headerMappings) {
+  return Array.from(
+    new Set([
+      ...REQUIRED_BATCH_HEADERS.filter((field) => field in (headerMappings || {})),
+      ...(sourceHeaders || [])
+    ])
+  )
 }
 
 function validateRowValues (rowObject, rowNumber, errors, maxErrors) {

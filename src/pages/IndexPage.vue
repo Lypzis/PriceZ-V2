@@ -27,11 +27,27 @@
           </div>
         </div>
         <div class="hero-logo-wrap">
-          <img
-            :src="heroLogo"
-            :alt="t('brand.logoAlt')"
-            class="hero-logo"
-          >
+          <picture>
+            <source
+              :srcset="`${heroLogo320Webp} 320w, ${heroLogo640Webp} 640w`"
+              sizes="(max-width: 699px) 220px, 320px"
+              type="image/webp"
+            >
+            <source
+              :srcset="`${heroLogo320Png} 320w, ${heroLogo640Png} 640w`"
+              sizes="(max-width: 699px) 220px, 320px"
+              type="image/png"
+            >
+            <img
+              :src="heroLogo640Png"
+              :alt="t('brand.logoAlt')"
+              class="hero-logo"
+              width="640"
+              height="640"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </picture>
         </div>
       </div>
     </section>
@@ -102,7 +118,10 @@
 import { computed } from "vue"
 import { useMeta } from "quasar"
 import FAQSection from "src/components/FAQSection.vue"
-import heroLogo from "src/assets/logo.png"
+import heroLogo320Png from "src/assets/logo-320.png"
+import heroLogo640Png from "src/assets/logo-640.png"
+import heroLogo320Webp from "src/assets/logo-320.webp"
+import heroLogo640Webp from "src/assets/logo-640.webp"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 
@@ -120,6 +139,15 @@ useMeta(() => ({
     keywords: {
       name: "keywords",
       content: t("home.meta.keywords")
+    }
+  },
+  link: {
+    heroImage: {
+      rel: "preload",
+      as: "image",
+      href: heroLogo640Webp,
+      imagesrcset: `${heroLogo320Webp} 320w, ${heroLogo640Webp} 640w`,
+      imagesizes: "(max-width: 699px) 220px, 320px"
     }
   }
 }))
@@ -160,8 +188,9 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || "/"
 }
 
 .hero-logo {
-  width: min(100%, 320px);
+  width: min(100%, 220px);
   height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
 }
 
@@ -197,6 +226,10 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || "/"
 
   .hero-logo-wrap {
     justify-content: flex-end;
+  }
+
+  .hero-logo {
+    width: min(100%, 320px);
   }
 
   .calculator-grid {
