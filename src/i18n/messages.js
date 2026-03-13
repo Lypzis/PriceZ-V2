@@ -238,6 +238,9 @@ export const messages = {
       },
       notify: {
         done: "Done!",
+        requiredField: "Please fill in: {field}",
+        invalidNumberField: "{field} must be a valid non-negative number",
+        totalFeeTooHigh: "Total fee percentage must be less than 100%",
         linkCopied: "Link copied!",
         resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
@@ -562,6 +565,9 @@ export const messages = {
       },
       notify: {
         done: "Concluído!",
+        requiredField: "Preencha o campo: {field}",
+        invalidNumberField: "{field} deve ser um número válido e não negativo",
+        totalFeeTooHigh: "A soma das taxas deve ser menor que 100%",
         linkCopied: "Link copiado!",
         resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",

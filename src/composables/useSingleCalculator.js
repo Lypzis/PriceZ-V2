@@ -174,6 +174,16 @@ export function useSingleCalculator ({
   )
 
   function handleSubmit () {
+    const validationError = getSingleValidationError()
+    if (validationError) {
+      submitted.value = false
+      notify({
+        type: "negative",
+        message: validationError
+      })
+      return
+    }
+
     submitted.value = true
     notify({
       type: "positive",
@@ -274,6 +284,62 @@ export function useSingleCalculator ({
     return `${number.toFixed(2)}%`
   }
 
+  function getSingleValidationError () {
+    const requiredFields = [
+      {
+        enabled: true,
+        value: formState.value.productCost,
+        label: t("calculator.form.productCost")
+      },
+      {
+        enabled: optionalFields.value.shipping,
+        value: formState.value.shipping,
+        label: t("calculator.form.shipping")
+      },
+      {
+        enabled: true,
+        value: formState.value.feePercent,
+        label: t("calculator.form.marketplaceFee")
+      },
+      {
+        enabled: optionalFields.value.paymentFee,
+        value: formState.value.paymentFeePercent,
+        label: t("calculator.form.paymentFee")
+      },
+      {
+        enabled: optionalFields.value.adsFee,
+        value: formState.value.adsFeePercent,
+        label: t("calculator.form.adsFee")
+      },
+      {
+        enabled: true,
+        value: formState.value.desiredProfit,
+        label: t("calculator.form.desiredProfit")
+      }
+    ]
+
+    const missingField = requiredFields.find(({ enabled, value }) => enabled && isBlank(value))
+    if (missingField) {
+      return t("calculator.notify.requiredField", { field: missingField.label })
+    }
+
+    const invalidField = requiredFields.find(({ enabled, value }) => enabled && !isValidNonNegativeNumber(value))
+    if (invalidField) {
+      return t("calculator.notify.invalidNumberField", { field: invalidField.label })
+    }
+
+    const totalFeePercent =
+      normalizeNumber(formState.value.feePercent) +
+      (optionalFields.value.paymentFee ? normalizeNumber(formState.value.paymentFeePercent) : 0) +
+      (optionalFields.value.adsFee ? normalizeNumber(formState.value.adsFeePercent) : 0)
+
+    if (totalFeePercent >= 100) {
+      return t("calculator.notify.totalFeeTooHigh")
+    }
+
+    return ""
+  }
+
   return {
     formState,
     optionalFields,
@@ -296,6 +362,15 @@ function normalizeNumber (value) {
   }
 
   return parsed
+}
+
+function isBlank (value) {
+  return value === null || value === undefined || String(value).trim() === ""
+}
+
+function isValidNonNegativeNumber (value) {
+  const parsed = Number(value)
+  return !Number.isNaN(parsed) && parsed >= 0
 }
 
 function getToneFromSign (value) {
