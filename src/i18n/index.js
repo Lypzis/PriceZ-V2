@@ -45,10 +45,12 @@ function resolveMessage (key) {
   return getPathValue(messages[DEFAULT_LOCALE], key)
 }
 
-export function setLocale (value) {
+export function setLocale (value, { persist = true } = {}) {
   const normalized = normalizeLocale(value)
   locale.value = normalized
-  persistLocale(normalized)
+  if (persist) {
+    persistLocale(normalized)
+  }
   applyHtmlLang(normalized)
 }
 

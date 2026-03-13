@@ -231,7 +231,7 @@ const calculatorNavItems = computed(() =>
 )
 
 onMounted(() => {
-  setLocale(routeLocale.value)
+  setLocale(routeLocale.value, { persist: false })
   const storedPreference = localStorage.getItem("pricez-theme")
 
   if (storedPreference === "dark") {
@@ -248,7 +248,7 @@ onMounted(() => {
 watch(
   () => route.params.locale,
   (value) => {
-    setLocale(routeSegmentToLocale(value))
+    setLocale(routeSegmentToLocale(value), { persist: false })
   },
   { immediate: true }
 )
