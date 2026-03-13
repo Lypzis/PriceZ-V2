@@ -12,8 +12,12 @@ export function useBlockingProgress () {
     })
 
     try {
-      return await task()
+      await nextFrame()
+      return await Promise.resolve().then(task)
     } finally {
+      // Hide immediately and once again on next frame to avoid transition race conditions.
+      dialog.hide()
+      await nextFrame()
       dialog.hide()
     }
   }
@@ -21,4 +25,10 @@ export function useBlockingProgress () {
   return {
     runBlockingProgress
   }
+}
+
+function nextFrame () {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => resolve())
+  })
 }
