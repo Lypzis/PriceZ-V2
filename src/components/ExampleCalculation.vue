@@ -6,9 +6,12 @@
     <q-card-section>
       <div class="text-h6">{{ props.title || t("components.example.defaultTitle") }}</div>
 
-      <div v-if="props.scenario" class="q-mt-sm">
+      <div
+        v-if="props.scenario"
+        class="q-mt-sm"
+      >
         <div class="text-subtitle2">{{ t("components.example.scenario") }}</div>
-        <div class="text-body2 text-grey-7">{{ props.scenario }}</div>
+        <div class="text-body2 text-grey-7 example-wrap">{{ props.scenario }}</div>
       </div>
 
       <div v-if="props.inputs.length" class="q-mt-md">
@@ -17,7 +20,7 @@
           <li
             v-for="item in props.inputs"
             :key="item"
-            class="q-mb-xs"
+            class="q-mb-xs example-wrap"
           >
             {{ item }}
           </li>
@@ -26,7 +29,7 @@
 
       <div v-if="props.result" class="q-mt-md">
         <div class="text-subtitle2">{{ t("components.example.expectedResult") }}</div>
-        <div class="text-body2 text-grey-7">{{ props.result }}</div>
+        <div class="text-body2 text-grey-7 example-wrap">{{ props.result }}</div>
       </div>
 
       <slot />
@@ -58,3 +61,10 @@ const props = defineProps({
   }
 })
 </script>
+
+<style scoped>
+.example-wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+</style>

@@ -1,9 +1,12 @@
 import { ref } from "vue"
 import { messages } from "./messages"
-
-const STORAGE_KEY = "pricez-locale"
-const DEFAULT_LOCALE = "en"
-const SUPPORTED_LOCALES = ["en", "pt-BR"]
+import {
+  DEFAULT_LOCALE,
+  SUPPORTED_LOCALES,
+  normalizeLocale,
+  persistLocale,
+  readStoredLocale
+} from "./localePreference"
 
 function getPathValue (obj, path) {
   return path.split(".").reduce((current, key) => {
@@ -23,34 +26,6 @@ function interpolate (template, params) {
   })
 }
 
-function normalizeLocale (value) {
-  const localeValue = String(value || "").trim()
-
-  if (SUPPORTED_LOCALES.includes(localeValue)) {
-    return localeValue
-  }
-
-  const lower = localeValue.toLowerCase()
-  if (lower.startsWith("pt")) {
-    return "pt-BR"
-  }
-
-  return DEFAULT_LOCALE
-}
-
-function readStoredLocale () {
-  if (typeof window === "undefined") {
-    return DEFAULT_LOCALE
-  }
-
-  const stored = window.localStorage.getItem(STORAGE_KEY)
-  if (stored) {
-    return normalizeLocale(stored)
-  }
-
-  return normalizeLocale(window.navigator.language)
-}
-
 const locale = ref(readStoredLocale())
 
 function applyHtmlLang (value) {
@@ -59,14 +34,6 @@ function applyHtmlLang (value) {
   }
 
   document.documentElement.setAttribute("lang", value)
-}
-
-function persistLocale (value) {
-  if (typeof window === "undefined") {
-    return
-  }
-
-  window.localStorage.setItem(STORAGE_KEY, value)
 }
 
 function resolveMessage (key) {

@@ -122,6 +122,38 @@
       <router-view />
     </q-page-container>
 
+    <q-dialog
+      v-model="showCountryPrompt"
+      persistent
+      :maximized="$q.screen.lt.sm"
+    >
+      <q-card style="max-width: 420px; width: 100%">
+        <q-card-section>
+          <div class="text-h6">{{ t("localePrompt.title") }}</div>
+          <div class="text-body2 text-grey-7 q-mt-sm">
+            {{ t("localePrompt.description") }}
+          </div>
+        </q-card-section>
+
+        <q-card-actions align="right">
+          <q-btn
+            flat
+            no-caps
+            color="primary"
+            :label="t('localePrompt.elsewhere')"
+            @click="applyCountryLocale(false)"
+          />
+          <q-btn
+            unelevated
+            no-caps
+            color="primary"
+            :label="t('localePrompt.brazil')"
+            @click="applyCountryLocale(true)"
+          />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
+
     <SiteFooter />
   </q-layout>
 </template>
@@ -132,10 +164,16 @@ import { useQuasar } from "quasar"
 import SiteFooter from "src/components/SiteFooter.vue"
 import { calculators } from "src/data/calculators"
 import { setLocale, useI18nText } from "src/i18n"
+import {
+  hasCompletedCountryPrompt,
+  hasStoredLocalePreference,
+  markCountryPromptCompleted
+} from "src/i18n/localePreference"
 
 const $q = useQuasar()
 const { locale, t } = useI18nText()
 const leftDrawerOpen = ref(false)
+const showCountryPrompt = ref(false)
 const isDarkMode = computed(() => $q.dark.isActive)
 const currentLocale = computed({
   get: () => locale.value,
@@ -166,6 +204,10 @@ onMounted(() => {
   } else if (storedPreference === "light") {
     $q.dark.set(false)
   }
+
+  if (!hasStoredLocalePreference() && !hasCompletedCountryPrompt()) {
+    showCountryPrompt.value = true
+  }
 })
 
 watch(isDarkMode, (value) => {
@@ -174,6 +216,12 @@ watch(isDarkMode, (value) => {
 
 function toggleDarkMode () {
   $q.dark.toggle()
+}
+
+function applyCountryLocale (isBrazil) {
+  setLocale(isBrazil ? "pt-BR" : "en")
+  markCountryPromptCompleted()
+  showCountryPrompt.value = false
 }
 </script>
 

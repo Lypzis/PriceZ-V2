@@ -1,0 +1,64 @@
+export const LOCALE_STORAGE_KEY = "pricez-locale"
+export const COUNTRY_PROMPT_STORAGE_KEY = "pricez-country-prompt-completed"
+export const DEFAULT_LOCALE = "en"
+export const SUPPORTED_LOCALES = ["en", "pt-BR"]
+
+export function normalizeLocale (value) {
+  const localeValue = String(value || "").trim()
+
+  if (SUPPORTED_LOCALES.includes(localeValue)) {
+    return localeValue
+  }
+
+  const lower = localeValue.toLowerCase()
+  if (lower.startsWith("pt")) {
+    return "pt-BR"
+  }
+
+  return DEFAULT_LOCALE
+}
+
+export function hasStoredLocalePreference () {
+  if (typeof window === "undefined") {
+    return false
+  }
+
+  return Boolean(window.localStorage.getItem(LOCALE_STORAGE_KEY))
+}
+
+export function readStoredLocale () {
+  if (typeof window === "undefined") {
+    return DEFAULT_LOCALE
+  }
+
+  const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY)
+  if (stored) {
+    return normalizeLocale(stored)
+  }
+
+  return normalizeLocale(window.navigator.language)
+}
+
+export function persistLocale (value) {
+  if (typeof window === "undefined") {
+    return
+  }
+
+  window.localStorage.setItem(LOCALE_STORAGE_KEY, value)
+}
+
+export function hasCompletedCountryPrompt () {
+  if (typeof window === "undefined") {
+    return false
+  }
+
+  return window.localStorage.getItem(COUNTRY_PROMPT_STORAGE_KEY) === "true"
+}
+
+export function markCountryPromptCompleted () {
+  if (typeof window === "undefined") {
+    return
+  }
+
+  window.localStorage.setItem(COUNTRY_PROMPT_STORAGE_KEY, "true")
+}

@@ -5,21 +5,28 @@
     :subtitle="pageDescription"
   >
     <template #calculator-form>
-      <div class="column q-gutter-md">
+      <div class="column">
         <q-tabs
           v-model="calculatorMode"
           dense
           no-caps
           align="left"
-          class="text-primary"
+          class="text-primary q-mb-md"
         >
           <q-tab
             name="single"
             :label="t('calculator.mode.single')"
+            class="q-mr-md"
           />
+        <q-tab
+          name="batch"
+          :label="t('calculator.mode.batch')"
+          class="q-mr-md"
+        />
           <q-tab
-            name="batch"
-            :label="t('calculator.mode.batch')"
+            name="reverse"
+            :label="t('calculator.mode.reverse')"
+            class="q-mr-md"
           />
         </q-tabs>
 
@@ -110,6 +117,93 @@
           </div>
         </CalculatorForm>
 
+        <CalculatorForm
+          v-else-if="calculatorMode === 'reverse'"
+          :title="t('calculator.reverse.title')"
+          :description="t('calculator.reverse.description')"
+          @submit="handleReverseSubmit"
+        >
+          <template #header-actions>
+            <div class="column items-end">
+              <q-toggle
+                v-model="reverseOptionalFields.shipping"
+                dense
+                color="primary"
+                :label="t('calculator.form.includeShipping')"
+              />
+              <q-toggle
+                v-model="reverseOptionalFields.paymentFee"
+                dense
+                color="primary"
+                :label="t('calculator.form.includePaymentFee')"
+              />
+              <q-toggle
+                v-model="reverseOptionalFields.adsFee"
+                dense
+                color="primary"
+                :label="t('calculator.form.includeAdsFee')"
+              />
+            </div>
+          </template>
+
+          <div class="column q-gutter-md">
+            <q-input
+              v-model.number="reverseFormState.salePrice"
+              type="number"
+              :label="t('calculator.reverse.salePrice')"
+              outlined
+              min="0"
+              step="0.01"
+            />
+            <q-input
+              v-model.number="reverseFormState.productCost"
+              type="number"
+              :label="t('calculator.form.productCost')"
+              outlined
+              min="0"
+              step="0.01"
+            />
+            <q-input
+              v-if="reverseOptionalFields.shipping"
+              v-model.number="reverseFormState.shipping"
+              type="number"
+              :label="t('calculator.form.shipping')"
+              outlined
+              min="0"
+              step="0.01"
+            />
+            <q-input
+              v-model.number="reverseFormState.feePercent"
+              type="number"
+              :label="t('calculator.form.marketplaceFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-if="reverseOptionalFields.paymentFee"
+              v-model.number="reverseFormState.paymentFeePercent"
+              type="number"
+              :label="t('calculator.form.paymentFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-if="reverseOptionalFields.adsFee"
+              v-model.number="reverseFormState.adsFeePercent"
+              type="number"
+              :label="t('calculator.form.adsFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+          </div>
+        </CalculatorForm>
+
         <q-card
           v-else
           flat
@@ -124,7 +218,7 @@
 
           <q-separator />
 
-          <q-card-section class="q-gutter-md">
+          <q-card-section class="q-gutter-md batch-section">
             <q-file
               v-model="batchFile"
               :label="t('calculator.batch.fileLabel')"
@@ -173,56 +267,63 @@
               <div>{{ t("calculator.batch.headersOk") }}</div>
             </q-banner>
 
-            <div v-if="batchPreviewRows.length">
-              <div class="text-subtitle2 q-mb-sm">{{ t("calculator.batch.previewTitle") }}</div>
-              <q-markup-table
-                dense
-                flat
-                bordered
-              >
-                <thead>
-                  <tr>
-                    <th
-                      v-for="header in batchPreviewHeaders"
-                      :key="header"
-                      class="text-left"
-                    >
-                      {{ header }}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr
-                    v-for="(row, rowIndex) in batchPreviewRows"
-                    :key="`preview-${rowIndex}`"
-                  >
-                    <td
-                      v-for="header in batchPreviewHeaders"
-                      :key="`${rowIndex}-${header}`"
-                    >
-                      {{ row[header] }}
-                    </td>
-                  </tr>
-                </tbody>
-              </q-markup-table>
-            </div>
-
-            <div class="row justify-end">
+            <div class="row justify-end batch-actions">
               <q-btn
                 outline
                 no-caps
-                class="q-mr-sm"
+                class="batch-action-btn"
                 :label="t('calculator.batch.downloadSample')"
                 @click="downloadBatchSample"
               />
               <q-btn
                 color="primary"
                 no-caps
+                class="batch-action-btn"
                 :loading="batchProcessing"
                 :disable="batchProcessing || !batchCanRun"
                 :label="t('calculator.batch.run')"
                 @click="handleBatchSubmit"
               />
+            </div>
+
+            <div
+              v-if="showBatchPreview"
+              class="batch-preview"
+            >
+              <div class="text-subtitle2 q-mb-sm">{{ t("calculator.batch.previewTitle") }}</div>
+              <div class="batch-preview-table-wrap">
+                <q-markup-table
+                  dense
+                  flat
+                  bordered
+                  class="batch-preview-table"
+                >
+                  <thead>
+                    <tr>
+                      <th
+                        v-for="header in batchPreviewHeaders"
+                        :key="header"
+                        class="text-left"
+                      >
+                        {{ header }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr
+                      v-for="(row, rowIndex) in batchPreviewRows"
+                      :key="`preview-${rowIndex}`"
+                    >
+                      <td
+                        v-for="header in batchPreviewHeaders"
+                        :key="`${rowIndex}-${header}`"
+                      >
+                        {{ row[header] }}
+                      </td>
+                    </tr>
+                  </tbody>
+                </q-markup-table>
+              </div>
             </div>
           </q-card-section>
         </q-card>
@@ -257,6 +358,37 @@
             icon="link"
             :label="t('calculator.result.copyShareLink')"
             @click="copyShareLink"
+          />
+        </div>
+      </div>
+
+      <div
+        v-else-if="calculatorMode === 'reverse'"
+        class="column q-gutter-sm"
+      >
+        <CalculationResult
+          :title="t('calculator.result.title')"
+          :description="t('calculator.reverse.resultDescription')"
+          :rows="reverseResultRows"
+        />
+        <div
+          v-if="reverseCanShareResult"
+          class="row justify-end q-gutter-sm"
+        >
+          <q-btn
+            no-caps
+            color="primary"
+            icon="content_copy"
+            :label="t('calculator.result.copyResult')"
+            @click="copyReverseResultSummary"
+          />
+          <q-btn
+            outline
+            no-caps
+            color="primary"
+            icon="link"
+            :label="t('calculator.result.copyShareLink')"
+            @click="copyReverseShareLink"
           />
         </div>
       </div>
@@ -298,9 +430,9 @@
     <template #example>
       <ExampleCalculation
         :title="t('calculator.example.title')"
-        :scenario="exampleScenario"
-        :inputs="exampleInputs"
-        :result="exampleResult"
+        :scenario="activeExampleScenario"
+        :inputs="activeExampleInputs"
+        :result="activeExampleResult"
       >
         <div
           v-if="calculatorMode === 'single'"
@@ -319,7 +451,6 @@
           <div class="text-subtitle2 q-mb-xs">{{ t("calculator.example.verify") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.feeLine") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.profitLine") }}</div>
-          <div class="text-body2 text-positive text-weight-medium">{{ t("calculator.example.correct") }}</div>
         </div>
       </ExampleCalculation>
     </template>
@@ -362,7 +493,7 @@
 
 <script setup>
 import { computed, onMounted, ref, watch } from "vue"
-import { useMeta, useQuasar } from "quasar"
+import { copyToClipboard, useMeta, useQuasar } from "quasar"
 import { useRoute, useRouter } from "vue-router"
 import CalculatorForm from "src/components/CalculatorForm.vue"
 import CalculationResult from "src/components/CalculationResult.vue"
@@ -416,6 +547,9 @@ const calculatorToolName = computed(() => {
 })
 
 const calculatorMode = ref("single")
+const reverseFormState = ref(createInitialReverseFormState())
+const reverseOptionalFields = ref(createInitialOptionalFields())
+const reverseSubmitted = ref(false)
 const batchFile = ref(null)
 const batchProcessed = ref(false)
 const batchProcessedRows = ref([])
@@ -426,6 +560,13 @@ const batchParsedRows = ref([])
 const batchValidationErrors = ref([])
 
 const pageTitle = computed(() => calculatorToolName.value || t("calculator.fallbackTitle"))
+const currencyConfig = computed(() => {
+  const isPtBr = locale.value === "pt-BR"
+  return {
+    locale: isPtBr ? "pt-BR" : "en-US",
+    currency: isPtBr ? "BRL" : "USD"
+  }
+})
 
 const pageDescription = computed(() => {
   if (!calculator.value) {
@@ -470,6 +611,198 @@ const canDownloadBatchResult = computed(() => batchProcessedRows.value.length > 
 const batchExpectedList = computed(() => tm("calculator.batch.expectedList") || [])
 const batchRowCount = computed(() => batchParsedRows.value.length)
 const batchCanRun = computed(() => batchParsedRows.value.length > 0 && batchValidationErrors.value.length === 0)
+const showBatchPreview = computed(() => batchPreviewRows.value.length > 0 && !$q.screen.lt.sm)
+const reverseInputs = computed(() => ({
+  salePrice: normalizeNumber(reverseFormState.value.salePrice),
+  productCost: normalizeNumber(reverseFormState.value.productCost),
+  shipping: reverseOptionalFields.value.shipping ? normalizeNumber(reverseFormState.value.shipping) : 0,
+  feePercent: normalizeNumber(reverseFormState.value.feePercent),
+  paymentFeePercent: reverseOptionalFields.value.paymentFee
+    ? normalizeNumber(reverseFormState.value.paymentFeePercent)
+    : 0,
+  adsFeePercent: reverseOptionalFields.value.adsFee ? normalizeNumber(reverseFormState.value.adsFeePercent) : 0
+}))
+const reverseShowShippingResult = computed(
+  () => reverseOptionalFields.value.shipping || reverseInputs.value.shipping > 0
+)
+const reverseShowPaymentFeeResult = computed(
+  () => reverseOptionalFields.value.paymentFee || reverseInputs.value.paymentFeePercent > 0
+)
+const reverseShowAdsFeeResult = computed(
+  () => reverseOptionalFields.value.adsFee || reverseInputs.value.adsFeePercent > 0
+)
+const reverseTotalFeePercent = computed(
+  () =>
+    reverseInputs.value.feePercent +
+    reverseInputs.value.paymentFeePercent +
+    reverseInputs.value.adsFeePercent
+)
+const reverseMarketplaceFeeValue = computed(
+  () => reverseInputs.value.salePrice * (reverseInputs.value.feePercent / 100)
+)
+const reversePaymentFeeValue = computed(
+  () => reverseInputs.value.salePrice * (reverseInputs.value.paymentFeePercent / 100)
+)
+const reverseAdsFeeValue = computed(
+  () => reverseInputs.value.salePrice * (reverseInputs.value.adsFeePercent / 100)
+)
+const reverseTotalFeesValue = computed(
+  () => reverseMarketplaceFeeValue.value + reversePaymentFeeValue.value + reverseAdsFeeValue.value
+)
+const reverseProfitValue = computed(
+  () =>
+    reverseInputs.value.salePrice -
+    reverseTotalFeesValue.value -
+    reverseInputs.value.productCost -
+    reverseInputs.value.shipping
+)
+const reverseProfitMargin = computed(() => {
+  if (reverseInputs.value.salePrice <= 0) {
+    return 0
+  }
+
+  return (reverseProfitValue.value / reverseInputs.value.salePrice) * 100
+})
+const reverseResultRows = computed(() => {
+  if (!reverseSubmitted.value || reverseInputs.value.salePrice <= 0) {
+    return []
+  }
+
+  return [
+    { key: "reverse-fees-heading", kind: "heading", label: t("calculator.result.fees") },
+    {
+      label: t("calculator.result.marketplace"),
+      value: formatCurrency(reverseMarketplaceFeeValue.value),
+      tone: "neutral"
+    },
+    ...(reverseShowPaymentFeeResult.value
+      ? [{ label: t("calculator.result.payment"), value: formatCurrency(reversePaymentFeeValue.value), tone: "neutral" }]
+      : []),
+    ...(reverseShowAdsFeeResult.value
+      ? [{ label: t("calculator.result.ads"), value: formatCurrency(reverseAdsFeeValue.value), tone: "neutral" }]
+      : []),
+    { key: "reverse-fees-divider", kind: "divider" },
+    {
+      label: t("calculator.result.totalFees"),
+      value: formatCurrency(reverseTotalFeesValue.value),
+      tone: "danger"
+    },
+    { key: "reverse-summary-divider", kind: "divider" },
+    {
+      label: t("calculator.reverse.netProfit"),
+      value: formatCurrency(reverseProfitValue.value),
+      tone: getToneFromSign(reverseProfitValue.value),
+      featured: true
+    },
+    {
+      label: t("calculator.result.profitMargin"),
+      value: formatPercent(reverseProfitMargin.value),
+      tone: getToneFromSign(reverseProfitMargin.value)
+    }
+  ]
+})
+const reverseShareQuery = computed(() => ({
+  mode: "reverse",
+  price: String(reverseInputs.value.salePrice),
+  cost: String(reverseInputs.value.productCost),
+  ...(reverseShowShippingResult.value ? { ship: String(reverseInputs.value.shipping) } : {}),
+  fee: String(reverseInputs.value.feePercent),
+  ...(reverseShowPaymentFeeResult.value ? { pfee: String(reverseInputs.value.paymentFeePercent) } : {}),
+  ...(reverseShowAdsFeeResult.value ? { afee: String(reverseInputs.value.adsFeePercent) } : {})
+}))
+const reverseShareHref = computed(() =>
+  router.resolve({
+    path: calculator.value?.shortPath ? `/${calculator.value.shortPath}` : `/calculators/${platform.value}`,
+    query: reverseShareQuery.value
+  }).href
+)
+const reverseShareLink = computed(() => {
+  if (typeof window === "undefined") {
+    return reverseShareHref.value
+  }
+
+  return `${window.location.origin}${reverseShareHref.value}`
+})
+const reverseCanShareResult = computed(() => reverseResultRows.value.length > 0)
+const reverseExampleMetrics = computed(() => {
+  const salePrice = 150
+  const productCost = 80
+  const shipping = 10
+  const marketplaceFeePercent = 14
+  const paymentFeePercent = 4
+  const adsFeePercent = 8
+  const totalFeePercent = marketplaceFeePercent + paymentFeePercent + adsFeePercent
+  const totalFeesValue = salePrice * (totalFeePercent / 100)
+  const netProfit = salePrice - totalFeesValue - productCost - shipping
+  const margin = salePrice > 0 ? (netProfit / salePrice) * 100 : 0
+
+  return { totalFeesValue, netProfit, margin }
+})
+const activeExampleScenario = computed(() => {
+  if (calculatorMode.value === "batch") {
+    return t("calculator.exampleModes.batch.scenario")
+  }
+  if (calculatorMode.value === "reverse") {
+    return t("calculator.exampleModes.reverse.scenario")
+  }
+
+  return exampleScenario.value
+})
+const activeExampleInputs = computed(() => {
+  if (calculatorMode.value === "batch") {
+    return tm("calculator.exampleModes.batch.inputs") || []
+  }
+  if (calculatorMode.value === "reverse") {
+    return tm("calculator.exampleModes.reverse.inputs") || []
+  }
+
+  return exampleInputs.value
+})
+const activeExampleResult = computed(() => {
+  if (calculatorMode.value === "batch") {
+    return t("calculator.exampleModes.batch.result")
+  }
+  if (calculatorMode.value === "reverse") {
+    return [
+      `${t("calculator.reverse.netProfit")}: ${formatCurrency(reverseExampleMetrics.value.netProfit)}`,
+      `${t("calculator.result.profitMargin")}: ${formatPercent(reverseExampleMetrics.value.margin)}`,
+      `${t("calculator.result.totalFees")}: ${formatCurrency(reverseExampleMetrics.value.totalFeesValue)}`
+    ].join(" | ")
+  }
+
+  return exampleResult.value
+})
+const reverseResultSummaryText = computed(() => {
+  if (!reverseCanShareResult.value) {
+    return ""
+  }
+
+  return [
+    t("calculator.reverse.shareSummary.title", { platform: calculatorName.value || t("calculator.fallbackTitle") }),
+    "",
+    t("calculator.reverse.shareSummary.salePrice", { value: formatCurrency(reverseInputs.value.salePrice) }),
+    t("calculator.reverse.shareSummary.profit", { value: formatCurrency(reverseProfitValue.value) }),
+    t("calculator.reverse.shareSummary.margin", { value: formatPercent(reverseProfitMargin.value) }),
+    t("calculator.reverse.shareSummary.totalFees", { value: formatCurrency(reverseTotalFeesValue.value) }),
+    t("calculator.reverse.shareSummary.marketplaceFee", { value: `${reverseInputs.value.feePercent.toFixed(2)}%` }),
+    ...(reverseShowPaymentFeeResult.value
+      ? [
+          t("calculator.reverse.shareSummary.paymentFee", {
+            value: `${reverseInputs.value.paymentFeePercent.toFixed(2)}%`
+          })
+        ]
+      : []),
+    ...(reverseShowAdsFeeResult.value
+      ? [t("calculator.reverse.shareSummary.adsFee", { value: `${reverseInputs.value.adsFeePercent.toFixed(2)}%` })]
+      : []),
+    ...(reverseShowShippingResult.value
+      ? [t("calculator.reverse.shareSummary.shipping", { value: formatCurrency(reverseInputs.value.shipping) })]
+      : []),
+    t("calculator.reverse.shareSummary.cost", { value: formatCurrency(reverseInputs.value.productCost) }),
+    "",
+    t("calculator.reverse.shareSummary.link", { value: reverseShareLink.value })
+  ].join("\n")
+})
 const {
   formState,
   optionalFields,
@@ -545,6 +878,7 @@ useMeta(() => ({
 
 onMounted(() => {
   applySharedQueryState()
+  applyReverseQueryState()
 })
 
 watch(batchFile, () => {
@@ -586,6 +920,112 @@ async function handleBatchSubmit () {
     })
   } finally {
     batchProcessing.value = false
+  }
+}
+
+function handleReverseSubmit () {
+  const requiredFields = [
+    { value: reverseFormState.value.salePrice, label: t("calculator.reverse.salePrice") },
+    { value: reverseFormState.value.productCost, label: t("calculator.form.productCost") },
+    { value: reverseFormState.value.feePercent, label: t("calculator.form.marketplaceFee") },
+    ...(reverseOptionalFields.value.shipping
+      ? [{ value: reverseFormState.value.shipping, label: t("calculator.form.shipping") }]
+      : []),
+    ...(reverseOptionalFields.value.paymentFee
+      ? [{ value: reverseFormState.value.paymentFeePercent, label: t("calculator.form.paymentFee") }]
+      : []),
+    ...(reverseOptionalFields.value.adsFee
+      ? [{ value: reverseFormState.value.adsFeePercent, label: t("calculator.form.adsFee") }]
+      : [])
+  ]
+
+  const missingField = requiredFields.find(({ value }) => isBlank(value))
+  if (missingField) {
+    reverseSubmitted.value = false
+    $q.notify({
+      type: "negative",
+      message: t("calculator.notify.requiredField", { field: missingField.label })
+    })
+    return
+  }
+
+  const allFields = [
+    { value: reverseFormState.value.salePrice, label: t("calculator.reverse.salePrice") },
+    { value: reverseFormState.value.productCost, label: t("calculator.form.productCost") },
+    { value: reverseFormState.value.feePercent, label: t("calculator.form.marketplaceFee") },
+    ...(reverseOptionalFields.value.shipping
+      ? [{ value: reverseFormState.value.shipping, label: t("calculator.form.shipping") }]
+      : []),
+    ...(reverseOptionalFields.value.paymentFee
+      ? [{ value: reverseFormState.value.paymentFeePercent, label: t("calculator.form.paymentFee") }]
+      : []),
+    ...(reverseOptionalFields.value.adsFee
+      ? [{ value: reverseFormState.value.adsFeePercent, label: t("calculator.form.adsFee") }]
+      : [])
+  ]
+
+  const invalidField = allFields.find(({ value }) => !isBlank(value) && !isValidNonNegativeNumber(value))
+  if (invalidField) {
+    reverseSubmitted.value = false
+    $q.notify({
+      type: "negative",
+      message: t("calculator.notify.invalidNumberField", { field: invalidField.label })
+    })
+    return
+  }
+
+  if (reverseTotalFeePercent.value >= 100) {
+    reverseSubmitted.value = false
+    $q.notify({
+      type: "negative",
+      message: t("calculator.notify.totalFeeTooHigh")
+    })
+    return
+  }
+
+  if (reverseInputs.value.salePrice <= 0) {
+    reverseSubmitted.value = false
+    $q.notify({
+      type: "negative",
+      message: t("calculator.reverse.salePricePositive")
+    })
+    return
+  }
+
+  reverseSubmitted.value = true
+  $q.notify({
+    type: "positive",
+    message: t("calculator.notify.done")
+  })
+}
+
+async function copyReverseShareLink () {
+  try {
+    await copyToClipboard(reverseShareLink.value)
+    $q.notify({
+      type: "positive",
+      message: t("calculator.notify.linkCopied")
+    })
+  } catch {
+    $q.notify({
+      type: "negative",
+      message: t("calculator.notify.shareFailed")
+    })
+  }
+}
+
+async function copyReverseResultSummary () {
+  try {
+    await copyToClipboard(reverseResultSummaryText.value)
+    $q.notify({
+      type: "positive",
+      message: t("calculator.notify.resultCopied")
+    })
+  } catch {
+    $q.notify({
+      type: "negative",
+      message: t("calculator.notify.resultFailed")
+    })
   }
 }
 
@@ -685,4 +1125,171 @@ function formatBatchValidationError (error) {
 
   return t("calculator.batch.invalidCsv")
 }
+
+function applyReverseQueryState () {
+  const mode = String(route.query.mode || "").toLowerCase()
+  if (mode !== "reverse") {
+    return
+  }
+
+  const hasShipping =
+    Object.prototype.hasOwnProperty.call(route.query, "ship") ||
+    Object.prototype.hasOwnProperty.call(route.query, "shipping")
+  const hasPaymentFee =
+    Object.prototype.hasOwnProperty.call(route.query, "pfee") ||
+    Object.prototype.hasOwnProperty.call(route.query, "paymentFee")
+  const hasAdsFee =
+    Object.prototype.hasOwnProperty.call(route.query, "afee") ||
+    Object.prototype.hasOwnProperty.call(route.query, "adsFee")
+
+  reverseOptionalFields.value = {
+    shipping: hasShipping,
+    paymentFee: hasPaymentFee,
+    adsFee: hasAdsFee
+  }
+
+  const salePrice = parseQueryNumberOrNull(route.query.price)
+  const productCost = parseQueryNumberOrNull(route.query.cost)
+  const feePercent = parseQueryNumberOrNull(route.query.fee)
+  const shipping = hasShipping ? parseQueryNumberOrNull(route.query.ship ?? route.query.shipping) : null
+  const paymentFeePercent = hasPaymentFee ? parseQueryNumberOrNull(route.query.pfee ?? route.query.paymentFee) : null
+  const adsFeePercent = hasAdsFee ? parseQueryNumberOrNull(route.query.afee ?? route.query.adsFee) : null
+
+  reverseFormState.value = {
+    salePrice,
+    productCost,
+    shipping,
+    feePercent,
+    paymentFeePercent,
+    adsFeePercent
+  }
+
+  const hasCoreValues = [salePrice, productCost, feePercent].every((value) => value !== null)
+  const normalizedTotalFee =
+    normalizeNumber(feePercent) + normalizeNumber(paymentFeePercent) + normalizeNumber(adsFeePercent)
+  reverseSubmitted.value = hasCoreValues && normalizeNumber(salePrice) > 0 && normalizedTotalFee < 100
+  calculatorMode.value = "reverse"
+}
+
+function formatCurrency (value) {
+  const number = Number(value || 0)
+  const { locale: localeCode, currency } = currencyConfig.value
+
+  const formattedNumber = number.toLocaleString(localeCode, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })
+  const symbol = currency === "BRL" ? "R$" : "$"
+
+  return `${symbol} ${formattedNumber}`
+}
+
+function formatPercent (value) {
+  const number = Number(value || 0)
+  return `${number.toFixed(2)}%`
+}
+
+function normalizeNumber (value) {
+  const parsed = Number(value)
+  if (Number.isNaN(parsed) || parsed < 0) {
+    return 0
+  }
+
+  return parsed
+}
+
+function parseQueryNumberOrNull (value) {
+  const parsed = Number(value)
+  if (Number.isNaN(parsed) || parsed < 0) {
+    return null
+  }
+
+  return parsed
+}
+
+function isBlank (value) {
+  return value === null || value === undefined || String(value).trim() === ""
+}
+
+function isValidNonNegativeNumber (value) {
+  const parsed = Number(value)
+  return !Number.isNaN(parsed) && parsed >= 0
+}
+
+function getToneFromSign (value) {
+  if (value > 0) {
+    return "profit"
+  }
+
+  if (value < 0) {
+    return "danger"
+  }
+
+  return "neutral"
+}
+
+function createInitialReverseFormState () {
+  return {
+    salePrice: null,
+    productCost: null,
+    shipping: null,
+    feePercent: null,
+    paymentFeePercent: null,
+    adsFeePercent: null
+  }
+}
+
+function createInitialOptionalFields () {
+  return {
+    shipping: false,
+    paymentFee: false,
+    adsFee: false
+  }
+}
 </script>
+
+<style scoped>
+.batch-section {
+  overflow-x: hidden;
+}
+
+.batch-preview {
+  min-width: 0;
+}
+
+.batch-preview-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+}
+
+.batch-preview-table :deep(table) {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.batch-preview-table :deep(th),
+.batch-preview-table :deep(td) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.batch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.batch-action-btn {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+@media (max-width: 740px) {
+  .batch-actions {
+    justify-content: flex-start;
+  }
+}
+</style>

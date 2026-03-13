@@ -40,6 +40,12 @@ export const messages = {
       en: "EN",
       ptBr: "PT-BR"
     },
+    localePrompt: {
+      title: "Choose your language",
+      description: "Are you in Brazil? We use Portuguese for Brazil and English everywhere else.",
+      brazil: "I'm in Brazil",
+      elsewhere: "I'm elsewhere"
+    },
     theme: {
       enableLight: "Enable light mode",
       enableDark: "Enable dark mode",
@@ -128,7 +134,29 @@ export const messages = {
       pageDescription: "Calculate the ideal selling price for {platform} listings.",
       mode: {
         single: "Single",
-        batch: "Batch"
+        batch: "Batch",
+        reverse: "Reverse"
+      },
+      reverse: {
+        title: "Reverse profit calculator",
+        description: "Enter the sale price to estimate actual profit after fees, cost, and shipping.",
+        salePrice: "Selling price",
+        netProfit: "Net profit",
+        resultDescription: "Actual results from your sale inputs.",
+        salePricePositive: "Selling price must be greater than 0",
+        shareSummary: {
+          title: "📦 {platform} reverse profit calculation",
+          salePrice: "Sell price: {value}",
+          profit: "Net profit: {value}",
+          margin: "Margin: {value}",
+          totalFees: "Total fees: {value}",
+          marketplaceFee: "Marketplace fee: {value}",
+          paymentFee: "Payment fee: {value}",
+          adsFee: "Ads fee: {value}",
+          shipping: "Shipping: {value}",
+          cost: "Product cost: {value}",
+          link: "🔗 {value}"
+        }
       },
       form: {
         title: "Calculator tool",
@@ -204,6 +232,30 @@ export const messages = {
         feeLine: "Fee: 42.86 x 0.16 = 6.86",
         profitLine: "42.86 - 6.86 - 20 - 6 = 10",
         correct: "Correct."
+      },
+      exampleModes: {
+        batch: {
+          scenario: "Upload one CSV row per product and run batch calculation.",
+          inputs: [
+            "product_cost,shipping,desired_profit,marketplace_fee_percent,payment_fee_percent,ads_fee_percent",
+            "20,6,10,16,0,0",
+            "35,8,12,14,2,3"
+          ],
+          result:
+            "Output keeps original columns and appends recommended_price, profit_margin_percent, expected_profit_value, fee values, and total_fees_value."
+        },
+        reverse: {
+          scenario:
+            "Inputs: selling_price = 150, product_cost = 80, shipping = 10, marketplace_fee = 14%, payment_fee = 4%, ads_fee = 8%.",
+          inputs: [
+            "selling_price = 150",
+            "product_cost = 80",
+            "shipping = 10",
+            "marketplace_fee_percent = 14",
+            "payment_fee_percent = 4",
+            "ads_fee_percent = 8"
+          ]
+        }
       },
       platformInfoTitle: "Marketplace explanation",
       faqTitle: "FAQ",
@@ -367,6 +419,12 @@ export const messages = {
       en: "EN",
       ptBr: "PT-BR"
     },
+    localePrompt: {
+      title: "Escolha seu idioma",
+      description: "Você está no Brasil? Usamos português para o Brasil e inglês para qualquer outro lugar.",
+      brazil: "Estou no Brasil",
+      elsewhere: "Estou em outro lugar"
+    },
     theme: {
       enableLight: "Ativar modo claro",
       enableDark: "Ativar modo escuro",
@@ -455,7 +513,29 @@ export const messages = {
       pageDescription: "Calcule o preço de venda ideal para anúncios em {platform}.",
       mode: {
         single: "Individual",
-        batch: "Lote"
+        batch: "Lote",
+        reverse: "Reverso"
+      },
+      reverse: {
+        title: "Calculadora reversa de lucro",
+        description: "Informe o preço de venda para estimar o lucro real após taxas, custo e frete.",
+        salePrice: "Preço de venda",
+        netProfit: "Lucro líquido",
+        resultDescription: "Resultado real com base nos dados da venda.",
+        salePricePositive: "O preço de venda deve ser maior que 0",
+        shareSummary: {
+          title: "📦 Cálculo reverso de lucro - {platform}",
+          salePrice: "Preço de venda: {value}",
+          profit: "Lucro líquido: {value}",
+          margin: "Margem: {value}",
+          totalFees: "Taxas totais: {value}",
+          marketplaceFee: "Taxa do marketplace: {value}",
+          paymentFee: "Taxa de pagamento: {value}",
+          adsFee: "Taxa de anúncios: {value}",
+          shipping: "Frete: {value}",
+          cost: "Custo do produto: {value}",
+          link: "🔗 {value}"
+        }
       },
       form: {
         title: "Ferramenta de cálculo",
@@ -531,6 +611,30 @@ export const messages = {
         feeLine: "Taxa: 42.86 x 0.16 = 6.86",
         profitLine: "42.86 - 6.86 - 20 - 6 = 10",
         correct: "Correto."
+      },
+      exampleModes: {
+        batch: {
+          scenario: "Envie uma linha por produto no CSV e execute o cálculo em lote.",
+          inputs: [
+            "product_cost,shipping,desired_profit,marketplace_fee_percent,payment_fee_percent,ads_fee_percent",
+            "20,6,10,16,0,0",
+            "35,8,12,14,2,3"
+          ],
+          result:
+            "A saída mantém as colunas originais e adiciona recommended_price, profit_margin_percent, expected_profit_value, valores de taxas e total_fees_value."
+        },
+        reverse: {
+          scenario:
+            "Entradas: preco_venda = 150, custo_produto = 80, frete = 10, taxa_marketplace = 14%, taxa_pagamento = 4%, taxa_anuncios = 8%.",
+          inputs: [
+            "selling_price = 150",
+            "product_cost = 80",
+            "shipping = 10",
+            "marketplace_fee_percent = 14",
+            "payment_fee_percent = 4",
+            "ads_fee_percent = 8"
+          ]
+        }
       },
       platformInfoTitle: "Explicação do marketplace",
       faqTitle: "Perguntas frequentes",
