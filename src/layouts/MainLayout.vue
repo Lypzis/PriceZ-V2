@@ -32,20 +32,25 @@
         </q-toolbar-title>
 
         <div class="gt-sm row q-gutter-sm">
-          <q-btn-dropdown
-            flat
-            dense
-            no-caps
-            :label="t('nav.calculators')"
-            auto-close
-          >
-            <q-list style="min-width: 220px">
+        <q-btn-dropdown
+          flat
+          dense
+          no-caps
+          :label="t('nav.calculators')"
+          :aria-label="t('nav.calculators')"
+          auto-close
+        >
+            <q-list
+              style="min-width: 220px"
+              role="menu"
+            >
               <q-item
                 v-for="item in calculatorNavItems"
                 :key="item.to"
                 clickable
                 v-ripple
                 :to="item.to"
+                role="menuitem"
               >
                 <q-item-section>{{ item.label }}</q-item-section>
               </q-item>
@@ -72,6 +77,7 @@
           toggle-color="white"
           color="white"
           text-color="white"
+          :aria-label="t('language.selector')"
         />
 
         <q-btn
@@ -93,6 +99,7 @@
       side="left"
       bordered
       class="lt-md"
+      :aria-label="t('nav.primary')"
     >
       <q-list padding>
         <q-item-label header>{{ t('nav.calculators') }}</q-item-label>
@@ -129,11 +136,21 @@
       v-model="showCountryPrompt"
       persistent
       :maximized="$q.screen.lt.sm"
+      aria-labelledby="locale-prompt-title"
+      aria-describedby="locale-prompt-description"
     >
       <q-card style="max-width: 420px; width: 100%">
         <q-card-section>
-          <div class="text-h6">{{ t("localePrompt.title") }}</div>
-          <div class="text-body2 text-grey-7 q-mt-sm">
+          <div
+            id="locale-prompt-title"
+            class="text-h6"
+          >
+            {{ t("localePrompt.title") }}
+          </div>
+          <div
+            id="locale-prompt-description"
+            class="text-body2 text-grey-7 q-mt-sm"
+          >
             {{ t("localePrompt.description") }}
           </div>
         </q-card-section>

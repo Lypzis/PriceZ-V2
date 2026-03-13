@@ -1,1 +1,23 @@
 // app global css in SCSS form
+
+.body--light {
+  .text-grey-7 {
+    color: #475569 !important;
+  }
+
+  .text-grey-8 {
+    color: #334155 !important;
+  }
+
+  .bg-blue-1.text-primary {
+    color: #1e3a8a !important;
+  }
+
+  .bg-red-1.text-negative {
+    color: #991b1b !important;
+  }
+
+  .bg-green-1.text-positive {
+    color: #166534 !important;
+  }
+}

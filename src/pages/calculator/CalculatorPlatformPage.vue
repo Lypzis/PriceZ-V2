@@ -12,6 +12,7 @@
           no-caps
           align="left"
           class="text-primary q-mb-sm"
+          :aria-label="t('calculator.mode.selector')"
         >
           <q-tab
             name="single"

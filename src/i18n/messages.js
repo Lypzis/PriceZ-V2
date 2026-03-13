@@ -32,11 +32,13 @@ export const messages = {
     },
     nav: {
       menu: "Menu",
+      primary: "Primary navigation",
       calculators: "Calculators",
       about: "About",
       pages: "Pages"
     },
     language: {
+      selector: "Language selector",
       en: "EN",
       ptBr: "PT-BR"
     },
@@ -133,6 +135,7 @@ export const messages = {
       unknownPlatform: "Unknown platform: {platform}",
       pageDescription: "Calculate the ideal selling price for {platform} listings.",
       mode: {
+        selector: "Calculator mode selector",
         single: "Single",
         batch: "Batch",
         reverse: "Reverse"
@@ -509,11 +512,13 @@ export const messages = {
     },
     nav: {
       menu: "Menu",
+      primary: "Navegação principal",
       calculators: "Calculadoras",
       about: "Sobre",
       pages: "Páginas"
     },
     language: {
+      selector: "Seletor de idioma",
       en: "EN",
       ptBr: "PT-BR"
     },
@@ -610,6 +615,7 @@ export const messages = {
       unknownPlatform: "Plataforma desconhecida: {platform}",
       pageDescription: "Calcule o preço de venda ideal para anúncios em {platform}.",
       mode: {
+        selector: "Seletor do modo da calculadora",
         single: "Individual",
         batch: "Lote",
         reverse: "Reverso"
