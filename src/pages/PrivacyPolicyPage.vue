@@ -22,7 +22,7 @@
 import { useMeta } from "quasar"
 import { useI18nText } from "src/i18n"
 import { buildLocalizedPath } from "src/utils/localeRouting"
-import { buildAlternateLocaleLinks, buildCanonicalUrl } from "src/utils/seo"
+import { buildAlternateLocaleLinks, buildCanonicalUrl, buildSocialMeta } from "src/utils/seo"
 
 const { locale, t } = useI18nText()
 
@@ -32,7 +32,13 @@ useMeta(() => ({
     description: {
       name: "description",
       content: t("pages.privacy.p1")
-    }
+    },
+    ...buildSocialMeta({
+      title: `${t("pages.privacy.title")} | PriceZ`,
+      description: t("pages.privacy.p1"),
+      path: buildLocalizedPath(locale.value, "/privacy-policy"),
+      locale: locale.value
+    })
   },
   link: {
     canonical: {

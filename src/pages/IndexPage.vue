@@ -125,7 +125,7 @@ import heroLogo640Webp from "src/assets/logo-640.webp"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import { buildLocalizedPath } from "src/utils/localeRouting"
-import { buildAlternateLocaleLinks, buildCanonicalUrl } from "src/utils/seo"
+import { buildAlternateLocaleLinks, buildCanonicalUrl, buildSocialMeta } from "src/utils/seo"
 
 const { locale, t, tm } = useI18nText()
 
@@ -146,7 +146,13 @@ useMeta(() => ({
     keywords: {
       name: "keywords",
       content: t("home.meta.keywords")
-    }
+    },
+    ...buildSocialMeta({
+      title: t("home.meta.title"),
+      description: t("home.meta.description"),
+      path: localizedHomePath.value,
+      locale: locale.value
+    })
   },
   link: {
     canonical: {

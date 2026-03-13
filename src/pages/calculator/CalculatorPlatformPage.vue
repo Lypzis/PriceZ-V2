@@ -643,7 +643,7 @@ import {
   suggestBatchHeaderMappings
 } from "src/utils/batchCsv"
 import { buildLocalizedPath } from "src/utils/localeRouting"
-import { buildAlternateLocaleLinks, buildCanonicalUrl } from "src/utils/seo"
+import { buildAlternateLocaleLinks, buildCanonicalUrl, buildSocialMeta } from "src/utils/seo"
 
 const $q = useQuasar()
 const route = useRoute()
@@ -1087,7 +1087,13 @@ useMeta(() => ({
     robots: {
       name: "robots",
       content: calculator.value ? "index,follow" : "noindex,follow"
-    }
+    },
+    ...buildSocialMeta({
+      title: calculator.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
+      description: pageDescription.value || t("calculator.meta.fallbackDescription"),
+      path: canonicalCalculatorPath.value,
+      locale: locale.value
+    })
   },
   link: {
     canonical: {
