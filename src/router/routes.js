@@ -1,27 +1,87 @@
+const localizedChildren = [
+  { path: "", component: () => import("pages/IndexPage.vue") },
+  { path: "about", component: () => import("pages/AboutPage.vue") },
+  { path: "privacy-policy", component: () => import("pages/PrivacyPolicyPage.vue") },
+  { path: "terms", component: () => import("pages/TermsOfServicePage.vue") },
+  { path: "terms-of-service", redirect: (to) => `/${to.params.locale}/terms` },
+  { path: "contact", component: () => import("pages/ContactPage.vue") },
+  {
+    path: "calculators/:platform",
+    component: () => import("pages/calculator/CalculatorPlatformPage.vue")
+  },
+  {
+    path: "calculator/:platform",
+    redirect: (to) => ({
+      path: `/${to.params.locale}/calculators/${to.params.platform}`,
+      query: to.query,
+      hash: to.hash
+    })
+  }
+]
+
 const routes = [
   {
-    path: "/",
+    path: "/:locale(en|pt-br)",
     component: () => import("layouts/MainLayout.vue"),
-    children: [
-      { path: "", component: () => import("pages/IndexPage.vue") },
-      { path: "about", component: () => import("pages/AboutPage.vue") },
-      { path: "privacy-policy", component: () => import("pages/PrivacyPolicyPage.vue") },
-      { path: "terms", component: () => import("pages/TermsOfServicePage.vue") },
-      { path: "terms-of-service", redirect: "/terms" },
-      { path: "contact", component: () => import("pages/ContactPage.vue") },
-      {
-        path: ":shortcut(ml|shp|amz|etsy|sfy)",
-        component: () => import("pages/calculator/CalculatorPlatformPage.vue")
-      },
-      {
-        path: "calculators/:platform",
-        component: () => import("pages/calculator/CalculatorPlatformPage.vue")
-      },
-      {
-        path: "calculator/:platform",
-        redirect: (to) => `/calculators/${to.params.platform}`
+    children: localizedChildren
+  },
+  {
+    path: "/",
+    redirect: "/en"
+  },
+  {
+    path: "/about",
+    redirect: "/en/about"
+  },
+  {
+    path: "/privacy-policy",
+    redirect: "/en/privacy-policy"
+  },
+  {
+    path: "/terms",
+    redirect: "/en/terms"
+  },
+  {
+    path: "/terms-of-service",
+    redirect: "/en/terms"
+  },
+  {
+    path: "/contact",
+    redirect: "/en/contact"
+  },
+  {
+    path: "/:shortcut(ml|shp|amz|etsy|sfy)",
+    redirect: (to) => {
+      const shortcutMap = {
+        ml: "mercado-livre",
+        shp: "shopee",
+        amz: "amazon",
+        etsy: "etsy",
+        sfy: "shopify"
       }
-    ]
+
+      return {
+        path: `/en/calculators/${shortcutMap[to.params.shortcut] || ""}`,
+        query: to.query,
+        hash: to.hash
+      }
+    }
+  },
+  {
+    path: "/calculators/:platform",
+    redirect: (to) => ({
+      path: `/en/calculators/${to.params.platform}`,
+      query: to.query,
+      hash: to.hash
+    })
+  },
+  {
+    path: "/calculator/:platform",
+    redirect: (to) => ({
+      path: `/en/calculators/${to.params.platform}`,
+      query: to.query,
+      hash: to.hash
+    })
   },
   {
     path: "/:catchAll(.*)*",

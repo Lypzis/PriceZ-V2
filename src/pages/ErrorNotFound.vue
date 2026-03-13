@@ -14,7 +14,7 @@
         color="white"
         text-color="blue"
         unelevated
-        to="/"
+        :to="buildLocalizedPath(locale, '/')"
         :label="t('pages.notFound.goHome')"
         no-caps
       />
@@ -24,6 +24,7 @@
 
 <script setup>
 import { useI18nText } from "src/i18n"
+import { buildLocalizedPath } from "src/utils/localeRouting"
 
-const { t } = useI18nText()
+const { locale, t } = useI18nText()
 </script>

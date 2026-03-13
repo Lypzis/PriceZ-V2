@@ -1,7 +1,7 @@
 import routes from "src/router/routes"
 
 function getMainChildren () {
-  const mainRoute = routes.find((route) => route.path === "/")
+  const mainRoute = routes.find((route) => route.path === "/:locale(en|pt-br)")
   return mainRoute?.children || []
 }
 
@@ -14,11 +14,20 @@ describe("router routes", () => {
   it("redirects /calculator/:platform to /calculators/:platform", () => {
     const legacyRoute = getMainChildren().find((route) => route.path === "calculator/:platform")
     expect(typeof legacyRoute?.redirect).toBe("function")
-    expect(legacyRoute.redirect({ params: { platform: "amazon" } })).toBe("/calculators/amazon")
+    expect(legacyRoute.redirect({
+      params: { locale: "en", platform: "amazon" },
+      query: {},
+      hash: ""
+    })).toEqual({
+      path: "/en/calculators/amazon",
+      query: {},
+      hash: ""
+    })
   })
 
   it("redirects /terms-of-service to /terms", () => {
     const legacyTermsRoute = getMainChildren().find((route) => route.path === "terms-of-service")
-    expect(legacyTermsRoute?.redirect).toBe("/terms")
+    expect(typeof legacyTermsRoute?.redirect).toBe("function")
+    expect(legacyTermsRoute.redirect({ params: { locale: "pt-br" } })).toBe("/pt-br/terms")
   })
 })

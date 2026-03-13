@@ -19,7 +19,30 @@
 </template>
 
 <script setup>
+import { useMeta } from "quasar"
 import { useI18nText } from "src/i18n"
+import { buildLocalizedPath } from "src/utils/localeRouting"
+import { buildAlternateLocaleLinks, buildCanonicalUrl } from "src/utils/seo"
 
-const { t } = useI18nText()
+const { locale, t } = useI18nText()
+
+useMeta(() => ({
+  title: `${t("pages.privacy.title")} | PriceZ`,
+  meta: {
+    description: {
+      name: "description",
+      content: t("pages.privacy.p1")
+    }
+  },
+  link: {
+    canonical: {
+      rel: "canonical",
+      href: buildCanonicalUrl(buildLocalizedPath(locale.value, "/privacy-policy"))
+    },
+    ...buildAlternateLocaleLinks({
+      en: buildLocalizedPath("en", "/privacy-policy"),
+      "pt-BR": buildLocalizedPath("pt-BR", "/privacy-policy")
+    })
+  }
+}))
 </script>

@@ -1,12 +1,12 @@
 import { computed, ref } from "vue"
 import { copyToClipboard } from "quasar"
 import { calculateMetrics, calculatePrice } from "src/utils/calculatorMath"
+import { buildLocalizedPath } from "src/utils/localeRouting"
 
 export function useSingleCalculator ({
   t,
   tm,
   locale,
-  calculator,
   platform,
   calculatorName,
   route,
@@ -117,7 +117,7 @@ export function useSingleCalculator ({
 
   const shareHref = computed(() =>
     router.resolve({
-      path: calculator.value?.shortPath ? `/${calculator.value.shortPath}` : `/calculators/${platform.value}`,
+      path: buildLocalizedPath(locale.value, `/calculators/${platform.value}`),
       query: shareQuery.value
     }).href
   )

@@ -21,7 +21,7 @@
           no-caps
           size="sm"
           :label="t('footer.about')"
-          to="/about"
+          :to="buildLocalizedPath(locale, '/about')"
         />
         <q-btn
           class="footer-link"
@@ -30,7 +30,7 @@
           no-caps
           size="sm"
           :label="t('footer.privacyPolicy')"
-          to="/privacy-policy"
+          :to="buildLocalizedPath(locale, '/privacy-policy')"
         />
         <q-btn
           class="footer-link"
@@ -39,7 +39,7 @@
           no-caps
           size="sm"
           :label="t('footer.terms')"
-          to="/terms"
+          :to="buildLocalizedPath(locale, '/terms')"
         />
         <q-btn
           class="footer-link"
@@ -48,7 +48,7 @@
           no-caps
           size="sm"
           :label="t('footer.contact')"
-          to="/contact"
+          :to="buildLocalizedPath(locale, '/contact')"
         />
       </div>
     </div>
@@ -57,8 +57,9 @@
 
 <script setup>
 import { useI18nText } from "src/i18n"
+import { buildLocalizedPath } from "src/utils/localeRouting"
 
-const { t } = useI18nText()
+const { locale, t } = useI18nText()
 const currentYear = new Date().getFullYear()
 </script>
 

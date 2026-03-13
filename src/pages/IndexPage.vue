@@ -22,7 +22,7 @@
               color="primary"
               no-caps
               :label="t('home.learnMore')"
-              to="/about"
+              :to="buildLocalizedPath(locale, '/about')"
             />
           </div>
         </div>
@@ -124,10 +124,17 @@ import heroLogo320Webp from "src/assets/logo-320.webp"
 import heroLogo640Webp from "src/assets/logo-640.webp"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
+import { buildLocalizedPath } from "src/utils/localeRouting"
+import { buildAlternateLocaleLinks, buildCanonicalUrl } from "src/utils/seo"
 
-const { t, tm } = useI18nText()
+const { locale, t, tm } = useI18nText()
 
 const faqItems = computed(() => tm("home.faqItems") || [])
+const localizedHomePath = computed(() => buildLocalizedPath(locale.value, "/"))
+const alternateHomePaths = {
+  en: buildLocalizedPath("en", "/"),
+  "pt-BR": buildLocalizedPath("pt-BR", "/")
+}
 
 useMeta(() => ({
   title: t("home.meta.title"),
@@ -142,6 +149,11 @@ useMeta(() => ({
     }
   },
   link: {
+    canonical: {
+      rel: "canonical",
+      href: buildCanonicalUrl(localizedHomePath.value)
+    },
+    ...buildAlternateLocaleLinks(alternateHomePaths),
     heroImage: {
       rel: "preload",
       as: "image",
@@ -157,11 +169,11 @@ const calculatorCards = computed(() =>
     slug: calculator.slug,
     title: t(`calculators.${calculator.key}.toolName`),
     summary: t(`calculators.${calculator.key}.summary`),
-    to: `/calculators/${calculator.slug}`
+    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`)
   }))
 )
 
-const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || "/")
+const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || localizedHomePath.value)
 </script>
 
 <style scoped>

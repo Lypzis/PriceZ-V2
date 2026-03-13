@@ -14,7 +14,7 @@
 
         <q-toolbar-title>
           <router-link
-            to="/"
+            :to="localizedHomePath"
             class="brand-link"
           >
             <span class="brand-icon-wrap">
@@ -181,6 +181,7 @@
 <script setup>
 import { computed, onMounted, ref, watch } from "vue"
 import { useQuasar } from "quasar"
+import { useRoute, useRouter } from "vue-router"
 import SiteFooter from "src/components/SiteFooter.vue"
 import { calculators } from "src/data/calculators"
 import { setLocale, useI18nText } from "src/i18n"
@@ -189,16 +190,29 @@ import {
   hasStoredLocalePreference,
   markCountryPromptCompleted
 } from "src/i18n/localePreference"
+import { buildLocalizedPath, routeSegmentToLocale } from "src/utils/localeRouting"
 
 const $q = useQuasar()
-const { locale, t } = useI18nText()
+const route = useRoute()
+const router = useRouter()
+const { t } = useI18nText()
 const leftDrawerOpen = ref(false)
 const showCountryPrompt = ref(false)
 const isDarkMode = computed(() => $q.dark.isActive)
+const routeLocale = computed(() => routeSegmentToLocale(route.params.locale))
 const currentLocale = computed({
-  get: () => locale.value,
-  set: (value) => setLocale(value)
+  get: () => routeLocale.value,
+  set: (value) => {
+    const targetPath = buildLocalizedPath(value, route.path)
+    setLocale(value)
+    void router.replace({
+      path: targetPath,
+      query: route.query,
+      hash: route.hash
+    })
+  }
 })
+const localizedHomePath = computed(() => buildLocalizedPath(routeLocale.value, "/"))
 
 const languageOptions = computed(() => [
   { label: t("language.en"), value: "en" },
@@ -206,17 +220,18 @@ const languageOptions = computed(() => [
 ])
 
 const baseNavItems = computed(() => [
-  { label: t("nav.about"), to: "/about" }
+  { label: t("nav.about"), to: buildLocalizedPath(routeLocale.value, "/about") }
 ])
 
 const calculatorNavItems = computed(() =>
   calculators.map((calculator) => ({
     label: t(`calculators.${calculator.key}.name`),
-    to: `/calculators/${calculator.slug}`
+    to: buildLocalizedPath(routeLocale.value, `/calculators/${calculator.slug}`)
   }))
 )
 
 onMounted(() => {
+  setLocale(routeLocale.value)
   const storedPreference = localStorage.getItem("pricez-theme")
 
   if (storedPreference === "dark") {
@@ -225,10 +240,18 @@ onMounted(() => {
     $q.dark.set(false)
   }
 
-  if (!hasStoredLocalePreference() && !hasCompletedCountryPrompt()) {
+  if (!hasStoredLocalePreference() && !hasCompletedCountryPrompt() && route.path === localizedHomePath.value) {
     showCountryPrompt.value = true
   }
 })
+
+watch(
+  () => route.params.locale,
+  (value) => {
+    setLocale(routeSegmentToLocale(value))
+  },
+  { immediate: true }
+)
 
 watch(isDarkMode, (value) => {
   localStorage.setItem("pricez-theme", value ? "dark" : "light")
@@ -239,7 +262,7 @@ function toggleDarkMode () {
 }
 
 function applyCountryLocale (isBrazil) {
-  setLocale(isBrazil ? "pt-BR" : "en")
+  currentLocale.value = isBrazil ? "pt-BR" : "en"
   markCountryPromptCompleted()
   showCountryPrompt.value = false
 }

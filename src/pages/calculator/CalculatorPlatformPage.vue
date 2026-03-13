@@ -642,6 +642,8 @@ import {
   processBatchRows,
   suggestBatchHeaderMappings
 } from "src/utils/batchCsv"
+import { buildLocalizedPath } from "src/utils/localeRouting"
+import { buildAlternateLocaleLinks, buildCanonicalUrl } from "src/utils/seo"
 
 const $q = useQuasar()
 const route = useRoute()
@@ -717,6 +719,28 @@ const pageDescription = computed(() => {
   }
 
   return t("calculator.pageDescription", { platform: calculatorName.value })
+})
+
+const canonicalCalculatorPath = computed(() => {
+  if (!calculator.value) {
+    return route.path
+  }
+
+  return buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}`)
+})
+
+const alternateCalculatorPaths = computed(() => {
+  if (!calculator.value) {
+    return {
+      en: route.path,
+      "pt-BR": route.path
+    }
+  }
+
+  return {
+    en: buildLocalizedPath("en", `/calculators/${calculator.value.slug}`),
+    "pt-BR": buildLocalizedPath("pt-BR", `/calculators/${calculator.value.slug}`)
+  }
 })
 
 const marketplaceSummary = computed(() => {
@@ -906,7 +930,7 @@ const reverseShareQuery = computed(() => ({
 }))
 const reverseShareHref = computed(() =>
   router.resolve({
-    path: calculator.value?.shortPath ? `/${calculator.value.shortPath}` : `/calculators/${platform.value}`,
+    path: buildLocalizedPath(locale.value, `/calculators/${platform.value}`),
     query: reverseShareQuery.value
   }).href
 )
@@ -1059,7 +1083,18 @@ useMeta(() => ({
     description: {
       name: "description",
       content: pageDescription.value || t("calculator.meta.fallbackDescription")
+    },
+    robots: {
+      name: "robots",
+      content: calculator.value ? "index,follow" : "noindex,follow"
     }
+  },
+  link: {
+    canonical: {
+      rel: "canonical",
+      href: buildCanonicalUrl(canonicalCalculatorPath.value)
+    },
+    ...buildAlternateLocaleLinks(alternateCalculatorPaths.value)
   },
   script: {
     faqSchema: {
