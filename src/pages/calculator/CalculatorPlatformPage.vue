@@ -11,7 +11,7 @@
           dense
           no-caps
           align="left"
-          class="text-primary q-mb-md"
+          class="text-primary q-mb-sm"
         >
           <q-tab
             name="single"
@@ -224,7 +224,7 @@
               :label="t('calculator.batch.fileLabel')"
               :hint="t('calculator.batch.dropHint')"
               outlined
-              accept=".csv,text/csv"
+              :accept="SUPPORTED_BATCH_FILE_ACCEPT"
               clearable
               hide-bottom-space
             />
@@ -333,7 +333,7 @@
     <template #result>
       <div
         v-if="calculatorMode === 'single'"
-        class="column q-gutter-sm"
+        class="column"
       >
         <CalculationResult
           :title="t('calculator.result.title')"
@@ -364,7 +364,7 @@
 
       <div
         v-else-if="calculatorMode === 'reverse'"
-        class="column q-gutter-sm"
+        class="column"
       >
         <CalculationResult
           :title="t('calculator.result.title')"
@@ -505,7 +505,12 @@ import { useBlockingProgress } from "src/composables/useBlockingProgress"
 import { useSingleCalculator } from "src/composables/useSingleCalculator"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
-import { analyzeBatchCsv, processBatchRows, stringifyCsv } from "src/utils/batchCsv"
+import {
+  SUPPORTED_BATCH_FILE_ACCEPT,
+  analyzeBatchFile,
+  createBatchResultFile,
+  processBatchRows
+} from "src/utils/batchCsv"
 
 const $q = useQuasar()
 const route = useRoute()
@@ -558,6 +563,7 @@ const batchPreviewRows = ref([])
 const batchPreviewHeaders = ref([])
 const batchParsedRows = ref([])
 const batchValidationErrors = ref([])
+const batchOutputFormat = ref("csv")
 
 const pageTitle = computed(() => calculatorToolName.value || t("calculator.fallbackTitle"))
 const currencyConfig = computed(() => {
@@ -1037,21 +1043,16 @@ async function validateBatchFile () {
   batchPreviewRows.value = []
   batchPreviewHeaders.value = []
   batchValidationErrors.value = []
+  batchOutputFormat.value = "csv"
 
   if (!file) {
     return
   }
 
-  const fileName = String(file.name || "").toLowerCase()
-  if (!fileName.endsWith(".csv")) {
-    batchValidationErrors.value = [t("calculator.batch.unsupported")]
-    return
-  }
-
   try {
-    const content = await file.text()
-    const analysis = analyzeBatchCsv(content, { previewLimit: 5, maxErrors: 20 })
+    const analysis = await analyzeBatchFile(file, { previewLimit: 5, maxErrors: 20 })
 
+    batchOutputFormat.value = analysis.format || "csv"
     batchParsedRows.value = analysis.rows
     batchPreviewRows.value = analysis.previewRows
     batchPreviewHeaders.value = analysis.headers.slice(0, 8)
@@ -1066,12 +1067,11 @@ function downloadBatchResult () {
     return
   }
 
-  const csvOutput = stringifyCsv(batchProcessedRows.value)
-  const blob = new Blob([csvOutput], { type: "text/csv;charset=utf-8;" })
+  const { blob, extension } = createBatchResultFile(batchProcessedRows.value, batchOutputFormat.value)
   const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
   link.href = url
-  link.download = `${calculator.value?.slug || "calculator"}-batch-result.csv`
+  link.download = `${calculator.value?.slug || "calculator"}-batch-result.${extension}`
   link.click()
   URL.revokeObjectURL(url)
 
@@ -1106,6 +1106,9 @@ function formatBatchValidationError (error) {
 
   if (error.code === "empty_file") {
     return t("calculator.batch.errorEmptyFile")
+  }
+  if (error.code === "unsupported_file") {
+    return t("calculator.batch.unsupported")
   }
   if (error.code === "missing_header") {
     return t("calculator.batch.errorMissingHeader", { field: error.field })

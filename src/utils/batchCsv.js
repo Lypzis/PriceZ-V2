@@ -1,3 +1,4 @@
+import * as XLSX from "xlsx"
 import { calculateMetrics } from "src/utils/calculatorMath"
 
 export const REQUIRED_BATCH_HEADERS = [
@@ -9,51 +10,44 @@ export const REQUIRED_BATCH_HEADERS = [
   "ads_fee_percent"
 ]
 
+export const SUPPORTED_BATCH_FILE_ACCEPT = ".csv,.xlsx,.xls,.ods"
+
+const BATCH_FORMATS = {
+  csv: {
+    extension: "csv",
+    mimeType: "text/csv;charset=utf-8;"
+  },
+  xlsx: {
+    extension: "xlsx",
+    mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  },
+  xls: {
+    extension: "xls",
+    mimeType: "application/vnd.ms-excel"
+  },
+  ods: {
+    extension: "ods",
+    mimeType: "application/vnd.oasis.opendocument.spreadsheet"
+  }
+}
+
 export function analyzeBatchCsv (content, options = {}) {
-  const maxErrors = Number(options.maxErrors ?? 50)
-  const previewLimit = Number(options.previewLimit ?? 10)
-  const rows = parseCsvRecords(content || "")
-
-  if (!rows.length) {
-    return {
-      isValid: false,
-      headers: [],
-      previewRows: [],
-      rows: [],
-      rowCount: 0,
-      missingHeaders: [],
-      errors: [{ code: "empty_file" }]
-    }
-  }
-
-  const headers = rows[0].map((header) => String(header || "").trim())
-  const normalizedHeaders = headers.map((header) => normalizeHeader(header))
-  const dataRows = rows.slice(1).filter((row) => row.some((cell) => String(cell || "").trim() !== ""))
-  const rowObjects = dataRows.map((cells) => rowToObject(headers, cells))
-  const missingHeaders = REQUIRED_BATCH_HEADERS.filter((requiredHeader) => !normalizedHeaders.includes(requiredHeader))
-  const errors = missingHeaders.map((header) => ({ code: "missing_header", field: header }))
-
-  if (!missingHeaders.length) {
-    rowObjects.forEach((rowObject, rowIndex) => {
-      const rowNumber = rowIndex + 2
-      validateRowValues(rowObject, rowNumber, errors, maxErrors)
-    })
-  }
-
-  return {
-    isValid: errors.length === 0,
-    headers,
-    previewRows: rowObjects.slice(0, previewLimit),
-    rows: rowObjects,
-    rowCount: rowObjects.length,
-    missingHeaders,
-    errors
-  }
+  return createBatchAnalysisResult(parseCsvRecords(content || ""), [], options, "csv")
 }
 
 export function processBatchCsv (content) {
   const analysis = analyzeBatchCsv(content)
   return processBatchRows(analysis.rows)
+}
+
+export async function analyzeBatchFile (file, options = {}) {
+  const format = getBatchFileFormat(file?.name)
+  if (!format) {
+    return createBatchAnalysisResult([], [{ code: "unsupported_file" }], options, null)
+  }
+
+  const records = await readBatchRecords(file, format)
+  return createBatchAnalysisResult(records, [], options, format)
 }
 
 export function processBatchRows (rows) {
@@ -83,6 +77,27 @@ export function processBatchRows (rows) {
   })
 }
 
+export function createBatchResultFile (rows, format = "csv") {
+  const normalizedFormat = getBatchFileFormat(`result.${format}`) || "csv"
+  const config = BATCH_FORMATS[normalizedFormat]
+
+  if (normalizedFormat === "csv") {
+    const csvOutput = stringifyCsv(rows)
+    return {
+      blob: new Blob([csvOutput], { type: config.mimeType }),
+      extension: config.extension
+    }
+  }
+
+  const workbook = createWorkbookFromRows(rows)
+  const output = XLSX.write(workbook, { bookType: normalizedFormat, type: "array" })
+
+  return {
+    blob: new Blob([output], { type: config.mimeType }),
+    extension: config.extension
+  }
+}
+
 export function stringifyCsv (rows) {
   if (!rows.length) {
     return ""
@@ -104,6 +119,12 @@ export function stringifyCsv (rows) {
   return lines.join("\n")
 }
 
+export function getBatchFileFormat (fileName) {
+  const normalized = String(fileName || "").trim().toLowerCase()
+  const extension = normalized.includes(".") ? normalized.slice(normalized.lastIndexOf(".") + 1) : ""
+  return extension in BATCH_FORMATS ? extension : null
+}
+
 function parseBatchInputs (row) {
   const valueOf = (key) => getRowValue(row, key)
 
@@ -115,6 +136,85 @@ function parseBatchInputs (row) {
     paymentFeePercent: parseBatchNumber(valueOf("payment_fee_percent")),
     adsFeePercent: parseBatchNumber(valueOf("ads_fee_percent"))
   }
+}
+
+async function readBatchRecords (file, format) {
+  if (format === "csv") {
+    return parseCsvRecords(await file.text())
+  }
+
+  const buffer = await file.arrayBuffer()
+  const workbook = XLSX.read(buffer, { type: "array" })
+  const sheetName = workbook.SheetNames[0]
+  if (!sheetName) {
+    return []
+  }
+
+  return XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {
+    header: 1,
+    raw: false,
+    defval: "",
+    blankrows: false
+  })
+}
+
+function createBatchAnalysisResult (records, initialErrors, options, format) {
+  const maxErrors = Number(options.maxErrors ?? 50)
+  const previewLimit = Number(options.previewLimit ?? 10)
+  const rows = normalizeRecords(records)
+  const errors = [...initialErrors]
+
+  if (!rows.length) {
+    return {
+      isValid: false,
+      format,
+      headers: [],
+      previewRows: [],
+      rows: [],
+      rowCount: 0,
+      missingHeaders: [],
+      errors: errors.length ? errors : [{ code: "empty_file" }]
+    }
+  }
+
+  const headers = rows[0].map((header) => String(header || "").trim())
+  const normalizedHeaders = headers.map((header) => normalizeHeader(header))
+  const dataRows = rows.slice(1).filter((row) => row.some((cell) => String(cell || "").trim() !== ""))
+  const rowObjects = dataRows.map((cells) => rowToObject(headers, cells))
+  const missingHeaders = REQUIRED_BATCH_HEADERS.filter((requiredHeader) => !normalizedHeaders.includes(requiredHeader))
+
+  missingHeaders.forEach((header) => {
+    errors.push({ code: "missing_header", field: header })
+  })
+
+  if (!missingHeaders.length) {
+    rowObjects.forEach((rowObject, rowIndex) => {
+      const rowNumber = rowIndex + 2
+      validateRowValues(rowObject, rowNumber, errors, maxErrors)
+    })
+  }
+
+  return {
+    isValid: errors.length === 0,
+    format,
+    headers,
+    previewRows: rowObjects.slice(0, previewLimit),
+    rows: rowObjects,
+    rowCount: rowObjects.length,
+    missingHeaders,
+    errors
+  }
+}
+
+function normalizeRecords (records) {
+  return (records || []).map((row) => (Array.isArray(row) ? row : []))
+}
+
+function createWorkbookFromRows (rows) {
+  const worksheet = XLSX.utils.json_to_sheet(rows || [])
+  const workbook = XLSX.utils.book_new()
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Results")
+  return workbook
 }
 
 function getRowValue (row, key) {
@@ -260,10 +360,10 @@ function detectCsvDelimiter (text) {
 }
 
 function escapeCsvValue (value) {
-  const raw = String(value ?? "")
-  if (!/[",\n]/.test(raw)) {
-    return raw
+  const stringValue = String(value ?? "")
+  if (/[",\n]/.test(stringValue)) {
+    return `"${stringValue.replace(/"/g, "\"\"")}"`
   }
 
-  return `"${raw.replace(/"/g, "\"\"")}"`
+  return stringValue
 }
