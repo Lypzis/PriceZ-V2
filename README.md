@@ -1,124 +1,154 @@
-# 🚀 PriceZ
+# PriceZ
 
-Smart pricing calculators for marketplace sellers.
+PriceZ is a Quasar + Vue application for marketplace sellers who need quick pricing decisions.
 
-PriceZ is a Quasar + Vue SPA focused on fee and pricing calculators for:
+It helps estimate selling price, fees, and profit across:
 - Mercado Livre
 - Shopee
 - Amazon
 - Etsy
 - Shopify
 
----
+Live site: `https://pricezapp.com`
 
-## ✨ Features
+## Current Scope
 
-- Dynamic calculator route: `/calculators/:platform`
-- Reusable calculator UI components
-- Platform-specific info + FAQ
-- FAQ structured data (JSON-LD) on calculator pages
-- SEO-ready page structure
-- Shared site footer and clean responsive navigation
+- Single calculator flow for recommended selling price
+- Reverse calculator flow for profit from an existing sale price
+- Batch processing with `.csv`, `.xlsx`, `.xls`, and `.ods`
+- Batch column mapping for non-standard spreadsheets
+- Batch error report export
+- Platform fee presets with descriptions and notes
+- English and Brazilian Portuguese localized URLs
+- FAQ structured data, canonical URLs, and `hreflang` metadata
+- Accessibility and performance improvements for production pages
 
----
+## Tech Stack
 
-## 🧰 Tech Stack
-
-- [Quasar](https://quasar.dev/) (Vue 3 + Vite)
+- [Quasar](https://quasar.dev/) with Vue 3 and Vite
 - Vue Router
-- pnpm / npm
+- `xlsx` for spreadsheet import/export
+- Vitest for unit tests
+- ESLint + Prettier
 
----
+## Quick Start
 
-## 🏁 Quick Start
+Requirements:
+- Node.js 20+
+- pnpm 9.10+ recommended
 
-### Install dependencies
+Install dependencies:
 
 ```bash
 pnpm install
-# or
-npm install
 ```
 
-### Run in development mode
+Run in development:
 
 ```bash
 pnpm dev
-# or
-npm run dev
 ```
 
----
+Run checks:
 
-## 🗺️ Routes
+```bash
+pnpm lint
+pnpm test
+```
 
-Main pages:
-- `/`
-- `/about`
-- `/privacy-policy`
-- `/terms`
-- `/contact`
+Build for production:
 
-Calculator page:
-- `/calculators/:platform`
+```bash
+pnpm build
+```
 
-Compatibility redirects:
-- `/calculator/:platform` -> `/calculators/:platform`
-- `/terms-of-service` -> `/terms`
+## Routes
 
----
+Primary localized routes:
+- `/en`
+- `/en/about`
+- `/en/privacy-policy`
+- `/en/terms`
+- `/en/contact`
+- `/en/calculators/:platform`
+- `/pt-br`
+- `/pt-br/about`
+- `/pt-br/privacy-policy`
+- `/pt-br/terms`
+- `/pt-br/contact`
+- `/pt-br/calculators/:platform`
 
-## 🧩 Project Structure
+Legacy compatibility redirects:
+- `/` -> `/en`
+- `/about` -> `/en/about`
+- `/privacy-policy` -> `/en/privacy-policy`
+- `/terms` -> `/en/terms`
+- `/contact` -> `/en/contact`
+- `/calculator/:platform` -> `/en/calculators/:platform`
+- `/ml`, `/shp`, `/amz`, `/etsy`, `/sfy` -> canonical calculator URLs
+
+## Main Features
+
+### Calculator Modes
+
+- `Single`: calculate recommended sell price from cost, fees, shipping, and desired profit
+- `Reverse`: calculate actual profit and margin from an existing sell price
+- `Batch`: upload spreadsheets, process many rows, and export the result file
+
+### Batch Processing
+
+- Accepts `.csv`, `.xlsx`, `.xls`, and `.ods`
+- Preserves unknown columns in output
+- Suggests mappings for alternate header names
+- Validates rows before processing
+- Exports a separate error report when validation fails
+
+### Presets
+
+Each supported platform can define marketplace fee presets in `src/data/calculators.js`.
+
+Presets currently support:
+- marketplace fee percentage
+- payment fee percentage
+- ads fee percentage
+- localized label, description, and note
+
+Users can apply a preset, then customize the values manually.
+
+## SEO and Discoverability
+
+- Canonical URLs for indexable pages
+- `hreflang` alternate links for `en` and `pt-BR`
+- FAQ JSON-LD on calculator pages
+- `sitemap.xml`
+- `robots.txt`
+- Open Graph and Twitter card metadata
+
+## Project Structure
 
 ```text
 src/
   components/
-    CalculatorForm.vue
-    CalculationResult.vue
-    ExampleCalculation.vue
-    FAQSection.vue
-    PlatformInfo.vue
-    SiteFooter.vue
-    ToolLayout.vue
+  composables/
+  css/
   data/
-    calculators.js
+  i18n/
   layouts/
-    MainLayout.vue
   pages/
-    IndexPage.vue
-    AboutPage.vue
-    PrivacyPolicyPage.vue
-    TermsOfServicePage.vue
-    ContactPage.vue
     calculator/
-      CalculatorPlatformPage.vue
+  utils/
+tests/
+  unit/
+public/
 ```
 
----
+## Notes
 
-## ➕ Adding a New Calculator Platform
+- The app now uses Vue Router `history` mode.
+- Production hosting must support SPA fallback rewrites.
+- This repo uses `public/_redirects` for compatible hosts such as Netlify.
+- Marketplace fee policies change frequently, so presets are planning references, not official guarantees.
 
-1. Open `src/data/calculators.js`
-2. Add a new platform object with:
-   - `slug`
-   - `name`
-   - `toolName`
-   - `summary`
-   - `marketplaceInfo` (`description`, `highlights`, optional `notice`)
-3. Done. The new platform automatically appears in:
-   - Navigation
-   - Home tools list
-   - Dynamic calculator page (`/calculators/{slug}`)
-
----
-
-## 📝 Notes
-
-- Contact email in the contact page is `contact@pricezapp.com`.
-- Fee policies change frequently; always validate against official marketplace docs.
-
----
-
-## ❤️ Author
+## Author
 
 Built by **Lypzis**.
