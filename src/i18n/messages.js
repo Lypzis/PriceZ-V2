@@ -94,22 +94,28 @@ export const messages = {
     pages: {
       about: {
         title: "About PriceZ",
-        p1: "PriceZ is a simple calculator hub for marketplace sellers.",
-        p2: "Our goal is to help you estimate fees, profit margin, and recommended selling prices faster."
+        p1: "PriceZ is a practical calculator platform built for marketplace sellers.",
+        p2: "Our goal is to help you estimate fees, profit margin, and recommended selling prices quickly and consistently.",
+        p3: "We design tools to be fast, transparent, and easy to use, so you can make pricing decisions with confidence before publishing listings."
       },
       privacy: {
         title: "Privacy Policy",
         p1: "PriceZ does not collect personal data.",
-        p2: "Anonymous usage analytics may be used to improve the service."
+        p2: "Anonymous usage analytics may be used to improve the service.",
+        p3: "We do not sell personal information or use your calculator inputs to identify individual users.",
+        p4: "If you have questions about this Privacy Policy, you may contact us at privacy@pricezapp.com."
       },
       terms: {
         title: "Terms",
         p1: "PriceZ is provided for informational purposes only.",
-        p2: "You are responsible for validating marketplace fees and final pricing decisions before selling."
+        p2: "You are responsible for validating marketplace fees and final pricing decisions before selling.",
+        p3: "Marketplace policies and fee structures may change over time. Always verify current official platform rules before making commercial decisions.",
+        p4: "For questions regarding these Terms, contact contact@pricezapp.com."
       },
       contact: {
         title: "Contact",
-        p1: "For questions about PriceZ, contact:"
+        p1: "If you have questions, feedback, or partnership inquiries, contact contact@pricezapp.com.",
+        p2: "We welcome suggestions for new calculators, usability improvements, and marketplace coverage."
       },
       notFound: {
         title: "Oops. Nothing here...",
@@ -120,6 +126,10 @@ export const messages = {
       fallbackTitle: "Calculator",
       unknownPlatform: "Unknown platform: {platform}",
       pageDescription: "Calculate the ideal selling price for {platform} listings.",
+      mode: {
+        single: "Single",
+        batch: "Batch"
+      },
       form: {
         title: "Calculator tool",
         description: "Enter your values to calculate the recommended selling price.",
@@ -132,6 +142,42 @@ export const messages = {
         paymentFee: "Payment fee (%)",
         adsFee: "Ads fee (%)",
         desiredProfit: "Desired profit"
+      },
+      batch: {
+        title: "Batch calculator tool",
+        description: "Upload a CSV file. Unknown columns are preserved in the output, and only known calculator headers are used for calculation.",
+        fileLabel: "Batch file (.csv)",
+        dropHint: "Drag CSV here or click to upload",
+        run: "Run batch calculation",
+        downloadSample: "Download sample",
+        download: "Download result CSV",
+        noRows: "No valid rows found in file.",
+        unsupported: "Unsupported file format. Please upload a CSV file.",
+        invalidCsv: "Invalid CSV. Download the sample file and try again.",
+        fixErrors: "Fix CSV validation errors before running the calculation.",
+        processed: "Rows processed: {count}",
+        done: "Done, download your result!",
+        processing: "Processing batch file...",
+        validationTitle: "Fix these CSV issues",
+        previewTitle: "CSV preview",
+        rowsDetected: "{count} rows detected",
+        headersOk: "All required columns found.",
+        errorEmptyFile: "CSV file is empty.",
+        errorMissingHeader: "Missing column: {field}",
+        errorRequired: "Row {row}: {field} is required",
+        errorInvalidNumber: "Row {row}: {field} must be a number",
+        errorNegative: "Row {row}: {field} cannot be negative",
+        errorPercentRange: "Row {row}: {field} must be between 0 and 100",
+        expectedHeaders: "Expected calculation headers",
+        expectedList: [
+          "product_cost = product cost",
+          "shipping = shipping value",
+          "desired_profit = desired profit",
+          "marketplace_fee_percent = marketplace fee (%)",
+          "payment_fee_percent = payment fee (%)",
+          "ads_fee_percent = ads fee (%)"
+        ],
+        outputNote: "Output keeps all original columns and appends result columns."
       },
       result: {
         title: "Result",
@@ -191,9 +237,10 @@ export const messages = {
         link: "🔗 {value}"
       },
       notify: {
-        shareCopied: "Share link copied",
+        done: "Done!",
+        linkCopied: "Link copied!",
+        resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
-        resultCopied: "Result copied",
         resultFailed: "Could not copy result"
       },
       meta: {
@@ -371,22 +418,28 @@ export const messages = {
     pages: {
       about: {
         title: "Sobre o PriceZ",
-        p1: "PriceZ é um hub simples de calculadoras para vendedores de marketplace.",
-        p2: "Nosso objetivo é ajudar você a estimar taxas, margem de lucro e preço recomendado mais rápido."
+        p1: "PriceZ é uma plataforma prática de calculadoras para vendedores de marketplace.",
+        p2: "Nosso objetivo é ajudar você a estimar taxas, margem de lucro e preço recomendado com rapidez e consistência.",
+        p3: "Criamos ferramentas para serem rápidas, transparentes e fáceis de usar, para que você tome decisões de preço com mais confiança antes de publicar anúncios."
       },
       privacy: {
         title: "Política de Privacidade",
         p1: "O PriceZ não coleta dados pessoais.",
-        p2: "Análises de uso anônimas podem ser usadas para melhorar o serviço."
+        p2: "Análises de uso anônimas podem ser usadas para melhorar o serviço.",
+        p3: "Não vendemos informações pessoais nem usamos os dados da calculadora para identificar usuários individualmente.",
+        p4: "Se você tiver dúvidas sobre esta Política de Privacidade, pode entrar em contato em privacy@pricezapp.com."
       },
       terms: {
         title: "Termos",
         p1: "O PriceZ é fornecido apenas para fins informativos.",
-        p2: "Você é responsável por validar taxas e decisões finais de precificação antes de vender."
+        p2: "Você é responsável por validar taxas e decisões finais de precificação antes de vender.",
+        p3: "As políticas e estruturas de taxa dos marketplaces podem mudar ao longo do tempo. Sempre confirme as regras oficiais atuais da plataforma antes de tomar decisões comerciais.",
+        p4: "Para dúvidas sobre estes Termos, entre em contato em contact@pricezapp.com."
       },
       contact: {
         title: "Contato",
-        p1: "Para dúvidas sobre o PriceZ, entre em contato:"
+        p1: "Se você tiver dúvidas, feedback ou interesse em parceria, entre em contato em contact@pricezapp.com.",
+        p2: "Também recebemos sugestões de novas calculadoras, melhorias de usabilidade e cobertura de marketplaces."
       },
       notFound: {
         title: "Ops. Nada por aqui...",
@@ -397,6 +450,10 @@ export const messages = {
       fallbackTitle: "Calculadora",
       unknownPlatform: "Plataforma desconhecida: {platform}",
       pageDescription: "Calcule o preço de venda ideal para anúncios em {platform}.",
+      mode: {
+        single: "Individual",
+        batch: "Lote"
+      },
       form: {
         title: "Ferramenta de cálculo",
         description: "Preencha os valores para calcular o preço de venda recomendado.",
@@ -409,6 +466,42 @@ export const messages = {
         paymentFee: "Taxa de pagamento (%)",
         adsFee: "Taxa de anúncios (%)",
         desiredProfit: "Lucro desejado"
+      },
+      batch: {
+        title: "Ferramenta de cálculo em lote",
+        description: "Envie um arquivo CSV. Colunas desconhecidas são preservadas no resultado, e apenas os cabeçalhos conhecidos são usados no cálculo.",
+        fileLabel: "Arquivo em lote (.csv)",
+        dropHint: "Arraste o CSV aqui ou clique para enviar",
+        run: "Executar cálculo em lote",
+        downloadSample: "Baixar exemplo",
+        download: "Baixar CSV de resultado",
+        noRows: "Nenhuma linha válida encontrada no arquivo.",
+        unsupported: "Formato de arquivo não suportado. Envie um arquivo CSV.",
+        invalidCsv: "CSV inválido. Baixe o arquivo de exemplo e tente novamente.",
+        fixErrors: "Corrija os erros de validação do CSV antes de executar o cálculo.",
+        processed: "Linhas processadas: {count}",
+        done: "Concluído, baixe seu resultado!",
+        processing: "Processando arquivo em lote...",
+        validationTitle: "Corrija estes problemas no CSV",
+        previewTitle: "Prévia do CSV",
+        rowsDetected: "{count} linhas detectadas",
+        headersOk: "Todos os cabeçalhos obrigatórios foram encontrados.",
+        errorEmptyFile: "O arquivo CSV está vazio.",
+        errorMissingHeader: "Coluna ausente: {field}",
+        errorRequired: "Linha {row}: {field} é obrigatório",
+        errorInvalidNumber: "Linha {row}: {field} deve ser um número",
+        errorNegative: "Linha {row}: {field} não pode ser negativo",
+        errorPercentRange: "Linha {row}: {field} deve estar entre 0 e 100",
+        expectedHeaders: "Cabeçalhos esperados para cálculo",
+        expectedList: [
+          "product_cost = preço do produto",
+          "shipping = valor de frete",
+          "desired_profit = lucro desejado",
+          "marketplace_fee_percent = taxa do marketplace (%)",
+          "payment_fee_percent = taxa de pagamento (%)",
+          "ads_fee_percent = taxa de anúncios (%)"
+        ],
+        outputNote: "A saída mantém todas as colunas originais e adiciona colunas de resultado."
       },
       result: {
         title: "Resultado",
@@ -468,9 +561,10 @@ export const messages = {
         link: "🔗 {value}"
       },
       notify: {
-        shareCopied: "Link copiado",
+        done: "Concluído!",
+        linkCopied: "Link copiado!",
+        resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",
-        resultCopied: "Resultado copiado",
         resultFailed: "Não foi possível copiar o resultado"
       },
       meta: {

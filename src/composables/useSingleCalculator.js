@@ -1,0 +1,339 @@
+import { computed, ref } from "vue"
+import { copyToClipboard } from "quasar"
+import { calculateMetrics, calculatePrice } from "src/utils/calculatorMath"
+
+export function useSingleCalculator ({
+  t,
+  tm,
+  locale,
+  calculator,
+  platform,
+  calculatorName,
+  route,
+  router,
+  notify
+}) {
+  const formState = ref(createInitialFormState())
+  const optionalFields = ref(createInitialOptionalFields())
+  const submitted = ref(false)
+
+  const currencyConfig = computed(() => {
+    const isPtBr = locale.value === "pt-BR"
+    return {
+      locale: isPtBr ? "pt-BR" : "en-US",
+      currency: isPtBr ? "BRL" : "USD"
+    }
+  })
+
+  const sanitizedInputs = computed(() => ({
+    productCost: normalizeNumber(formState.value.productCost),
+    shipping: optionalFields.value.shipping ? normalizeNumber(formState.value.shipping) : 0,
+    desiredProfit: normalizeNumber(formState.value.desiredProfit),
+    feePercent: normalizeNumber(formState.value.feePercent),
+    paymentFeePercent: optionalFields.value.paymentFee ? normalizeNumber(formState.value.paymentFeePercent) : 0,
+    adsFeePercent: optionalFields.value.adsFee ? normalizeNumber(formState.value.adsFeePercent) : 0
+  }))
+
+  const metrics = computed(() =>
+    calculateMetrics({
+      cost: sanitizedInputs.value.productCost,
+      shipping: sanitizedInputs.value.shipping,
+      desiredProfit: sanitizedInputs.value.desiredProfit,
+      feePercent: sanitizedInputs.value.feePercent,
+      paymentFeePercent: sanitizedInputs.value.paymentFeePercent,
+      adsFeePercent: sanitizedInputs.value.adsFeePercent
+    })
+  )
+
+  const recommendedPrice = computed(() => metrics.value.recommendedPrice)
+  const marketplaceFeeValue = computed(() => metrics.value.marketplaceFeeValue)
+  const paymentFeeValue = computed(() => metrics.value.paymentFeeValue)
+  const adsFeeValue = computed(() => metrics.value.adsFeeValue)
+  const totalFeesValue = computed(() => marketplaceFeeValue.value + paymentFeeValue.value + adsFeeValue.value)
+  const realizedProfit = computed(() => metrics.value.realizedProfit)
+  const profitMargin = computed(() => metrics.value.profitMargin)
+  const showPaymentFeeResult = computed(
+    () => optionalFields.value.paymentFee || sanitizedInputs.value.paymentFeePercent > 0
+  )
+  const showAdsFeeResult = computed(
+    () => optionalFields.value.adsFee || sanitizedInputs.value.adsFeePercent > 0
+  )
+
+  const resultRows = computed(() => {
+    if (!submitted.value || recommendedPrice.value <= 0) {
+      return []
+    }
+
+    const feeRows = [
+      { label: t("calculator.result.marketplace"), value: formatCurrency(marketplaceFeeValue.value), tone: "neutral" },
+      ...(showPaymentFeeResult.value
+        ? [{ label: t("calculator.result.payment"), value: formatCurrency(paymentFeeValue.value), tone: "neutral" }]
+        : []),
+      ...(showAdsFeeResult.value
+        ? [{ label: t("calculator.result.ads"), value: formatCurrency(adsFeeValue.value), tone: "neutral" }]
+        : []),
+      { key: "fees-total-divider", kind: "divider" },
+      {
+        label: t("calculator.result.totalFees"),
+        value: formatCurrency(totalFeesValue.value),
+        tone: "danger"
+      }
+    ]
+
+    return [
+      { key: "fees-heading", kind: "heading", label: t("calculator.result.fees") },
+      ...feeRows,
+      { key: "summary-divider", kind: "divider" },
+      {
+        label: t("calculator.result.recommendedPrice"),
+        value: formatCurrency(recommendedPrice.value),
+        tone: getToneFromSign(realizedProfit.value),
+        featured: true
+      },
+      {
+        label: t("calculator.result.profitMargin"),
+        value: formatPercent(profitMargin.value),
+        tone: getToneFromSign(profitMargin.value)
+      }
+    ]
+  })
+
+  const canShareResult = computed(() => submitted.value && recommendedPrice.value > 0)
+
+  const shareQuery = computed(() => ({
+    cost: String(sanitizedInputs.value.productCost),
+    profit: String(sanitizedInputs.value.desiredProfit),
+    fee: String(sanitizedInputs.value.feePercent),
+    ...(sanitizedInputs.value.shipping > 0
+      ? { ship: String(sanitizedInputs.value.shipping) }
+      : {}),
+    ...(sanitizedInputs.value.paymentFeePercent > 0
+      ? { pfee: String(sanitizedInputs.value.paymentFeePercent) }
+      : {}),
+    ...(sanitizedInputs.value.adsFeePercent > 0
+      ? { afee: String(sanitizedInputs.value.adsFeePercent) }
+      : {})
+  }))
+
+  const shareHref = computed(() =>
+    router.resolve({
+      path: calculator.value?.shortPath ? `/${calculator.value.shortPath}` : `/calculators/${platform.value}`,
+      query: shareQuery.value
+    }).href
+  )
+
+  const shareLink = computed(() => {
+    if (typeof window === "undefined") {
+      return shareHref.value
+    }
+
+    return `${window.location.origin}${shareHref.value}`
+  })
+
+  const resultSummaryText = computed(() => {
+    if (!canShareResult.value) {
+      return ""
+    }
+
+    const feePercentValue = Number(sanitizedInputs.value.feePercent || 0)
+    const paymentFeePercentValue = Number(sanitizedInputs.value.paymentFeePercent || 0)
+    const adsFeePercentValue = Number(sanitizedInputs.value.adsFeePercent || 0)
+    const feePercent =
+      Number.isInteger(feePercentValue) ? `${feePercentValue}%` : `${feePercentValue.toFixed(2)}%`
+    const paymentFeePercent = Number.isInteger(paymentFeePercentValue)
+      ? `${paymentFeePercentValue}%`
+      : `${paymentFeePercentValue.toFixed(2)}%`
+    const adsFeePercent = Number.isInteger(adsFeePercentValue)
+      ? `${adsFeePercentValue}%`
+      : `${adsFeePercentValue.toFixed(2)}%`
+
+    return [
+      t("calculator.shareSummary.title", { platform: calculatorName.value || t("calculator.fallbackTitle") }),
+      "",
+      t("calculator.shareSummary.sellPrice", { value: formatCurrency(recommendedPrice.value) }),
+      t("calculator.shareSummary.profit", { value: formatCurrency(realizedProfit.value) }),
+      t("calculator.shareSummary.margin", { value: formatPercent(profitMargin.value) }),
+      t("calculator.shareSummary.shipping", { value: formatCurrency(sanitizedInputs.value.shipping) }),
+      t("calculator.shareSummary.marketplaceFee", { value: feePercent }),
+      ...(showPaymentFeeResult.value ? [t("calculator.shareSummary.paymentFee", { value: paymentFeePercent })] : []),
+      ...(showAdsFeeResult.value ? [t("calculator.shareSummary.adsFee", { value: adsFeePercent })] : []),
+      "",
+      t("calculator.shareSummary.link", { value: shareLink.value })
+    ].join("\n")
+  })
+
+  const exampleScenario = computed(() => t("calculator.example.scenario"))
+  const exampleInputs = computed(() => tm("calculator.example.inputs") || [])
+
+  const exampleSellPrice = calculatePrice(20, 6, 10, 16)
+  const exampleProfit = 10
+  const exampleProfitMargin = (exampleProfit / exampleSellPrice) * 100
+  const exampleResult = computed(
+    () =>
+      `${t("calculator.result.recommendedPrice")}: ${formatCurrency(exampleSellPrice)} | ${t("calculator.result.profitMargin")}: ${formatPercent(exampleProfitMargin)}`
+  )
+
+  function handleSubmit () {
+    submitted.value = true
+    notify({
+      type: "positive",
+      message: t("calculator.notify.done")
+    })
+  }
+
+  async function copyShareLink () {
+    try {
+      await copyToClipboard(shareLink.value)
+      notify({
+        type: "positive",
+        message: t("calculator.notify.linkCopied")
+      })
+    } catch {
+      notify({
+        type: "negative",
+        message: t("calculator.notify.shareFailed")
+      })
+    }
+  }
+
+  async function copyResultSummary () {
+    try {
+      await copyToClipboard(resultSummaryText.value)
+      notify({
+        type: "positive",
+        message: t("calculator.notify.resultCopied")
+      })
+    } catch {
+      notify({
+        type: "negative",
+        message: t("calculator.notify.resultFailed")
+      })
+    }
+  }
+
+  function applySharedQueryState () {
+    const cost = parseQueryNumber(route.query.cost)
+    const shipping = parseQueryNumber(route.query.ship ?? route.query.shipping)
+    const desiredProfit = parseQueryNumber(route.query.profit)
+    const feePercent = parseQueryNumber(route.query.fee)
+    const paymentFeePercent = parseQueryNumber(route.query.pfee ?? route.query.paymentFee)
+    const adsFeePercent = parseQueryNumber(route.query.afee ?? route.query.adsFee)
+
+    const coreValuesProvided = [cost, desiredProfit].every((value) => value !== null)
+    if (!coreValuesProvided) {
+      return
+    }
+
+    const normalizedFee = feePercent ?? 0
+    const normalizedShipping = shipping ?? 0
+    const normalizedPaymentFee = paymentFeePercent ?? 0
+    const normalizedAdsFee = adsFeePercent ?? 0
+
+    optionalFields.value = {
+      shipping:
+        normalizedShipping > 0 ||
+        Object.prototype.hasOwnProperty.call(route.query, "ship") ||
+        Object.prototype.hasOwnProperty.call(route.query, "shipping"),
+      paymentFee:
+        normalizedPaymentFee > 0 ||
+        Object.prototype.hasOwnProperty.call(route.query, "pfee") ||
+        Object.prototype.hasOwnProperty.call(route.query, "paymentFee"),
+      adsFee:
+        normalizedAdsFee > 0 ||
+        Object.prototype.hasOwnProperty.call(route.query, "afee") ||
+        Object.prototype.hasOwnProperty.call(route.query, "adsFee")
+    }
+
+    formState.value = {
+      productCost: cost,
+      shipping: normalizedShipping,
+      desiredProfit,
+      feePercent: normalizedFee,
+      paymentFeePercent: normalizedPaymentFee,
+      adsFeePercent: normalizedAdsFee
+    }
+
+    submitted.value = normalizedFee + normalizedPaymentFee + normalizedAdsFee < 100
+  }
+
+  function formatCurrency (value) {
+    const number = Number(value || 0)
+    const { locale: localeCode, currency } = currencyConfig.value
+
+    const formattedNumber = number.toLocaleString(localeCode, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })
+    const symbol = currency === "BRL" ? "R$" : "$"
+
+    return `${symbol} ${formattedNumber}`
+  }
+
+  function formatPercent (value) {
+    const number = Number(value || 0)
+    return `${number.toFixed(2)}%`
+  }
+
+  return {
+    formState,
+    optionalFields,
+    resultRows,
+    canShareResult,
+    handleSubmit,
+    copyShareLink,
+    copyResultSummary,
+    applySharedQueryState,
+    exampleScenario,
+    exampleInputs,
+    exampleResult
+  }
+}
+
+function normalizeNumber (value) {
+  const parsed = Number(value)
+  if (Number.isNaN(parsed) || parsed < 0) {
+    return 0
+  }
+
+  return parsed
+}
+
+function getToneFromSign (value) {
+  if (value > 0) {
+    return "profit"
+  }
+
+  if (value < 0) {
+    return "danger"
+  }
+
+  return "neutral"
+}
+
+function createInitialFormState () {
+  return {
+    productCost: null,
+    shipping: null,
+    desiredProfit: null,
+    feePercent: null,
+    paymentFeePercent: null,
+    adsFeePercent: null
+  }
+}
+
+function createInitialOptionalFields () {
+  return {
+    shipping: false,
+    paymentFee: false,
+    adsFee: false
+  }
+}
+
+function parseQueryNumber (value) {
+  const parsed = Number(value)
+  if (Number.isNaN(parsed) || parsed < 0) {
+    return null
+  }
+
+  return parsed
+}

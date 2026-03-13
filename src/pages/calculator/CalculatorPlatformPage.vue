@@ -5,95 +5,235 @@
     :subtitle="pageDescription"
   >
     <template #calculator-form>
-      <CalculatorForm
-        :title="t('calculator.form.title')"
-        :description="t('calculator.form.description')"
-        @submit="handleSubmit"
-      >
-        <template #header-actions>
-          <div class="column items-end">
-            <q-toggle
-              v-model="optionalFields.shipping"
-              dense
-              color="primary"
-              :label="t('calculator.form.includeShipping')"
+      <div class="column q-gutter-md">
+        <q-tabs
+          v-model="calculatorMode"
+          dense
+          no-caps
+          align="left"
+          class="text-primary"
+        >
+          <q-tab
+            name="single"
+            :label="t('calculator.mode.single')"
+          />
+          <q-tab
+            name="batch"
+            :label="t('calculator.mode.batch')"
+          />
+        </q-tabs>
+
+        <CalculatorForm
+          v-if="calculatorMode === 'single'"
+          :title="t('calculator.form.title')"
+          :description="t('calculator.form.description')"
+          @submit="handleSubmit"
+        >
+          <template #header-actions>
+            <div class="column items-end">
+              <q-toggle
+                v-model="optionalFields.shipping"
+                dense
+                color="primary"
+                :label="t('calculator.form.includeShipping')"
+              />
+              <q-toggle
+                v-model="optionalFields.paymentFee"
+                dense
+                color="primary"
+                :label="t('calculator.form.includePaymentFee')"
+              />
+              <q-toggle
+                v-model="optionalFields.adsFee"
+                dense
+                color="primary"
+                :label="t('calculator.form.includeAdsFee')"
+              />
+            </div>
+          </template>
+
+          <div class="column q-gutter-md">
+            <q-input
+              v-model.number="formState.productCost"
+              type="number"
+              :label="t('calculator.form.productCost')"
+              outlined
+              min="0"
+              step="0.01"
             />
-            <q-toggle
-              v-model="optionalFields.paymentFee"
-              dense
-              color="primary"
-              :label="t('calculator.form.includePaymentFee')"
+            <q-input
+              v-if="optionalFields.shipping"
+              v-model.number="formState.shipping"
+              type="number"
+              :label="t('calculator.form.shipping')"
+              outlined
+              min="0"
+              step="0.01"
             />
-            <q-toggle
-              v-model="optionalFields.adsFee"
-              dense
-              color="primary"
-              :label="t('calculator.form.includeAdsFee')"
+            <q-input
+              v-model.number="formState.feePercent"
+              type="number"
+              :label="t('calculator.form.marketplaceFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-if="optionalFields.paymentFee"
+              v-model.number="formState.paymentFeePercent"
+              type="number"
+              :label="t('calculator.form.paymentFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-if="optionalFields.adsFee"
+              v-model.number="formState.adsFeePercent"
+              type="number"
+              :label="t('calculator.form.adsFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-model.number="formState.desiredProfit"
+              type="number"
+              :label="t('calculator.form.desiredProfit')"
+              outlined
+              min="0"
+              step="0.01"
             />
           </div>
-        </template>
+        </CalculatorForm>
 
-        <div class="column q-gutter-md">
-          <q-input
-            v-model.number="formState.productCost"
-            type="number"
-            :label="t('calculator.form.productCost')"
-            outlined
-            min="0"
-            step="0.01"
-          />
-          <q-input
-            v-if="optionalFields.shipping"
-            v-model.number="formState.shipping"
-            type="number"
-            :label="t('calculator.form.shipping')"
-            outlined
-            min="0"
-            step="0.01"
-          />
-          <q-input
-            v-model.number="formState.feePercent"
-            type="number"
-            :label="t('calculator.form.marketplaceFee')"
-            outlined
-            min="0"
-            max="99.99"
-            step="0.01"
-          />
-          <q-input
-            v-if="optionalFields.paymentFee"
-            v-model.number="formState.paymentFeePercent"
-            type="number"
-            :label="t('calculator.form.paymentFee')"
-            outlined
-            min="0"
-            max="99.99"
-            step="0.01"
-          />
-          <q-input
-            v-if="optionalFields.adsFee"
-            v-model.number="formState.adsFeePercent"
-            type="number"
-            :label="t('calculator.form.adsFee')"
-            outlined
-            min="0"
-            max="99.99"
-            step="0.01"
-          />
-          <q-input
-            v-model.number="formState.desiredProfit"
-            type="number"
-            :label="t('calculator.form.desiredProfit')"
-            outlined
-            min="0"
-            step="0.01"
-          />
-        </div>
-      </CalculatorForm>
+        <q-card
+          v-else
+          flat
+          bordered
+        >
+          <q-card-section>
+            <div class="text-h6">{{ t("calculator.batch.title") }}</div>
+            <div class="text-body2 text-grey-7 q-mt-xs">
+              {{ t("calculator.batch.description") }}
+            </div>
+          </q-card-section>
+
+          <q-separator />
+
+          <q-card-section class="q-gutter-md">
+            <q-file
+              v-model="batchFile"
+              :label="t('calculator.batch.fileLabel')"
+              :hint="t('calculator.batch.dropHint')"
+              outlined
+              accept=".csv,text/csv"
+              clearable
+              hide-bottom-space
+            />
+
+            <div>
+              <div class="text-subtitle2">{{ t("calculator.batch.expectedHeaders") }}</div>
+              <ul class="q-mt-xs q-mb-none text-body2 text-grey-7">
+                <li
+                  v-for="item in batchExpectedList"
+                  :key="item"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+              <div class="text-caption text-grey-7 q-mt-xs">{{ t("calculator.batch.outputNote") }}</div>
+            </div>
+
+            <q-banner
+              v-if="batchValidationErrors.length"
+              rounded
+              class="bg-red-1 text-negative"
+            >
+              <div class="text-subtitle2">{{ t("calculator.batch.validationTitle") }}</div>
+              <ul class="q-mt-xs q-mb-none">
+                <li
+                  v-for="item in batchValidationErrors"
+                  :key="item"
+                >
+                  {{ item }}
+                </li>
+              </ul>
+            </q-banner>
+
+            <q-banner
+              v-else-if="batchRowCount > 0"
+              rounded
+              class="bg-green-1 text-positive"
+            >
+              <div>{{ t("calculator.batch.rowsDetected", { count: batchRowCount }) }}</div>
+              <div>{{ t("calculator.batch.headersOk") }}</div>
+            </q-banner>
+
+            <div v-if="batchPreviewRows.length">
+              <div class="text-subtitle2 q-mb-sm">{{ t("calculator.batch.previewTitle") }}</div>
+              <q-markup-table
+                dense
+                flat
+                bordered
+              >
+                <thead>
+                  <tr>
+                    <th
+                      v-for="header in batchPreviewHeaders"
+                      :key="header"
+                      class="text-left"
+                    >
+                      {{ header }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="(row, rowIndex) in batchPreviewRows"
+                    :key="`preview-${rowIndex}`"
+                  >
+                    <td
+                      v-for="header in batchPreviewHeaders"
+                      :key="`${rowIndex}-${header}`"
+                    >
+                      {{ row[header] }}
+                    </td>
+                  </tr>
+                </tbody>
+              </q-markup-table>
+            </div>
+
+            <div class="row justify-end">
+              <q-btn
+                outline
+                no-caps
+                class="q-mr-sm"
+                :label="t('calculator.batch.downloadSample')"
+                @click="downloadBatchSample"
+              />
+              <q-btn
+                color="primary"
+                no-caps
+                :loading="batchProcessing"
+                :disable="batchProcessing || !batchCanRun"
+                :label="t('calculator.batch.run')"
+                @click="handleBatchSubmit"
+              />
+            </div>
+          </q-card-section>
+        </q-card>
+      </div>
     </template>
 
     <template #result>
-      <div class="column q-gutter-sm">
+      <div
+        v-if="calculatorMode === 'single'"
+        class="column q-gutter-sm"
+      >
         <CalculationResult
           :title="t('calculator.result.title')"
           :description="t('calculator.result.description')"
@@ -120,6 +260,39 @@
           />
         </div>
       </div>
+
+      <q-card
+        v-else
+        flat
+        bordered
+      >
+        <q-card-section>
+          <div class="text-h6">{{ t("calculator.result.title") }}</div>
+          <div class="text-body2 text-grey-7 q-mt-xs">{{ t("calculator.result.description") }}</div>
+        </q-card-section>
+        <q-separator />
+        <q-card-section>
+          <div class="text-body1">
+            {{ t("calculator.batch.processed", { count: batchProcessedCount }) }}
+          </div>
+          <div
+            v-if="batchProcessed && !batchProcessedCount"
+            class="text-body2 text-negative q-mt-sm"
+          >
+            {{ t("calculator.batch.noRows") }}
+          </div>
+          <div class="row justify-end q-mt-md">
+            <q-btn
+              color="primary"
+              no-caps
+              icon="download"
+              :disable="!canDownloadBatchResult"
+              :label="t('calculator.batch.download')"
+              @click="downloadBatchResult"
+            />
+          </div>
+        </q-card-section>
+      </q-card>
     </template>
 
     <template #example>
@@ -129,14 +302,20 @@
         :inputs="exampleInputs"
         :result="exampleResult"
       >
-        <div class="q-mt-md">
+        <div
+          v-if="calculatorMode === 'single'"
+          class="q-mt-md"
+        >
           <div class="text-subtitle2 q-mb-xs">{{ t("calculator.example.compute") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.line1") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.line2") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.line3") }}</div>
         </div>
 
-        <div class="q-mt-md">
+        <div
+          v-if="calculatorMode === 'single'"
+          class="q-mt-md"
+        >
           <div class="text-subtitle2 q-mb-xs">{{ t("calculator.example.verify") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.feeLine") }}</div>
           <div class="text-body2 text-grey-8">{{ t("calculator.example.profitLine") }}</div>
@@ -182,8 +361,8 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from "vue"
-import { copyToClipboard, useMeta, useQuasar } from "quasar"
+import { computed, onMounted, ref, watch } from "vue"
+import { useMeta, useQuasar } from "quasar"
 import { useRoute, useRouter } from "vue-router"
 import CalculatorForm from "src/components/CalculatorForm.vue"
 import CalculationResult from "src/components/CalculationResult.vue"
@@ -191,14 +370,18 @@ import ExampleCalculation from "src/components/ExampleCalculation.vue"
 import FAQSection from "src/components/FAQSection.vue"
 import PlatformInfo from "src/components/PlatformInfo.vue"
 import ToolLayout from "src/components/ToolLayout.vue"
+import { useBlockingProgress } from "src/composables/useBlockingProgress"
+import { useSingleCalculator } from "src/composables/useSingleCalculator"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
-import { calculateMetrics, calculatePrice } from "src/utils/calculatorMath"
+import { analyzeBatchCsv, processBatchRows, stringifyCsv } from "src/utils/batchCsv"
 
 const $q = useQuasar()
 const route = useRoute()
 const router = useRouter()
 const { locale, t, tm } = useI18nText()
+const { runBlockingProgress } = useBlockingProgress()
+const batchSampleCsvUrl = new URL("../../assets/pricez_sample_10_rows.csv", import.meta.url).href
 
 const platform = computed(() => {
   const directPlatform = String(route.params.platform || "")
@@ -232,18 +415,15 @@ const calculatorToolName = computed(() => {
   return t(`calculators.${calculator.value.key}.toolName`)
 })
 
-const formState = ref(createInitialFormState())
-const optionalFields = ref(createInitialOptionalFields())
-
-const submitted = ref(false)
-
-const currencyConfig = computed(() => {
-  const isPtBr = locale.value === "pt-BR"
-  return {
-    locale: isPtBr ? "pt-BR" : "en-US",
-    currency: isPtBr ? "BRL" : "USD"
-  }
-})
+const calculatorMode = ref("single")
+const batchFile = ref(null)
+const batchProcessed = ref(false)
+const batchProcessedRows = ref([])
+const batchProcessing = ref(false)
+const batchPreviewRows = ref([])
+const batchPreviewHeaders = ref([])
+const batchParsedRows = ref([])
+const batchValidationErrors = ref([])
 
 const pageTitle = computed(() => calculatorToolName.value || t("calculator.fallbackTitle"))
 
@@ -285,156 +465,34 @@ const marketplaceNotice = computed(() => {
   const value = tm(`calculators.${calculator.value.key}.marketplaceInfo.notice`)
   return typeof value === "string" ? value : ""
 })
-
-const sanitizedInputs = computed(() => ({
-  productCost: normalizeNumber(formState.value.productCost),
-  shipping: optionalFields.value.shipping ? normalizeNumber(formState.value.shipping) : 0,
-  desiredProfit: normalizeNumber(formState.value.desiredProfit),
-  feePercent: normalizeNumber(formState.value.feePercent),
-  paymentFeePercent: optionalFields.value.paymentFee ? normalizeNumber(formState.value.paymentFeePercent) : 0,
-  adsFeePercent: optionalFields.value.adsFee ? normalizeNumber(formState.value.adsFeePercent) : 0
-}))
-
-const metrics = computed(() =>
-  calculateMetrics({
-    cost: sanitizedInputs.value.productCost,
-    shipping: sanitizedInputs.value.shipping,
-    desiredProfit: sanitizedInputs.value.desiredProfit,
-    feePercent: sanitizedInputs.value.feePercent,
-    paymentFeePercent: sanitizedInputs.value.paymentFeePercent,
-    adsFeePercent: sanitizedInputs.value.adsFeePercent
-  })
-)
-
-const recommendedPrice = computed(() => metrics.value.recommendedPrice)
-const marketplaceFeeValue = computed(() => metrics.value.marketplaceFeeValue)
-const paymentFeeValue = computed(() => metrics.value.paymentFeeValue)
-const adsFeeValue = computed(() => metrics.value.adsFeeValue)
-const totalFeesValue = computed(() => marketplaceFeeValue.value + paymentFeeValue.value + adsFeeValue.value)
-const realizedProfit = computed(() => metrics.value.realizedProfit)
-const profitMargin = computed(() => metrics.value.profitMargin)
-const showPaymentFeeResult = computed(
-  () => optionalFields.value.paymentFee || sanitizedInputs.value.paymentFeePercent > 0
-)
-const showAdsFeeResult = computed(
-  () => optionalFields.value.adsFee || sanitizedInputs.value.adsFeePercent > 0
-)
-
-const resultRows = computed(() => {
-  if (!submitted.value || recommendedPrice.value <= 0) {
-    return []
-  }
-
-  const feeRows = [
-    { label: t("calculator.result.marketplace"), value: formatCurrency(marketplaceFeeValue.value), tone: "neutral" },
-    ...(showPaymentFeeResult.value
-      ? [{ label: t("calculator.result.payment"), value: formatCurrency(paymentFeeValue.value), tone: "neutral" }]
-      : []),
-    ...(showAdsFeeResult.value
-      ? [{ label: t("calculator.result.ads"), value: formatCurrency(adsFeeValue.value), tone: "neutral" }]
-      : []),
-    { key: "fees-total-divider", kind: "divider" },
-    {
-      label: t("calculator.result.totalFees"),
-      value: formatCurrency(totalFeesValue.value),
-      tone: "danger"
-    }
-  ]
-
-  return [
-    { key: "fees-heading", kind: "heading", label: t("calculator.result.fees") },
-    ...feeRows,
-    { key: "summary-divider", kind: "divider" },
-    {
-      label: t("calculator.result.recommendedPrice"),
-      value: formatCurrency(recommendedPrice.value),
-      tone: getToneFromSign(realizedProfit.value),
-      featured: true
-    },
-    {
-      label: t("calculator.result.profitMargin"),
-      value: formatPercent(profitMargin.value),
-      tone: getToneFromSign(profitMargin.value)
-    }
-  ]
+const batchProcessedCount = computed(() => batchProcessedRows.value.length)
+const canDownloadBatchResult = computed(() => batchProcessedRows.value.length > 0)
+const batchExpectedList = computed(() => tm("calculator.batch.expectedList") || [])
+const batchRowCount = computed(() => batchParsedRows.value.length)
+const batchCanRun = computed(() => batchParsedRows.value.length > 0 && batchValidationErrors.value.length === 0)
+const {
+  formState,
+  optionalFields,
+  resultRows,
+  canShareResult,
+  handleSubmit,
+  copyShareLink,
+  copyResultSummary,
+  applySharedQueryState,
+  exampleScenario,
+  exampleInputs,
+  exampleResult
+} = useSingleCalculator({
+  t,
+  tm,
+  locale,
+  calculator,
+  platform,
+  calculatorName,
+  route,
+  router,
+  notify: $q.notify
 })
-
-const canShareResult = computed(() => submitted.value && recommendedPrice.value > 0)
-
-const shareQuery = computed(() => ({
-  cost: String(sanitizedInputs.value.productCost),
-  profit: String(sanitizedInputs.value.desiredProfit),
-  fee: String(sanitizedInputs.value.feePercent),
-  ...(sanitizedInputs.value.shipping > 0
-    ? { ship: String(sanitizedInputs.value.shipping) }
-    : {}),
-  ...(sanitizedInputs.value.paymentFeePercent > 0
-    ? { pfee: String(sanitizedInputs.value.paymentFeePercent) }
-    : {}),
-  ...(sanitizedInputs.value.adsFeePercent > 0
-    ? { afee: String(sanitizedInputs.value.adsFeePercent) }
-    : {})
-}))
-
-const shareHref = computed(() =>
-  router.resolve({
-    path: calculator.value?.shortPath ? `/${calculator.value.shortPath}` : `/calculators/${platform.value}`,
-    query: shareQuery.value
-  }).href
-)
-
-const shareLink = computed(() => {
-  if (typeof window === "undefined") {
-    return shareHref.value
-  }
-
-  return `${window.location.origin}${shareHref.value}`
-})
-
-const resultSummaryText = computed(() => {
-  if (!canShareResult.value) {
-    return ""
-  }
-
-  const feePercentValue = Number(sanitizedInputs.value.feePercent || 0)
-  const paymentFeePercentValue = Number(sanitizedInputs.value.paymentFeePercent || 0)
-  const adsFeePercentValue = Number(sanitizedInputs.value.adsFeePercent || 0)
-  const feePercent =
-    Number.isInteger(feePercentValue) ? `${feePercentValue}%` : `${feePercentValue.toFixed(2)}%`
-  const paymentFeePercent = Number.isInteger(paymentFeePercentValue)
-    ? `${paymentFeePercentValue}%`
-    : `${paymentFeePercentValue.toFixed(2)}%`
-  const adsFeePercent = Number.isInteger(adsFeePercentValue)
-    ? `${adsFeePercentValue}%`
-    : `${adsFeePercentValue.toFixed(2)}%`
-
-  return [
-    t("calculator.shareSummary.title", { platform: calculatorName.value || t("calculator.fallbackTitle") }),
-    "",
-    t("calculator.shareSummary.sellPrice", { value: formatCurrency(recommendedPrice.value) }),
-    t("calculator.shareSummary.profit", { value: formatCurrency(realizedProfit.value) }),
-    t("calculator.shareSummary.margin", { value: formatPercent(profitMargin.value) }),
-    t("calculator.shareSummary.shipping", { value: formatCurrency(sanitizedInputs.value.shipping) }),
-    t("calculator.shareSummary.marketplaceFee", { value: feePercent }),
-    ...(showPaymentFeeResult.value ? [t("calculator.shareSummary.paymentFee", { value: paymentFeePercent })] : []),
-    ...(showAdsFeeResult.value ? [t("calculator.shareSummary.adsFee", { value: adsFeePercent })] : []),
-    "",
-    t("calculator.shareSummary.link", { value: shareLink.value })
-  ].join("\n")
-})
-
-const exampleScenario = computed(() => t("calculator.example.scenario"))
-
-const exampleInputs = computed(() => tm("calculator.example.inputs") || [])
-
-const exampleSellPrice = calculatePrice(20, 6, 10, 16)
-const exampleProfit = 10
-const exampleProfitMargin = (exampleProfit / exampleSellPrice) * 100
-
-const exampleResult = computed(
-  () =>
-    `${t("calculator.result.recommendedPrice")}: ${formatCurrency(exampleSellPrice)} | ${t("calculator.result.profitMargin")}: ${formatPercent(exampleProfitMargin)}`
-)
 
 const faqItems = computed(() => [
   {
@@ -489,149 +547,142 @@ onMounted(() => {
   applySharedQueryState()
 })
 
-function handleSubmit () {
-  submitted.value = true
-}
+watch(batchFile, () => {
+  void validateBatchFile()
+})
 
-function formatCurrency (value) {
-  const number = Number(value || 0)
-  const { locale: localeCode, currency } = currencyConfig.value
-
-  const formattedNumber = number.toLocaleString(localeCode, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  })
-  const symbol = currency === "BRL" ? "R$" : "$"
-
-  return `${symbol} ${formattedNumber}`
-}
-
-function formatPercent (value) {
-  const number = Number(value || 0)
-  return `${number.toFixed(2)}%`
-}
-
-function normalizeNumber (value) {
-  const parsed = Number(value)
-  if (Number.isNaN(parsed) || parsed < 0) {
-    return 0
-  }
-
-  return parsed
-}
-
-function getToneFromSign (value) {
-  if (value > 0) {
-    return "profit"
-  }
-
-  if (value < 0) {
-    return "danger"
-  }
-
-  return "neutral"
-}
-
-function createInitialFormState () {
-  return {
-    productCost: null,
-    shipping: null,
-    desiredProfit: null,
-    feePercent: null,
-    paymentFeePercent: null,
-    adsFeePercent: null
-  }
-}
-
-function createInitialOptionalFields () {
-  return {
-    shipping: false,
-    paymentFee: false,
-    adsFee: false
-  }
-}
-
-async function copyShareLink () {
-  try {
-    await copyToClipboard(shareLink.value)
-    $q.notify({
-      type: "positive",
-      message: t("calculator.notify.shareCopied")
-    })
-  } catch {
-    $q.notify({
-      type: "negative",
-      message: t("calculator.notify.shareFailed")
-    })
-  }
-}
-
-async function copyResultSummary () {
-  try {
-    await copyToClipboard(resultSummaryText.value)
-    $q.notify({
-      type: "positive",
-      message: t("calculator.notify.resultCopied")
-    })
-  } catch {
-    $q.notify({
-      type: "negative",
-      message: t("calculator.notify.resultFailed")
-    })
-  }
-}
-
-function applySharedQueryState () {
-  const cost = parseQueryNumber(route.query.cost)
-  const shipping = parseQueryNumber(route.query.ship ?? route.query.shipping)
-  const desiredProfit = parseQueryNumber(route.query.profit)
-  const feePercent = parseQueryNumber(route.query.fee)
-  const paymentFeePercent = parseQueryNumber(route.query.pfee ?? route.query.paymentFee)
-  const adsFeePercent = parseQueryNumber(route.query.afee ?? route.query.adsFee)
-
-  const coreValuesProvided = [cost, desiredProfit].every((value) => value !== null)
-  if (!coreValuesProvided) {
+async function handleBatchSubmit () {
+  if (batchProcessing.value) {
     return
   }
 
-  const normalizedFee = feePercent ?? 0
-  const normalizedShipping = shipping ?? 0
-  const normalizedPaymentFee = paymentFeePercent ?? 0
-  const normalizedAdsFee = adsFeePercent ?? 0
-
-  optionalFields.value = {
-    shipping:
-      normalizedShipping > 0 ||
-      Object.prototype.hasOwnProperty.call(route.query, "ship") ||
-      Object.prototype.hasOwnProperty.call(route.query, "shipping"),
-    paymentFee:
-      normalizedPaymentFee > 0 ||
-      Object.prototype.hasOwnProperty.call(route.query, "pfee") ||
-      Object.prototype.hasOwnProperty.call(route.query, "paymentFee"),
-    adsFee:
-      normalizedAdsFee > 0 ||
-      Object.prototype.hasOwnProperty.call(route.query, "afee") ||
-      Object.prototype.hasOwnProperty.call(route.query, "adsFee")
+  if (!batchCanRun.value) {
+    $q.notify({
+      type: "negative",
+      message: t("calculator.batch.fixErrors")
+    })
+    return
   }
 
-  formState.value = {
-    productCost: cost,
-    shipping: normalizedShipping,
-    desiredProfit,
-    feePercent: normalizedFee,
-    paymentFeePercent: normalizedPaymentFee,
-    adsFeePercent: normalizedAdsFee
-  }
+  batchProcessing.value = true
 
-  submitted.value = normalizedFee + normalizedPaymentFee + normalizedAdsFee < 100
+  try {
+    const rows = await runBlockingProgress({
+      message: t("calculator.batch.processing"),
+      task: () => Promise.resolve(processBatchRows(batchParsedRows.value))
+    })
+
+    batchProcessedRows.value = rows
+    batchProcessed.value = true
+    $q.notify({
+      type: "positive",
+      position: "bottom",
+      message: t("calculator.batch.done")
+    })
+  } catch {
+    $q.notify({
+      type: "negative",
+      message: t("calculator.batch.unsupported")
+    })
+  } finally {
+    batchProcessing.value = false
+  }
 }
 
-function parseQueryNumber (value) {
-  const parsed = Number(value)
-  if (Number.isNaN(parsed) || parsed < 0) {
+async function validateBatchFile () {
+  const file = extractFile(batchFile.value)
+  batchProcessedRows.value = []
+  batchProcessed.value = false
+  batchParsedRows.value = []
+  batchPreviewRows.value = []
+  batchPreviewHeaders.value = []
+  batchValidationErrors.value = []
+
+  if (!file) {
+    return
+  }
+
+  const fileName = String(file.name || "").toLowerCase()
+  if (!fileName.endsWith(".csv")) {
+    batchValidationErrors.value = [t("calculator.batch.unsupported")]
+    return
+  }
+
+  try {
+    const content = await file.text()
+    const analysis = analyzeBatchCsv(content, { previewLimit: 5, maxErrors: 20 })
+
+    batchParsedRows.value = analysis.rows
+    batchPreviewRows.value = analysis.previewRows
+    batchPreviewHeaders.value = analysis.headers.slice(0, 8)
+    batchValidationErrors.value = analysis.errors.map(formatBatchValidationError)
+  } catch {
+    batchValidationErrors.value = [t("calculator.batch.invalidCsv")]
+  }
+}
+
+function downloadBatchResult () {
+  if (!canDownloadBatchResult.value) {
+    return
+  }
+
+  const csvOutput = stringifyCsv(batchProcessedRows.value)
+  const blob = new Blob([csvOutput], { type: "text/csv;charset=utf-8;" })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = url
+  link.download = `${calculator.value?.slug || "calculator"}-batch-result.csv`
+  link.click()
+  URL.revokeObjectURL(url)
+
+  batchFile.value = null
+  batchProcessedRows.value = []
+  batchProcessed.value = false
+  batchParsedRows.value = []
+  batchPreviewRows.value = []
+  batchPreviewHeaders.value = []
+  batchValidationErrors.value = []
+}
+
+function downloadBatchSample () {
+  const link = document.createElement("a")
+  link.href = batchSampleCsvUrl
+  link.download = "pricez_sample_10_rows.csv"
+  link.click()
+}
+
+function extractFile (value) {
+  if (!value) {
     return null
   }
 
-  return parsed
+  return Array.isArray(value) ? value[0] || null : value
+}
+
+function formatBatchValidationError (error) {
+  if (!error || !error.code) {
+    return t("calculator.batch.invalidCsv")
+  }
+
+  if (error.code === "empty_file") {
+    return t("calculator.batch.errorEmptyFile")
+  }
+  if (error.code === "missing_header") {
+    return t("calculator.batch.errorMissingHeader", { field: error.field })
+  }
+  if (error.code === "required") {
+    return t("calculator.batch.errorRequired", { row: error.row, field: error.field })
+  }
+  if (error.code === "invalid_number") {
+    return t("calculator.batch.errorInvalidNumber", { row: error.row, field: error.field })
+  }
+  if (error.code === "negative") {
+    return t("calculator.batch.errorNegative", { row: error.row, field: error.field })
+  }
+  if (error.code === "percent_range") {
+    return t("calculator.batch.errorPercentRange", { row: error.row, field: error.field })
+  }
+
+  return t("calculator.batch.invalidCsv")
 }
 </script>

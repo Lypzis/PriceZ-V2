@@ -115,7 +115,7 @@ src/
 ## 📝 Notes
 
 - This repository is currently MVP-focused.
-- Contact email in the contact page is placeholder: `me@example.com`.
+- Contact email in the contact page is `contact@pricezapp.com`.
 - Fee policies change frequently; always validate against official marketplace docs.
 
 ---

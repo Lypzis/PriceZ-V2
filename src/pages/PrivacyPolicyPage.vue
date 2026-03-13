@@ -8,6 +8,12 @@
       <p class="text-body1 q-ma-none">
         {{ t("pages.privacy.p2") }}
       </p>
+      <p class="text-body1 q-mt-md q-mb-none">
+        {{ t("pages.privacy.p3") }}
+      </p>
+      <p class="text-body1 q-mt-md q-mb-none">
+        {{ t("pages.privacy.p4") }}
+      </p>
     </div>
   </q-page>
 </template>

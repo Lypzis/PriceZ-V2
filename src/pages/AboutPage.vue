@@ -8,6 +8,9 @@
       <p class="text-body1 q-ma-none">
         {{ t("pages.about.p2") }}
       </p>
+      <p class="text-body1 q-mt-md q-mb-none">
+        {{ t("pages.about.p3") }}
+      </p>
     </div>
   </q-page>
 </template>

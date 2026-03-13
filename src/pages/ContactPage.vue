@@ -6,12 +6,7 @@
         {{ t("pages.contact.p1") }}
       </p>
       <p class="text-body1 q-ma-none">
-        <a
-          href="mailto:me@example.com"
-          class="text-primary"
-        >
-          me@example.com
-        </a>
+        {{ t("pages.contact.p2") }}
       </p>
     </div>
   </q-page>
