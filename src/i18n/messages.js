@@ -34,6 +34,7 @@ export const messages = {
       menu: "Menu",
       primary: "Primary navigation",
       calculators: "Calculators",
+      compare: "Compare",
       about: "About",
       pages: "Pages"
     },
@@ -73,6 +74,10 @@ export const messages = {
         "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
       toolsTitle: "Tools",
       toolsIntro: "Pick a calculator by platform:",
+      compareToolTitle: "Marketplace Comparison Calculator",
+      compareToolSummary:
+        "Compare profit, margin, and fee impact across supported marketplaces with one shared product scenario.",
+      openComparisonTool: "Compare marketplaces",
       openCalculator: "Open calculator",
       openCalculatorFor: "Open {platform}",
       faqTitle: "FAQ",
@@ -98,6 +103,79 @@ export const messages = {
           "PriceZ offers marketplace fee and profit calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
         keywords:
           "marketplace calculator, amazon fee calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
+      }
+    },
+    comparison: {
+      pageTitle: "Marketplace Comparison Calculator",
+      pageDescription:
+        "Compare marketplace fees, profit, and margin side by side for Amazon, Etsy, Shopee, Mercado Livre, and Shopify.",
+      introTitle: "Compare marketplaces with one scenario",
+      introDescription:
+        "Enter one sale price, product cost, and shipping value to see which marketplace keeps the strongest profit.",
+      formTitle: "Comparison inputs",
+      formDescription:
+        "Use the same product scenario across all marketplaces, then choose the fee preset you want to compare for each platform.",
+      salePrice: "Selling price",
+      productCost: "Product cost",
+      shipping: "Shipping",
+      presetLabel: "{platform} preset",
+      sortLabel: "Sort results by",
+      sortOptions: {
+        profit: "Highest profit",
+        margin: "Highest margin",
+        fees: "Lowest fees"
+      },
+      submit: "Compare marketplaces",
+      resultTitle: "Comparison results",
+      resultDescription: "Estimated profit after marketplace, payment, and ads fees.",
+      empty: "Run the comparison to see which marketplace performs best.",
+      baselineTitle: "Baseline (no marketplace)",
+      baselineDescription: "This shows the product economics before marketplace fees are applied.",
+      baselineRevenue: "Revenue",
+      baselineCosts: "Costs",
+      baselineProfit: "Profit before fees",
+      baselineMargin: "Margin before fees",
+      bestProfit: "Best profit",
+      openPreset: "Open {platform} preset calculator",
+      totalFees: "Total fees",
+      netProfit: "Net profit",
+      profitMargin: "Profit margin",
+      platformFee: "Marketplace fee",
+      paymentFee: "Payment fee",
+      adsFee: "Ads fee",
+      summaryTitle: "How this comparison helps",
+      summary:
+        "This tool gives sellers a quick answer to a common question: which marketplace keeps the best profit for the same product scenario?",
+      highlights: [
+        "Uses the saved fee presets for each marketplace.",
+        "Lets you compare one sale price across all supported platforms.",
+        "Highlights the best profit result instantly."
+      ],
+      exampleTitle: "Example comparison",
+      exampleScenario:
+        "Compare a product sold for 50 with product cost 20 and shipping 5 across all supported marketplaces.",
+      faqTitle: "Comparison FAQ",
+      faqItems: [
+        {
+          question: "What does the marketplace comparison calculator do?",
+          answer:
+            "It applies a shared product scenario to multiple marketplace fee presets so you can compare total fees, net profit, and profit margin in one view."
+        },
+        {
+          question: "Can I compare different presets for each marketplace?",
+          answer:
+            "Yes. Each marketplace has its own preset selector, so you can compare, for example, Amazon Electronics against Etsy Offsite Ads or Mercado Livre Premium."
+        },
+        {
+          question: "Does this replace the platform-specific calculators?",
+          answer:
+            "No. The comparison tool is for fast ranking and scenario screening. Use the platform calculator pages when you want deeper adjustments and shareable results."
+        }
+      ],
+      notify: {
+        requiredField: "Please fill in: {field}",
+        invalidField: "{field} must be a valid non-negative number",
+        salePricePositive: "Selling price must be greater than 0"
       }
     },
     pages: {
@@ -557,6 +635,7 @@ export const messages = {
       menu: "Menu",
       primary: "Navegação principal",
       calculators: "Calculadoras",
+      compare: "Comparar",
       about: "Sobre",
       pages: "Páginas"
     },
@@ -596,6 +675,10 @@ export const messages = {
         "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
       toolsTitle: "Ferramentas",
       toolsIntro: "Escolha uma calculadora por plataforma:",
+      compareToolTitle: "Calculadora de Comparação de Marketplaces",
+      compareToolSummary:
+        "Compare lucro, margem e impacto das taxas entre marketplaces com um único cenário de produto.",
+      openComparisonTool: "Comparar marketplaces",
       openCalculator: "Abrir calculadora",
       openCalculatorFor: "Abrir {platform}",
       faqTitle: "FAQ",
@@ -621,6 +704,79 @@ export const messages = {
           "PriceZ oferece calculadoras de taxa e lucro para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
         keywords:
           "calculadora marketplace, calculadora amazon, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
+      }
+    },
+    comparison: {
+      pageTitle: "Calculadora de Comparação de Marketplaces",
+      pageDescription:
+        "Compare taxas, lucro e margem lado a lado para Amazon, Etsy, Shopee, Mercado Livre e Shopify.",
+      introTitle: "Compare marketplaces com um único cenário",
+      introDescription:
+        "Informe um preço de venda, custo do produto e frete para descobrir qual marketplace preserva o melhor lucro.",
+      formTitle: "Entradas da comparação",
+      formDescription:
+        "Use o mesmo cenário de produto em todos os marketplaces e escolha o preset de taxas desejado para cada plataforma.",
+      salePrice: "Preço de venda",
+      productCost: "Custo do produto",
+      shipping: "Frete",
+      presetLabel: "Preset de {platform}",
+      sortLabel: "Ordenar resultados por",
+      sortOptions: {
+        profit: "Maior lucro",
+        margin: "Maior margem",
+        fees: "Menores taxas"
+      },
+      submit: "Comparar marketplaces",
+      resultTitle: "Resultados da comparação",
+      resultDescription: "Estimativa de lucro após taxas de marketplace, pagamento e anúncios.",
+      empty: "Execute a comparação para ver qual marketplace performa melhor.",
+      baselineTitle: "Base (sem marketplace)",
+      baselineDescription: "Isto mostra a economia do produto antes da aplicação das taxas do marketplace.",
+      baselineRevenue: "Receita",
+      baselineCosts: "Custos",
+      baselineProfit: "Lucro antes das taxas",
+      baselineMargin: "Margem antes das taxas",
+      bestProfit: "Melhor lucro",
+      openPreset: "Abrir calculadora de preset de {platform}",
+      totalFees: "Taxas totais",
+      netProfit: "Lucro líquido",
+      profitMargin: "Margem de lucro",
+      platformFee: "Taxa do marketplace",
+      paymentFee: "Taxa de pagamento",
+      adsFee: "Taxa de anúncios",
+      summaryTitle: "Como esta comparação ajuda",
+      summary:
+        "Esta ferramenta responde rapidamente a uma dúvida comum do vendedor: qual marketplace preserva o melhor lucro para o mesmo cenário de produto?",
+      highlights: [
+        "Usa os presets de taxas salvos para cada marketplace.",
+        "Permite comparar um mesmo preço de venda em todas as plataformas suportadas.",
+        "Destaca instantaneamente o melhor resultado de lucro."
+      ],
+      exampleTitle: "Exemplo de comparação",
+      exampleScenario:
+        "Compare um produto vendido por 50, com custo 20 e frete 5, em todos os marketplaces suportados.",
+      faqTitle: "FAQ da comparação",
+      faqItems: [
+        {
+          question: "O que a calculadora de comparação de marketplaces faz?",
+          answer:
+            "Ela aplica um mesmo cenário de produto a vários presets de taxas para que você compare taxas totais, lucro líquido e margem de lucro em uma única visão."
+        },
+        {
+          question: "Posso comparar presets diferentes para cada marketplace?",
+          answer:
+            "Sim. Cada marketplace tem seu próprio seletor de preset, então você pode comparar, por exemplo, Amazon Eletrônicos com Etsy Offsite Ads ou Mercado Livre Premium."
+        },
+        {
+          question: "Ela substitui as calculadoras específicas de cada plataforma?",
+          answer:
+            "Não. A comparação serve para triagem rápida e ranking de cenários. Use as páginas de cada calculadora quando quiser ajustes mais profundos e resultados compartilháveis."
+        }
+      ],
+      notify: {
+        requiredField: "Preencha o campo: {field}",
+        invalidField: "{field} deve ser um número válido e não negativo",
+        salePricePositive: "O preço de venda deve ser maior que 0"
       }
     },
     pages: {
@@ -651,7 +807,7 @@ export const messages = {
       },
       notFound: {
         title: "Ops. Nada por aqui...",
-        description: "Esta pagina nao existe ou pode ter sido movida.",
+        description: "Esta página não existe ou pode ter sido movida.",
         goHome: "Voltar para início"
       }
     },
@@ -704,9 +860,9 @@ export const messages = {
         label: "Preset de taxas",
         hint: "Escolha um preset inicial e ajuste se precisar.",
         custom: "Personalizado",
-        customDescription: "Usando sua propria combinacao de taxas em vez de um preset salvo da plataforma.",
-        customNote: "Configuracao manual. Nenhuma suposicao de preset esta sendo aplicada.",
-        defaultNote: "Preset de referencia apenas. Verifique as taxas atuais da plataforma antes de precificar."
+        customDescription: "Usando sua própria combinação de taxas em vez de um preset salvo da plataforma.",
+        customNote: "Configuração manual. Nenhuma suposição de preset está sendo aplicada.",
+        defaultNote: "Preset de referência apenas. Verifique as taxas atuais da plataforma antes de precificar."
       },
       batch: {
         title: "Ferramenta de cálculo em lote",
@@ -855,7 +1011,7 @@ export const messages = {
       },
       presetHub: {
         title: "Calculadoras por preset",
-        description: "Comece com uma combinacao de taxas que corresponde a um cenário comum de venda em {platform}."
+        description: "Comece com uma combinação de taxas que corresponde a um cenário comum de venda em {platform}."
       },
       presetPage: {
         title: "Calculadora de Taxa {platform} {preset}",
@@ -864,7 +1020,7 @@ export const messages = {
         summary:
           "Esta página já carrega o preset {preset} para {platform}. É um bom ponto de partida quando você quer simular {presetDescription}",
         intro:
-          "O preset {preset} começa com uma combinacao salva de taxas para {platform}, para você testar preços rapidamente antes de ajustar cada valor.",
+          "O preset {preset} começa com uma combinação salva de taxas para {platform}, para você testar preços rapidamente antes de ajustar cada valor.",
         recommendation:
           "Use esta página quando quiser uma base mais rápida para precificar em {platform}, com cerca de {totalFee} em taxas percentuais combinadas antes de editar manualmente.",
         snapshotTitle: "Resumo do preset",

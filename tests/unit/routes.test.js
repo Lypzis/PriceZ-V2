@@ -6,6 +6,11 @@ function getMainChildren () {
 }
 
 describe("router routes", () => {
+  it("includes marketplace comparison route", () => {
+    const comparisonRoute = getMainChildren().find((route) => route.path === "compare-marketplaces")
+    expect(comparisonRoute).toBeTruthy()
+  })
+
   it("includes dynamic calculators route", () => {
     const calculatorsRoute = getMainChildren().find((route) => route.path === "calculators/:platform")
     expect(calculatorsRoute).toBeTruthy()
@@ -29,5 +34,10 @@ describe("router routes", () => {
     const legacyTermsRoute = getMainChildren().find((route) => route.path === "terms-of-service")
     expect(typeof legacyTermsRoute?.redirect).toBe("function")
     expect(legacyTermsRoute.redirect({ params: { locale: "pt-br" } })).toBe("/pt-br/terms")
+  })
+
+  it("redirects /compare-marketplaces to localized comparison tool", () => {
+    const redirectRoute = routes.find((route) => route.path === "/compare-marketplaces")
+    expect(redirectRoute?.redirect).toBe("/en/compare-marketplaces")
   })
 })

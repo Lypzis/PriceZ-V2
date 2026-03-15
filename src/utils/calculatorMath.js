@@ -62,3 +62,47 @@ export function calculateMetrics ({
     profitMargin
   }
 }
+
+export function calculateReverseMetrics ({
+  salePrice,
+  cost,
+  shipping,
+  feePercent,
+  paymentFeePercent = 0,
+  adsFeePercent = 0
+}) {
+  const normalizedSalePrice = Number(salePrice)
+  const normalizedCost = Number(cost)
+  const normalizedShipping = Number(shipping)
+  const normalizedFeePercent = Number(feePercent)
+  const normalizedPaymentFeePercent = Number(paymentFeePercent)
+  const normalizedAdsFeePercent = Number(adsFeePercent)
+  const totalFeePercent = normalizedFeePercent + normalizedPaymentFeePercent + normalizedAdsFeePercent
+
+  if (normalizedSalePrice <= 0 || totalFeePercent >= 100) {
+    return {
+      marketplaceFeeValue: 0,
+      paymentFeeValue: 0,
+      adsFeeValue: 0,
+      totalFeesValue: 0,
+      realizedProfit: 0,
+      profitMargin: 0
+    }
+  }
+
+  const marketplaceFeeValue = normalizedSalePrice * (normalizedFeePercent / 100)
+  const paymentFeeValue = normalizedSalePrice * (normalizedPaymentFeePercent / 100)
+  const adsFeeValue = normalizedSalePrice * (normalizedAdsFeePercent / 100)
+  const totalFeesValue = marketplaceFeeValue + paymentFeeValue + adsFeeValue
+  const realizedProfit = normalizedSalePrice - totalFeesValue - normalizedCost - normalizedShipping
+  const profitMargin = (realizedProfit / normalizedSalePrice) * 100
+
+  return {
+    marketplaceFeeValue,
+    paymentFeeValue,
+    adsFeeValue,
+    totalFeesValue,
+    realizedProfit,
+    profitMargin
+  }
+}
