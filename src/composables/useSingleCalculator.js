@@ -11,6 +11,7 @@ export function useSingleCalculator ({
   calculatorName,
   route,
   router,
+  sharePath,
   notify
 }) {
   const formState = ref(createInitialFormState())
@@ -117,7 +118,7 @@ export function useSingleCalculator ({
 
   const shareHref = computed(() =>
     router.resolve({
-      path: buildLocalizedPath(locale.value, `/calculators/${platform.value}`),
+      path: sharePath?.value || buildLocalizedPath(locale.value, `/calculators/${platform.value}`),
       query: shareQuery.value
     }).href
   )
@@ -284,6 +285,12 @@ export function useSingleCalculator ({
     return `${number.toFixed(2)}%`
   }
 
+  function resetSingleCalculatorState () {
+    formState.value = createInitialFormState()
+    optionalFields.value = createInitialOptionalFields()
+    submitted.value = false
+  }
+
   function getSingleValidationError () {
     const requiredFields = [
       {
@@ -349,6 +356,7 @@ export function useSingleCalculator ({
     copyShareLink,
     copyResultSummary,
     applySharedQueryState,
+    resetSingleCalculatorState,
     exampleScenario,
     exampleInputs,
     exampleResult

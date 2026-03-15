@@ -1,6 +1,6 @@
 <template>
   <ToolLayout
-    v-if="calculator"
+    v-if="calculatorPageAvailable"
     :title="pageTitle"
     :subtitle="pageDescription"
   >
@@ -561,9 +561,13 @@
           class="q-mt-md"
         >
           <div class="text-subtitle2 q-mb-xs">{{ t("calculator.example.compute") }}</div>
-          <div class="text-body2 text-grey-8">{{ t("calculator.example.line1") }}</div>
-          <div class="text-body2 text-grey-8">{{ t("calculator.example.line2") }}</div>
-          <div class="text-body2 text-grey-8">{{ t("calculator.example.line3") }}</div>
+          <div
+            v-for="line in exampleComputationLines"
+            :key="line"
+            class="text-body2 text-grey-8"
+          >
+            {{ line }}
+          </div>
         </div>
 
         <div
@@ -571,8 +575,13 @@
           class="q-mt-md"
         >
           <div class="text-subtitle2 q-mb-xs">{{ t("calculator.example.verify") }}</div>
-          <div class="text-body2 text-grey-8">{{ t("calculator.example.feeLine") }}</div>
-          <div class="text-body2 text-grey-8">{{ t("calculator.example.profitLine") }}</div>
+          <div
+            v-for="line in exampleVerificationLines"
+            :key="line"
+            class="text-body2 text-grey-8"
+          >
+            {{ line }}
+          </div>
         </div>
       </ExampleCalculation>
     </template>
@@ -598,6 +607,109 @@
         :items="faqItems"
       />
     </template>
+
+    <section
+      v-if="showPresetHubLinks"
+      class="programmatic-section"
+    >
+      <div class="text-h6 q-mb-sm">{{ t("calculator.presetHub.title") }}</div>
+      <p class="text-body2 text-grey-7 q-mt-none q-mb-md">
+        {{ t("calculator.presetHub.description", { platform: calculatorName }) }}
+      </p>
+      <div class="preset-link-grid">
+        <q-card
+          v-for="card in presetLandingCards"
+          :key="card.path"
+          flat
+          bordered
+        >
+          <q-card-section>
+            <RouterLink
+              :to="card.path"
+              class="preset-link text-subtitle1 text-weight-medium"
+            >
+              {{ card.title }}
+            </RouterLink>
+            <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
+              {{ card.description }}
+            </p>
+          </q-card-section>
+        </q-card>
+      </div>
+    </section>
+
+    <section
+      v-else-if="activePreset"
+      class="programmatic-section"
+    >
+      <q-card
+        flat
+        bordered
+        class="q-mb-md"
+      >
+        <q-card-section>
+          <div class="text-h6 q-mb-sm">{{ t("calculator.presetPage.snapshotTitle") }}</div>
+          <p class="text-body2 text-grey-7 q-mt-none q-mb-md">
+            {{ presetIntroText }}
+          </p>
+          <div class="preset-badge-row q-mb-sm">
+            <q-badge
+              v-for="item in presetBreakdownItems"
+              :key="item"
+              color="primary"
+              outline
+              class="text-body2"
+            >
+              {{ item }}
+            </q-badge>
+          </div>
+          <p class="text-body2 text-grey-8 q-mb-sm">
+            {{ presetRecommendationText }}
+          </p>
+          <p class="text-caption text-grey-7 q-mb-none">
+            {{ presetNote }}
+          </p>
+        </q-card-section>
+      </q-card>
+
+      <div class="text-h6 q-mb-sm">{{ t("calculator.presetPage.relatedTitle") }}</div>
+      <div class="preset-link-grid">
+        <q-card
+          flat
+          bordered
+        >
+          <q-card-section>
+            <RouterLink
+              :to="calculatorHubLink.path"
+              class="preset-link text-subtitle1 text-weight-medium"
+            >
+              {{ calculatorHubLink.title }}
+            </RouterLink>
+            <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
+              {{ calculatorHubLink.description }}
+            </p>
+          </q-card-section>
+        </q-card>
+        <q-card
+          v-for="card in siblingPresetCards"
+          :key="card.path"
+          flat
+          bordered
+        >
+          <q-card-section>
+            <RouterLink
+              :to="card.path"
+              class="preset-link text-subtitle1 text-weight-medium"
+            >
+              {{ card.title }}
+            </RouterLink>
+            <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
+              {{ card.description }}
+            </p>
+          </q-card-section>
+        </q-card>
+      </div>
+    </section>
   </ToolLayout>
 
   <ToolLayout
@@ -608,15 +720,15 @@
       class="bg-red-1 text-negative"
       rounded
     >
-      {{ t("calculator.unknownPlatform", { platform }) }}
+      {{ fallbackMessage }}
     </q-banner>
   </ToolLayout>
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from "vue"
+import { computed, ref, watch } from "vue"
 import { copyToClipboard, useMeta, useQuasar } from "quasar"
-import { useRoute, useRouter } from "vue-router"
+import { RouterLink, useRoute, useRouter } from "vue-router"
 import CalculatorForm from "src/components/CalculatorForm.vue"
 import CalculationResult from "src/components/CalculationResult.vue"
 import ExampleCalculation from "src/components/ExampleCalculation.vue"
@@ -625,8 +737,13 @@ import PlatformInfo from "src/components/PlatformInfo.vue"
 import ToolLayout from "src/components/ToolLayout.vue"
 import { useBlockingProgress } from "src/composables/useBlockingProgress"
 import { useSingleCalculator } from "src/composables/useSingleCalculator"
-import { calculators } from "src/data/calculators"
+import {
+  calculators,
+  getCalculatorBySlug,
+  getCalculatorPresetById
+} from "src/data/calculators"
 import { useI18nText } from "src/i18n"
+import { calculateMetrics } from "src/utils/calculatorMath"
 import {
   applyPresetToState,
   CUSTOM_PRESET_ID,
@@ -648,6 +765,7 @@ import {
   buildBreadcrumbSchema,
   buildCanonicalUrl,
   buildFaqSchema,
+  buildItemListSchema,
   buildSocialMeta,
   buildStructuredDataScript,
   buildWebApplicationSchema
@@ -674,7 +792,11 @@ const platform = computed(() => {
   return calculators.find((item) => item.shortPath === shortcut)?.slug || ""
 })
 
-const calculator = computed(() => calculators.find((item) => item.slug === platform.value))
+const routePresetId = computed(() => String(route.params.preset || ""))
+const hasPresetRoute = computed(() => routePresetId.value.length > 0)
+const calculator = computed(() => getCalculatorBySlug(platform.value))
+const activePreset = computed(() => getCalculatorPresetById(calculator.value, routePresetId.value))
+const calculatorPageAvailable = computed(() => Boolean(calculator.value) && (!hasPresetRoute.value || Boolean(activePreset.value)))
 
 const calculatorName = computed(() => {
   if (!calculator.value) {
@@ -691,6 +813,9 @@ const calculatorToolName = computed(() => {
 
   return t(`calculators.${calculator.value.key}.toolName`)
 })
+const presetLabel = computed(() => (activePreset.value ? getPresetLabel(activePreset.value.id) : ""))
+const presetDescription = computed(() => (activePreset.value ? getPresetDescription(activePreset.value.id) : ""))
+const presetNote = computed(() => (activePreset.value ? getPresetNote(activePreset.value.id) : ""))
 
 const calculatorMode = ref("single")
 const reverseFormState = ref(createInitialReverseFormState())
@@ -712,7 +837,6 @@ const batchHeaderMappings = ref({})
 const batchAppliedMappings = ref({})
 const batchInitialErrors = ref([])
 
-const pageTitle = computed(() => calculatorToolName.value || t("calculator.fallbackTitle"))
 const currencyConfig = computed(() => {
   const isPtBr = locale.value === "pt-BR"
   return {
@@ -721,9 +845,32 @@ const currencyConfig = computed(() => {
   }
 })
 
+const pageTitle = computed(() => {
+  if (!calculator.value) {
+    return t("calculator.fallbackTitle")
+  }
+
+  if (activePreset.value) {
+    return t("calculator.presetPage.title", {
+      platform: calculatorName.value,
+      preset: presetLabel.value
+    })
+  }
+
+  return calculatorToolName.value || t("calculator.fallbackTitle")
+})
+
 const pageDescription = computed(() => {
   if (!calculator.value) {
     return ""
+  }
+
+  if (activePreset.value) {
+    return t("calculator.presetPage.description", {
+      platform: calculatorName.value,
+      preset: presetLabel.value,
+      presetDescription: presetDescription.value
+    })
   }
 
   return t("calculator.pageDescription", { platform: calculatorName.value })
@@ -734,7 +881,8 @@ const canonicalCalculatorPath = computed(() => {
     return route.path
   }
 
-  return buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}`)
+  const suffix = activePreset.value ? `/${activePreset.value.id}` : ""
+  return buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}${suffix}`)
 })
 const localizedHomePath = computed(() => buildLocalizedPath(locale.value, "/"))
 
@@ -746,9 +894,11 @@ const alternateCalculatorPaths = computed(() => {
     }
   }
 
+  const suffix = activePreset.value ? `/${activePreset.value.id}` : ""
+
   return {
-    en: buildLocalizedPath("en", `/calculators/${calculator.value.slug}`),
-    "pt-BR": buildLocalizedPath("pt-BR", `/calculators/${calculator.value.slug}`)
+    en: buildLocalizedPath("en", `/calculators/${calculator.value.slug}${suffix}`),
+    "pt-BR": buildLocalizedPath("pt-BR", `/calculators/${calculator.value.slug}${suffix}`)
   }
 })
 
@@ -757,11 +907,23 @@ const marketplaceSummary = computed(() => {
     return ""
   }
 
+  if (activePreset.value) {
+    return t("calculator.presetPage.summary", {
+      platform: calculatorName.value,
+      preset: presetLabel.value,
+      presetDescription: presetDescription.value
+    })
+  }
+
   const value = tm(`calculators.${calculator.value.key}.marketplaceInfo.description`)
   return typeof value === "string" ? value : ""
 })
 
 const platformHighlights = computed(() => {
+  if (activePreset.value) {
+    return buildPresetHighlights(activePreset.value)
+  }
+
   if (!calculator.value) {
     return tm("calculator.fallbackHighlights") || []
   }
@@ -781,6 +943,16 @@ const marketplaceNotice = computed(() => {
 
   const value = tm(`calculators.${calculator.value.key}.marketplaceInfo.notice`)
   return typeof value === "string" ? value : ""
+})
+const fallbackMessage = computed(() => {
+  if (calculator.value && hasPresetRoute.value) {
+    return t("calculator.unknownPreset", {
+      preset: routePresetId.value,
+      platform: calculatorName.value
+    })
+  }
+
+  return t("calculator.unknownPlatform", { platform: platform.value })
 })
 const batchProcessedCount = computed(() => batchProcessedRows.value.length)
 const canDownloadBatchResult = computed(() => batchProcessedRows.value.length > 0)
@@ -814,6 +986,72 @@ const batchErrorReportRows = computed(() =>
 )
 const canDownloadBatchErrors = computed(() => batchErrorReportRows.value.length > 0)
 const calculatorPresets = computed(() => calculator.value?.presets || [])
+const presetTotalFeePercent = computed(() => {
+  if (!activePreset.value) {
+    return 0
+  }
+
+  return normalizeNumber(activePreset.value.feePercent) +
+    normalizeNumber(activePreset.value.paymentFeePercent) +
+    normalizeNumber(activePreset.value.adsFeePercent)
+})
+const presetBreakdownItems = computed(() => {
+  if (!activePreset.value) {
+    return []
+  }
+
+  const items = [
+    t("calculator.presetPage.marketplaceBreakdown", {
+      value: formatCompactPercent(activePreset.value.feePercent)
+    })
+  ]
+
+  if (normalizeNumber(activePreset.value.paymentFeePercent) > 0) {
+    items.push(
+      t("calculator.presetPage.paymentBreakdown", {
+        value: formatCompactPercent(activePreset.value.paymentFeePercent)
+      })
+    )
+  }
+
+  if (normalizeNumber(activePreset.value.adsFeePercent) > 0) {
+    items.push(
+      t("calculator.presetPage.adsBreakdown", {
+        value: formatCompactPercent(activePreset.value.adsFeePercent)
+      })
+    )
+  }
+
+  items.push(
+    t("calculator.presetPage.totalBreakdown", {
+      value: formatCompactPercent(presetTotalFeePercent.value)
+    })
+  )
+
+  return items
+})
+const presetIntroText = computed(() => {
+  if (!activePreset.value) {
+    return ""
+  }
+
+  return t("calculator.presetPage.intro", {
+    platform: calculatorName.value,
+    preset: presetLabel.value,
+    presetDescription: presetDescription.value
+  })
+})
+const presetRecommendationText = computed(() => {
+  if (!activePreset.value) {
+    return ""
+  }
+
+  return t("calculator.presetPage.recommendation", {
+    platform: calculatorName.value,
+    preset: presetLabel.value,
+    totalFee: formatCompactPercent(presetTotalFeePercent.value)
+  })
+})
 const calculatorPresetOptions = computed(() => [
   { label: t("calculator.preset.custom"), value: CUSTOM_PRESET_ID, disable: true },
   ...calculatorPresets.value.map((preset) => ({
@@ -831,6 +1069,23 @@ const activeSinglePresetDescription = computed(() => getPresetDescription(active
 const activeSinglePresetNote = computed(() => getPresetNote(activeSinglePresetId.value))
 const activeReversePresetDescription = computed(() => getPresetDescription(activeReversePresetId.value))
 const activeReversePresetNote = computed(() => getPresetNote(activeReversePresetId.value))
+const presetLandingCards = computed(() =>
+  calculatorPresets.value.map((preset) => ({
+    id: preset.id,
+    title: getPresetPageTitle(preset.id),
+    description: getPresetPageDescription(preset.id),
+    path: buildPresetPagePath(preset.id)
+  }))
+)
+const showPresetHubLinks = computed(() => calculatorPageAvailable.value && !activePreset.value && presetLandingCards.value.length > 0)
+const siblingPresetCards = computed(() =>
+  presetLandingCards.value.filter((card) => card.id !== activePreset.value?.id)
+)
+const calculatorHubLink = computed(() => ({
+  title: calculatorToolName.value,
+  description: calculator.value ? t(`calculators.${calculator.value.key}.summary`) : "",
+  path: calculator.value ? buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}`) : localizedHomePath.value
+}))
 const singlePresetSelection = computed({
   get: () => activeSinglePresetId.value,
   set: (presetId) => selectSinglePreset(presetId)
@@ -939,7 +1194,7 @@ const reverseShareQuery = computed(() => ({
 }))
 const reverseShareHref = computed(() =>
   router.resolve({
-    path: buildLocalizedPath(locale.value, `/calculators/${platform.value}`),
+    path: canonicalCalculatorPath.value,
     query: reverseShareQuery.value
   }).href
 )
@@ -951,6 +1206,37 @@ const reverseShareLink = computed(() => {
   return `${window.location.origin}${reverseShareHref.value}`
 })
 const reverseCanShareResult = computed(() => reverseResultRows.value.length > 0)
+const presetExampleConfig = computed(() => {
+  if (!calculator.value || !activePreset.value) {
+    return null
+  }
+
+  const base = calculator.value.seoExample || {}
+  const productCost = normalizeNumber(base.productCost)
+  const shipping = normalizeNumber(base.shipping)
+  const desiredProfit = normalizeNumber(base.desiredProfit)
+  const feePercent = normalizeNumber(activePreset.value.feePercent)
+  const paymentFeePercent = normalizeNumber(activePreset.value.paymentFeePercent)
+  const adsFeePercent = normalizeNumber(activePreset.value.adsFeePercent)
+  const metrics = calculateMetrics({
+    cost: productCost,
+    shipping,
+    desiredProfit,
+    feePercent,
+    paymentFeePercent,
+    adsFeePercent
+  })
+
+  return {
+    productCost,
+    shipping,
+    desiredProfit,
+    feePercent,
+    paymentFeePercent,
+    adsFeePercent,
+    metrics
+  }
+})
 const reverseExampleMetrics = computed(() => {
   const salePrice = 150
   const productCost = 80
@@ -973,6 +1259,16 @@ const activeExampleScenario = computed(() => {
     return t("calculator.exampleModes.reverse.scenario")
   }
 
+  if (presetExampleConfig.value) {
+    return t("calculator.presetPage.exampleScenario", {
+      platform: calculatorName.value,
+      preset: presetLabel.value,
+      productCost: formatCompactNumber(presetExampleConfig.value.productCost),
+      shipping: formatCompactNumber(presetExampleConfig.value.shipping),
+      desiredProfit: formatCompactNumber(presetExampleConfig.value.desiredProfit)
+    })
+  }
+
   return exampleScenario.value
 })
 const activeExampleInputs = computed(() => {
@@ -981,6 +1277,10 @@ const activeExampleInputs = computed(() => {
   }
   if (calculatorMode.value === "reverse") {
     return tm("calculator.exampleModes.reverse.inputs") || []
+  }
+
+  if (presetExampleConfig.value) {
+    return buildPresetExampleInputs(presetExampleConfig.value)
   }
 
   return exampleInputs.value
@@ -997,7 +1297,68 @@ const activeExampleResult = computed(() => {
     ].join(" | ")
   }
 
+  if (presetExampleConfig.value) {
+    return [
+      `${t("calculator.result.recommendedPrice")}: ${formatCurrency(presetExampleConfig.value.metrics.recommendedPrice)}`,
+      `${t("calculator.result.profitMargin")}: ${formatPercent(presetExampleConfig.value.metrics.profitMargin)}`,
+      `${t("calculator.result.totalFees")}: ${formatCurrency(buildTotalFeeValue(presetExampleConfig.value.metrics))}`
+    ].join(" | ")
+  }
+
   return exampleResult.value
+})
+const exampleComputationLines = computed(() => {
+  if (!presetExampleConfig.value) {
+    return [
+      t("calculator.example.line1"),
+      t("calculator.example.line2"),
+      t("calculator.example.line3")
+    ]
+  }
+
+  const { productCost, shipping, desiredProfit, feePercent, paymentFeePercent, adsFeePercent, metrics } = presetExampleConfig.value
+  const totalFeePercent = feePercent + paymentFeePercent + adsFeePercent
+  const numerator = productCost + shipping + desiredProfit
+  const denominator = 1 - (totalFeePercent / 100)
+
+  return [
+    t("calculator.presetPage.exampleLine1", {
+      productCost: formatCompactNumber(productCost),
+      shipping: formatCompactNumber(shipping),
+      desiredProfit: formatCompactNumber(desiredProfit),
+      totalFee: formatCompactPercent(totalFeePercent)
+    }),
+    t("calculator.presetPage.exampleLine2", {
+      numerator: formatCompactNumber(numerator),
+      denominator: denominator.toFixed(3)
+    }),
+    t("calculator.presetPage.exampleLine3", {
+      recommendedPrice: formatCompactNumber(metrics.recommendedPrice)
+    })
+  ]
+})
+const exampleVerificationLines = computed(() => {
+  if (!presetExampleConfig.value) {
+    return [
+      t("calculator.example.feeLine"),
+      t("calculator.example.profitLine")
+    ]
+  }
+
+  const { productCost, shipping, desiredProfit, metrics } = presetExampleConfig.value
+
+  return [
+    t("calculator.presetPage.feeLine", {
+      totalFees: formatCompactNumber(buildTotalFeeValue(metrics))
+    }),
+    t("calculator.presetPage.profitLine", {
+      recommendedPrice: formatCompactNumber(metrics.recommendedPrice),
+      totalFees: formatCompactNumber(buildTotalFeeValue(metrics)),
+      productCost: formatCompactNumber(productCost),
+      shipping: formatCompactNumber(shipping),
+      desiredProfit: formatCompactNumber(desiredProfit)
+    })
+  ]
 })
 const reverseResultSummaryText = computed(() => {
   if (!reverseCanShareResult.value) {
@@ -1039,6 +1400,7 @@ const {
   copyShareLink,
   copyResultSummary,
   applySharedQueryState,
+  resetSingleCalculatorState,
   exampleScenario,
   exampleInputs,
   exampleResult
@@ -1051,25 +1413,56 @@ const {
   calculatorName,
   route,
   router,
+  sharePath: canonicalCalculatorPath,
   notify: $q.notify
 })
 
-const faqItems = computed(() => [
-  {
-    question: t("calculator.faq.whatIsFee", {
-      platform: calculatorName.value || t("calculator.fallbackTitle")
-    }),
-    answer: marketplaceSummary.value || t("calculator.faq.defaultFeeAnswer")
-  },
-  {
-    question: t("calculator.faq.marginQuestion"),
-    answer: t("calculator.faq.marginAnswer")
-  },
-  {
-    question: t("calculator.faq.sellPriceQuestion"),
-    answer: t("calculator.faq.sellPriceAnswer")
+const faqItems = computed(() => {
+  if (activePreset.value) {
+    return [
+      {
+        question: t("calculator.presetPage.faqIncludedQuestion", {
+          platform: calculatorName.value,
+          preset: presetLabel.value
+        }),
+        answer: t("calculator.presetPage.faqIncludedAnswer", {
+          platform: calculatorName.value,
+          preset: presetLabel.value,
+          breakdown: presetBreakdownItems.value.join(", "),
+          note: presetNote.value
+        })
+      },
+      {
+        question: t("calculator.presetPage.faqUseQuestion", {
+          platform: calculatorName.value,
+          preset: presetLabel.value
+        }),
+        answer: presetRecommendationText.value
+      },
+      {
+        question: t("calculator.presetPage.faqAdjustQuestion"),
+        answer: t("calculator.presetPage.faqAdjustAnswer")
+      }
+    ]
   }
-])
+
+  return [
+    {
+      question: t("calculator.faq.whatIsFee", {
+        platform: calculatorName.value || t("calculator.fallbackTitle")
+      }),
+      answer: marketplaceSummary.value || t("calculator.faq.defaultFeeAnswer")
+    },
+    {
+      question: t("calculator.faq.marginQuestion"),
+      answer: t("calculator.faq.marginAnswer")
+    },
+    {
+      question: t("calculator.faq.sellPriceQuestion"),
+      answer: t("calculator.faq.sellPriceAnswer")
+    }
+  ]
+})
 
 const faqSchema = computed(() => buildFaqSchema(faqItems.value))
 const breadcrumbSchema = computed(() =>
@@ -1078,15 +1471,30 @@ const breadcrumbSchema = computed(() =>
       name: "PriceZ",
       path: localizedHomePath.value
     },
+    ...(calculator.value
+      ? [{
+          name: calculatorToolName.value,
+          path: buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}`)
+        }]
+      : []),
     {
       name: pageTitle.value,
       path: canonicalCalculatorPath.value
     }
   ])
 )
+const presetListSchema = computed(() => {
+  const items = (activePreset.value ? siblingPresetCards.value : presetLandingCards.value).map((card) => ({
+    name: card.title,
+    description: card.description,
+    path: card.path
+  }))
+
+  return buildItemListSchema(items)
+})
 const calculatorAppSchema = computed(() =>
   buildWebApplicationSchema({
-    name: calculator.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
+    name: calculatorPageAvailable.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
     description: pageDescription.value || t("calculator.meta.fallbackDescription"),
     path: canonicalCalculatorPath.value,
     inLanguage: locale.value,
@@ -1102,7 +1510,7 @@ const calculatorAppSchema = computed(() =>
 )
 
 useMeta(() => ({
-  title: calculator.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
+  title: calculatorPageAvailable.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
   meta: {
     description: {
       name: "description",
@@ -1110,10 +1518,10 @@ useMeta(() => ({
     },
     robots: {
       name: "robots",
-      content: calculator.value ? "index,follow" : "noindex,follow"
+      content: calculatorPageAvailable.value ? "index,follow" : "noindex,follow"
     },
     ...buildSocialMeta({
-      title: calculator.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
+      title: calculatorPageAvailable.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
       description: pageDescription.value || t("calculator.meta.fallbackDescription"),
       path: canonicalCalculatorPath.value,
       locale: locale.value
@@ -1129,22 +1537,22 @@ useMeta(() => ({
   script: {
     calculatorAppSchema: buildStructuredDataScript("calculator-app-schema", calculatorAppSchema.value),
     breadcrumbSchema: buildStructuredDataScript("calculator-breadcrumb-schema", breadcrumbSchema.value),
-    faqSchema: buildStructuredDataScript("calculator-faq-schema", faqSchema.value)
+    faqSchema: buildStructuredDataScript("calculator-faq-schema", faqSchema.value),
+    ...(presetLandingCards.value.length
+      ? {
+          presetListSchema: buildStructuredDataScript("calculator-preset-list-schema", presetListSchema.value)
+        }
+      : {})
   }
 }))
 
-onMounted(() => {
-  applySharedQueryState()
-  applyReverseQueryState()
-
-  if (!hasSingleSharedQuery()) {
-    restoreStoredPreset("single")
-  }
-
-  if (!hasReverseSharedQuery()) {
-    restoreStoredPreset("reverse")
-  }
-})
+watch(
+  () => route.fullPath,
+  () => {
+    syncStateFromRoute()
+  },
+  { immediate: true }
+)
 
 watch(batchFile, () => {
   void validateBatchFile()
@@ -1157,6 +1565,51 @@ watch(
   },
   { deep: true }
 )
+
+function syncStateFromRoute () {
+  syncSingleStateFromRoute()
+  syncReverseStateFromRoute()
+}
+
+function syncSingleStateFromRoute () {
+  resetSingleCalculatorState()
+
+  if (!calculatorPageAvailable.value) {
+    return
+  }
+
+  if (hasSingleSharedQuery()) {
+    applySharedQueryState()
+    return
+  }
+
+  if (activePreset.value) {
+    selectSinglePreset(activePreset.value.id)
+    return
+  }
+
+  restoreStoredPreset("single")
+}
+
+function syncReverseStateFromRoute () {
+  resetReverseState()
+
+  if (!calculatorPageAvailable.value) {
+    return
+  }
+
+  if (hasReverseSharedQuery()) {
+    applyReverseQueryState()
+    return
+  }
+
+  if (activePreset.value) {
+    selectReversePreset(activePreset.value.id)
+    return
+  }
+
+  restoreStoredPreset("reverse")
+}
 
 async function handleBatchSubmit () {
   if (batchProcessing.value) {
@@ -1427,6 +1880,13 @@ function restoreStoredPreset (mode) {
   selectReversePreset(storedPresetId)
 }
 
+function resetReverseState () {
+  reverseFormState.value = createInitialReverseFormState()
+  reverseOptionalFields.value = createInitialOptionalFields()
+  reverseSubmitted.value = false
+  calculatorMode.value = "single"
+}
+
 function downloadBatchSample () {
   const link = document.createElement("a")
   link.href = batchSampleCsvUrl
@@ -1449,6 +1909,33 @@ function hasSingleSharedQuery () {
 
 function hasReverseSharedQuery () {
   return String(route.query.mode || "").toLowerCase() === "reverse"
+}
+
+function buildPresetPagePath (presetId, targetLocale = locale.value) {
+  if (!calculator.value) {
+    return localizedHomePath.value
+  }
+
+  return buildLocalizedPath(targetLocale, `/calculators/${calculator.value.slug}/${presetId}`)
+}
+
+function getPresetPageTitle (presetId) {
+  return t("calculator.presetPage.title", {
+    platform: calculatorName.value,
+    preset: getPresetLabel(presetId)
+  })
+}
+
+function getPresetPageDescription (presetId) {
+  if (!getCalculatorPresetById(calculator.value, presetId)) {
+    return ""
+  }
+
+  return t("calculator.presetPage.description", {
+    platform: calculatorName.value,
+    preset: getPresetLabel(presetId),
+    presetDescription: getPresetDescription(presetId)
+  })
 }
 
 function getPresetLabel (presetId) {
@@ -1518,6 +2005,47 @@ function clearStoredPreset (mode) {
   }
 
   window.localStorage.removeItem(key)
+}
+
+function buildPresetHighlights (preset) {
+  return [
+    t("calculator.presetPage.marketplaceHighlight", {
+      value: formatCompactPercent(preset.feePercent)
+    }),
+    ...(normalizeNumber(preset.paymentFeePercent) > 0
+      ? [t("calculator.presetPage.paymentHighlight", { value: formatCompactPercent(preset.paymentFeePercent) })]
+      : []),
+    ...(normalizeNumber(preset.adsFeePercent) > 0
+      ? [t("calculator.presetPage.adsHighlight", { value: formatCompactPercent(preset.adsFeePercent) })]
+      : []),
+    t("calculator.presetPage.totalHighlight", {
+      value: formatCompactPercent(
+        normalizeNumber(preset.feePercent) +
+        normalizeNumber(preset.paymentFeePercent) +
+        normalizeNumber(preset.adsFeePercent)
+      )
+    }),
+    presetDescription.value
+  ].filter(Boolean)
+}
+
+function buildPresetExampleInputs (config) {
+  return [
+    `product_cost = ${formatCompactNumber(config.productCost)}`,
+    `shipping = ${formatCompactNumber(config.shipping)}`,
+    `desired_profit = ${formatCompactNumber(config.desiredProfit)}`,
+    `marketplace_fee_percent = ${formatCompactNumber(config.feePercent)}`,
+    ...(config.paymentFeePercent > 0
+      ? [`payment_fee_percent = ${formatCompactNumber(config.paymentFeePercent)}`]
+      : []),
+    ...(config.adsFeePercent > 0
+      ? [`ads_fee_percent = ${formatCompactNumber(config.adsFeePercent)}`]
+      : [])
+  ]
+}
+
+function buildTotalFeeValue (metrics) {
+  return metrics.marketplaceFeeValue + metrics.paymentFeeValue + metrics.adsFeeValue
 }
 
 function formatBatchValidationError (error) {
@@ -1663,6 +2191,16 @@ function formatCurrency (value) {
 function formatPercent (value) {
   const number = Number(value || 0)
   return `${number.toFixed(2)}%`
+}
+
+function formatCompactPercent (value) {
+  const number = Number(value || 0)
+  return Number.isInteger(number) ? `${number}%` : `${number.toFixed(2).replace(/\.?0+$/, "")}%`
+}
+
+function formatCompactNumber (value) {
+  const number = Number(value || 0)
+  return Number.isInteger(number) ? String(number) : number.toFixed(2).replace(/\.?0+$/, "")
 }
 
 function normalizeNumber (value) {

@@ -2,7 +2,7 @@ import { spawn } from "node:child_process"
 import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
-import { calculators } from "../src/data/calculators.js"
+import { buildPresetCalculatorRoutes, calculators } from "../src/data/calculators.js"
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const projectRoot = join(__dirname, "..")
@@ -33,7 +33,8 @@ function buildLocalizedRoutes () {
 
   return locales.flatMap((locale) => [
     ...basePages.map((page) => (page ? `/${locale}/${page}` : `/${locale}`)),
-    ...calculators.map((calculator) => `/${locale}/calculators/${calculator.slug}`)
+    ...calculators.map((calculator) => `/${locale}/calculators/${calculator.slug}`),
+    ...buildPresetCalculatorRoutes([locale])
   ])
 }
 

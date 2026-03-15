@@ -33,8 +33,18 @@
   status = 301
 
 [[redirects]]
+  from = "/calculators/:platform/:preset"
+  to = "/en/calculators/:platform/:preset"
+  status = 301
+
+[[redirects]]
   from = "/calculators/:platform"
   to = "/en/calculators/:platform"
+  status = 301
+
+[[redirects]]
+  from = "/calculator/:platform/:preset"
+  to = "/en/calculators/:platform/:preset"
   status = 301
 
 [[redirects]]
@@ -58,8 +68,18 @@
   status = 301
 
 [[redirects]]
+  from = "/en/calculator/:platform/:preset"
+  to = "/en/calculators/:platform/:preset"
+  status = 301
+
+[[redirects]]
   from = "/pt-br/calculator/:platform"
   to = "/pt-br/calculators/:platform"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculator/:platform/:preset"
+  to = "/pt-br/calculators/:platform/:preset"
   status = 301
 
 [[redirects]]

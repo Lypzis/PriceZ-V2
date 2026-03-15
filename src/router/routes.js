@@ -6,8 +6,20 @@ const localizedChildren = [
   { path: "terms-of-service", redirect: (to) => `/${to.params.locale}/terms` },
   { path: "contact", component: () => import("pages/ContactPage.vue") },
   {
+    path: "calculators/:platform/:preset",
+    component: () => import("pages/calculator/CalculatorPlatformPage.vue")
+  },
+  {
     path: "calculators/:platform",
     component: () => import("pages/calculator/CalculatorPlatformPage.vue")
+  },
+  {
+    path: "calculator/:platform/:preset",
+    redirect: (to) => ({
+      path: `/${to.params.locale}/calculators/${to.params.platform}/${to.params.preset}`,
+      query: to.query,
+      hash: to.hash
+    })
   },
   {
     path: "calculator/:platform",
@@ -68,9 +80,25 @@ const routes = [
     }
   },
   {
+    path: "/calculators/:platform/:preset",
+    redirect: (to) => ({
+      path: `/en/calculators/${to.params.platform}/${to.params.preset}`,
+      query: to.query,
+      hash: to.hash
+    })
+  },
+  {
     path: "/calculators/:platform",
     redirect: (to) => ({
       path: `/en/calculators/${to.params.platform}`,
+      query: to.query,
+      hash: to.hash
+    })
+  },
+  {
+    path: "/calculator/:platform/:preset",
+    redirect: (to) => ({
+      path: `/en/calculators/${to.params.platform}/${to.params.preset}`,
       query: to.query,
       hash: to.hash
     })
