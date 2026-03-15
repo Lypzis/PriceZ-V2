@@ -128,6 +128,7 @@ export const messages = {
       },
       notFound: {
         title: "Oops. Nothing here...",
+        description: "This page does not exist or may have moved.",
         goHome: "Go Home"
       }
     },
@@ -609,6 +610,7 @@ export const messages = {
       },
       notFound: {
         title: "Ops. Nada por aqui...",
+        description: "Esta pagina nao existe ou pode ter sido movida.",
         goHome: "Voltar para início"
       }
     },

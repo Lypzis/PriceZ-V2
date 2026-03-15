@@ -198,6 +198,7 @@ const router = useRouter()
 const { t } = useI18nText()
 const leftDrawerOpen = ref(false)
 const showCountryPrompt = ref(false)
+const isPrerendering = typeof window !== "undefined" && window.__PRERENDER_INJECTED__?.prerender === true
 const isDarkMode = computed(() => $q.dark.isActive)
 const routeLocale = computed(() => routeSegmentToLocale(route.params.locale))
 const currentLocale = computed({
@@ -240,7 +241,7 @@ onMounted(() => {
     $q.dark.set(false)
   }
 
-  if (!hasStoredLocalePreference() && !hasCompletedCountryPrompt() && route.path === localizedHomePath.value) {
+  if (!isPrerendering && !hasStoredLocalePreference() && !hasCompletedCountryPrompt() && route.path === localizedHomePath.value) {
     showCountryPrompt.value = true
   }
 })

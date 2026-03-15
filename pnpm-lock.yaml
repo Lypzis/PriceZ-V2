@@ -11,6 +11,12 @@ importers:
       '@quasar/extras':
         specifier: ^1.16.4
         version: 1.17.0
+      compression:
+        specifier: ^1.7.5
+        version: 1.8.1
+      express:
+        specifier: ^4.21.2
+        version: 4.22.1
       quasar:
         specifier: ^2.16.0
         version: 2.18.6
