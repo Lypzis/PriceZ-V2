@@ -19,7 +19,7 @@
           >
             <span class="brand-icon-wrap">
               <img
-                src="/icons/icon-192.png"
+                src="/icons/favicon-32x32.png"
                 :alt="t('brand.iconAlt')"
                 class="brand-icon"
                 width="20"

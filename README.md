@@ -124,6 +124,31 @@ Users can apply a preset, then customize the values manually.
 - `robots.txt`
 - Open Graph and Twitter card metadata
 
+## Product Roadmap
+
+Next tool ideas, ordered by leverage and fit with the current pricing engine:
+
+1. Marketplace comparison calculator
+   One product input, multiple platform outputs. Helps sellers decide where a listing is most profitable.
+2. Break-even calculator
+   Shows the minimum sale price needed to avoid a loss after fees, shipping, and cost.
+3. Discount impact calculator
+   Estimates profit and margin after a planned discount or campaign price change.
+4. Target margin calculator
+   Similar to the current flow, but driven by desired margin percentage instead of profit amount.
+5. Bundle pricing calculator
+   Models kits and multi-unit offers with combined product cost and shared shipping.
+6. Ad spend / ROAS calculator
+   Helps sellers estimate allowable acquisition cost while protecting profit.
+7. Fee assumption tracker
+   A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
+
+Current recommendation:
+- Build `Marketplace comparison calculator` first.
+- Build `Break-even calculator` second.
+- Build `Discount impact calculator` third.
+- Wait for Search Console results from the new preset landing pages before expanding the SEO page set further.
+
 ## Project Structure
 
 ```text
@@ -144,9 +169,8 @@ public/
 
 ## Notes
 
-- The app now uses Vue Router `history` mode.
-- Production hosting must support SPA fallback rewrites.
-- This repo uses `public/_redirects` for compatible hosts such as Netlify.
+- Production deploys as prerendered static HTML.
+- Netlify publishes `dist/static` using the settings in `netlify.toml`.
 - Marketplace fee policies change frequently, so presets are planning references, not official guarantees.
 
 ## Author

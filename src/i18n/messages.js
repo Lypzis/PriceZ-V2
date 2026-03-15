@@ -67,7 +67,7 @@ export const messages = {
       heroSubtitle:
         "Compare marketplace fees, estimate margins, and choose profitable prices before you publish listings.",
       startCalculator: "Start with a calculator",
-      learnMore: "Learn more",
+      learnMore: "About PriceZ",
       whatIsTitle: "What is PriceZ?",
       whatIsDescription:
         "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
@@ -590,7 +590,7 @@ export const messages = {
       heroSubtitle:
         "Compare taxas de marketplace, estime margens e escolha preços lucrativos antes de publicar seus anúncios.",
       startCalculator: "Começar com uma calculadora",
-      learnMore: "Saiba mais",
+      learnMore: "Sobre o PriceZ",
       whatIsTitle: "O que é o PriceZ?",
       whatIsDescription:
         "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",

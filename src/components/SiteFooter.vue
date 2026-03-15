@@ -3,7 +3,7 @@
     <div class="content-wrapper footer-content">
       <div class="footer-brand text-body2 text-grey-7">
         <img
-          src="/icons/icon-192.png"
+          src="/icons/favicon-32x32.png"
           :alt="t('brand.iconAlt')"
           class="footer-logo"
           width="18"
