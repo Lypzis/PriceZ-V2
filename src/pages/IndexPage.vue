@@ -29,21 +29,21 @@
         <div class="hero-logo-wrap">
           <picture>
             <source
-              :srcset="`${heroLogo320Webp} 320w, ${heroLogo640Webp} 640w`"
-              sizes="(max-width: 699px) 220px, 320px"
+              :srcset="`${heroLogo192Webp} 192w, ${heroLogo384Webp} 384w`"
+              sizes="(max-width: 699px) 180px, 280px"
               type="image/webp"
             >
             <source
-              :srcset="`${heroLogo320Png} 320w, ${heroLogo640Png} 640w`"
-              sizes="(max-width: 699px) 220px, 320px"
+              :srcset="`${heroLogo192Png} 192w, ${heroLogo384Png} 384w`"
+              sizes="(max-width: 699px) 180px, 280px"
               type="image/png"
             >
             <img
-              :src="heroLogo640Png"
+              :src="heroLogo384Png"
               :alt="t('brand.logoAlt')"
               class="hero-logo"
-              width="640"
-              height="640"
+              width="384"
+              height="384"
               decoding="async"
               fetchpriority="high"
             >
@@ -124,10 +124,10 @@ import { computed } from "vue"
 import { RouterLink } from "vue-router"
 import { useMeta } from "quasar"
 import FAQSection from "src/components/FAQSection.vue"
-import heroLogo320Png from "src/assets/logo-320.png"
-import heroLogo640Png from "src/assets/logo-640.png"
-import heroLogo320Webp from "src/assets/logo-320.webp"
-import heroLogo640Webp from "src/assets/logo-640.webp"
+import heroLogo192Png from "src/assets/logo-192.png"
+import heroLogo384Png from "src/assets/logo-384.png"
+import heroLogo192Webp from "src/assets/logo-192.webp"
+import heroLogo384Webp from "src/assets/logo-384.webp"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import { buildLocalizedPath } from "src/utils/localeRouting"
@@ -202,9 +202,9 @@ useMeta(() => ({
     heroImage: {
       rel: "preload",
       as: "image",
-      href: heroLogo640Webp,
-      imagesrcset: `${heroLogo320Webp} 320w, ${heroLogo640Webp} 640w`,
-      imagesizes: "(max-width: 699px) 220px, 320px"
+      href: heroLogo384Webp,
+      imagesrcset: `${heroLogo192Webp} 192w, ${heroLogo384Webp} 384w`,
+      imagesizes: "(max-width: 699px) 180px, 280px"
     }
   },
   script: {
@@ -241,7 +241,7 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
 }
 
 .hero-logo {
-  width: min(100%, 220px);
+  width: min(100%, 180px);
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: contain;
@@ -284,7 +284,7 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
   }
 
   .hero-grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 40px;
   }
 
@@ -293,7 +293,7 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
   }
 
   .hero-logo {
-    width: min(100%, 320px);
+    width: min(100%, 280px);
   }
 
   .calculator-grid {
