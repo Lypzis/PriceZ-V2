@@ -118,6 +118,8 @@ export const messages = {
       salePrice: "Selling price",
       productCost: "Product cost",
       shipping: "Shipping",
+      copyShareLink: "Copy share link",
+      copyResult: "Copy result",
       sliderTitle: "Price simulator",
       sliderHint: "Move the slider to simulate price changes across every marketplace instantly.",
       sliderRange: "Range: {min} to {max}",
@@ -175,10 +177,27 @@ export const messages = {
             "No. The comparison tool is for fast ranking and scenario screening. Use the platform calculator pages when you want deeper adjustments and shareable results."
         }
       ],
+      shareSummary: {
+        title: "📦 PriceZ marketplace comparison",
+        salePrice: "Selling price: {value}",
+        productCost: "Product cost: {value}",
+        shipping: "Shipping: {value}",
+        sortBy: "Sorted by: {value}",
+        bestPlatform: "🏆 Best platform: {platform} ({preset})",
+        bestProfit: "Profit: {profit}",
+        bestMargin: "Margin: {margin}",
+        platformLine: "{platform} ({preset}) -> Profit: {profit} | Margin: {margin} | Fees: {fees}",
+        link: "🔗 {value}"
+      },
       notify: {
+        done: "Done!",
         requiredField: "Please fill in: {field}",
         invalidField: "{field} must be a valid non-negative number",
-        salePricePositive: "Selling price must be greater than 0"
+        salePricePositive: "Selling price must be greater than 0",
+        linkCopied: "Link copied!",
+        resultCopied: "Result copied!",
+        shareFailed: "Could not copy share link",
+        resultFailed: "Could not copy result"
       }
     },
     pages: {
@@ -722,6 +741,8 @@ export const messages = {
       salePrice: "Preço de venda",
       productCost: "Custo do produto",
       shipping: "Frete",
+      copyShareLink: "Copiar link",
+      copyResult: "Copiar resultado",
       sliderTitle: "Simulador de preço",
       sliderHint: "Mova o controle para simular mudanças de preço instantaneamente em todos os marketplaces.",
       sliderRange: "Faixa: {min} até {max}",
@@ -779,10 +800,27 @@ export const messages = {
             "Não. A comparação serve para triagem rápida e ranking de cenários. Use as páginas de cada calculadora quando quiser ajustes mais profundos e resultados compartilháveis."
         }
       ],
+      shareSummary: {
+        title: "📦 Comparação de marketplaces PriceZ",
+        salePrice: "Preço de venda: {value}",
+        productCost: "Custo do produto: {value}",
+        shipping: "Frete: {value}",
+        sortBy: "Ordenado por: {value}",
+        bestPlatform: "🏆 Melhor plataforma: {platform} ({preset})",
+        bestProfit: "Lucro: {profit}",
+        bestMargin: "Margem: {margin}",
+        platformLine: "{platform} ({preset}) -> Lucro: {profit} | Margem: {margin} | Taxas: {fees}",
+        link: "🔗 {value}"
+      },
       notify: {
+        done: "Concluído!",
         requiredField: "Preencha o campo: {field}",
         invalidField: "{field} deve ser um número válido e não negativo",
-        salePricePositive: "O preço de venda deve ser maior que 0"
+        salePricePositive: "O preço de venda deve ser maior que 0",
+        linkCopied: "Link copiado!",
+        resultCopied: "Resultado copiado!",
+        shareFailed: "Não foi possível copiar o link",
+        resultFailed: "Não foi possível copiar o resultado"
       }
     },
     pages: {

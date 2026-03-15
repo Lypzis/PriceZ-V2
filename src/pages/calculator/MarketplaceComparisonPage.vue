@@ -100,6 +100,24 @@
               {{ t("comparison.resultDescription") }}
             </div>
           </div>
+          <div class="col-12 col-md-auto row q-gutter-sm">
+            <q-btn
+              flat
+              color="primary"
+              no-caps
+              :disable="!canShareResult"
+              :label="t('comparison.copyShareLink')"
+              @click="copyShareLink"
+            />
+            <q-btn
+              flat
+              color="primary"
+              no-caps
+              :disable="!canShareResult"
+              :label="t('comparison.copyResult')"
+              @click="copyResultSummary"
+            />
+          </div>
           <div class="col-12 col-md-4">
             <q-select
               v-model="sortBy"
@@ -299,8 +317,9 @@
 </template>
 
 <script setup>
-import { computed, ref } from "vue"
-import { useMeta, useQuasar } from "quasar"
+import { computed, ref, watch } from "vue"
+import { copyToClipboard, useMeta, useQuasar } from "quasar"
+import { useRoute, useRouter } from "vue-router"
 import CalculatorForm from "src/components/CalculatorForm.vue"
 import ExampleCalculation from "src/components/ExampleCalculation.vue"
 import FAQSection from "src/components/FAQSection.vue"
@@ -309,6 +328,11 @@ import ToolLayout from "src/components/ToolLayout.vue"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import { buildSalePriceSliderConfig } from "src/utils/comparisonSlider"
+import {
+  buildComparisonShareQuery,
+  hasComparisonShareQuery,
+  parseComparisonShareState
+} from "src/utils/comparisonShare"
 import { buildLocalizedPath } from "src/utils/localeRouting"
 import { buildMarketplaceComparison, sortMarketplaceComparisonEntries } from "src/utils/marketplaceComparison"
 import {
@@ -323,6 +347,8 @@ import {
 } from "src/utils/seo"
 
 const $q = useQuasar()
+const route = useRoute()
+const router = useRouter()
 const { locale, t, tm } = useI18nText()
 
 const formState = ref({
@@ -420,6 +446,7 @@ const comparisonCards = computed(() =>
     }
   })
 )
+const canShareResult = computed(() => submitted.value && comparisonCards.value.length > 0)
 const comparisonHighlights = computed(() => tm("comparison.highlights") || [])
 const comparisonFaqItems = computed(() => tm("comparison.faqItems") || [])
 const sortOptions = computed(() => [
@@ -450,6 +477,67 @@ const exampleResult = computed(() => {
       return `${platform}: ${formatCurrency(entry.metrics.realizedProfit)}`
     })
     .join(" | ")
+})
+const comparisonShareQuery = computed(() =>
+  buildComparisonShareQuery({
+    salePrice: normalizedInputs.value.salePrice,
+    productCost: normalizedInputs.value.productCost,
+    shipping: normalizedInputs.value.shipping,
+    sortBy: sortBy.value,
+    selectedPresetIds: selectedPresetIds.value
+  })
+)
+const comparisonShareHref = computed(() =>
+  router.resolve({
+    path: localizedComparisonPath.value,
+    query: comparisonShareQuery.value
+  }).href
+)
+const comparisonShareLink = computed(() => {
+  if (typeof window === "undefined") {
+    return comparisonShareHref.value
+  }
+
+  return `${window.location.origin}${comparisonShareHref.value}`
+})
+const comparisonResultSummaryText = computed(() => {
+  if (!canShareResult.value) {
+    return ""
+  }
+
+  const bestPlatform = comparisonCards.value[0]
+
+  return [
+    t("comparison.shareSummary.title"),
+    "",
+    t("comparison.shareSummary.salePrice", { value: formatCurrency(normalizedInputs.value.salePrice) }),
+    t("comparison.shareSummary.productCost", { value: formatCurrency(normalizedInputs.value.productCost) }),
+    t("comparison.shareSummary.shipping", { value: formatCurrency(normalizedInputs.value.shipping) }),
+    t("comparison.shareSummary.sortBy", { value: getSortLabel(sortBy.value) }),
+    ...(bestPlatform
+      ? [
+          "",
+          t("comparison.shareSummary.bestPlatform", {
+            platform: bestPlatform.platform,
+            preset: bestPlatform.preset
+          }),
+          t("comparison.shareSummary.bestProfit", { profit: bestPlatform.netProfit }),
+          t("comparison.shareSummary.bestMargin", { margin: bestPlatform.profitMargin })
+        ]
+      : []),
+    "",
+    ...comparisonCards.value.map((card) =>
+      t("comparison.shareSummary.platformLine", {
+        platform: card.platform,
+        preset: card.preset,
+        profit: card.netProfit,
+        margin: card.profitMargin,
+        fees: card.totalFees
+      })
+    ),
+    "",
+    t("comparison.shareSummary.link", { value: comparisonShareLink.value })
+  ].join("\n")
 })
 const comparisonFaqSchema = computed(() => buildFaqSchema(comparisonFaqItems.value))
 const comparisonBreadcrumbSchema = computed(() =>
@@ -517,6 +605,14 @@ useMeta(() => ({
   }
 }))
 
+watch(
+  () => route.fullPath,
+  () => {
+    syncStateFromRoute()
+  },
+  { immediate: true }
+)
+
 function handleSubmit () {
   const validationError = getValidationError()
   if (validationError) {
@@ -529,11 +625,79 @@ function handleSubmit () {
   }
 
   submitted.value = true
+  $q.notify({
+    type: "positive",
+    position: "bottom",
+    message: t("comparison.notify.done")
+  })
+}
+
+async function copyShareLink () {
+  if (!canShareResult.value) {
+    return
+  }
+
+  try {
+    await copyToClipboard(comparisonShareLink.value)
+    $q.notify({
+      type: "positive",
+      position: "bottom",
+      message: t("comparison.notify.linkCopied")
+    })
+  } catch {
+    $q.notify({
+      type: "negative",
+      message: t("comparison.notify.shareFailed")
+    })
+  }
+}
+
+async function copyResultSummary () {
+  if (!canShareResult.value) {
+    return
+  }
+
+  try {
+    await copyToClipboard(comparisonResultSummaryText.value)
+    $q.notify({
+      type: "positive",
+      position: "bottom",
+      message: t("comparison.notify.resultCopied")
+    })
+  } catch {
+    $q.notify({
+      type: "negative",
+      message: t("comparison.notify.resultFailed")
+    })
+  }
 }
 
 function handleSalePriceInput (value) {
   const normalizedValue = Number(value)
   sliderReferencePrice.value = !Number.isNaN(normalizedValue) && normalizedValue > 0 ? normalizedValue : 0
+}
+
+function syncStateFromRoute () {
+  formState.value = createInitialFormState()
+  selectedPresetIds.value = createDefaultPresetSelections()
+  sliderReferencePrice.value = 0
+  sortBy.value = "profit"
+  submitted.value = false
+
+  if (!hasComparisonShareQuery(route.query)) {
+    return
+  }
+
+  const sharedState = parseComparisonShareState({ query: route.query })
+  if (!sharedState) {
+    return
+  }
+
+  formState.value = sharedState.formState
+  selectedPresetIds.value = sharedState.selectedPresetIds
+  sortBy.value = sharedState.sortBy
+  sliderReferencePrice.value = normalizeNumber(sharedState.formState.salePrice)
+  submitted.value = !getValidationError()
 }
 
 function buildPresetOptions (calculator) {
@@ -581,6 +745,11 @@ function enableLiveComparison () {
   submitted.value = true
 }
 
+function getSortLabel (value) {
+  const option = sortOptions.value.find((item) => item.value === value)
+  return option?.label || t("comparison.sortOptions.profit")
+}
+
 function formatCurrency (value) {
   const number = Number(value || 0)
 
@@ -606,6 +775,14 @@ function normalizeNumber (value) {
   }
 
   return parsed
+}
+
+function createInitialFormState () {
+  return {
+    salePrice: null,
+    productCost: null,
+    shipping: 0
+  }
 }
 
 function isBlank (value) {
