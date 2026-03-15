@@ -135,6 +135,7 @@ export const messages = {
     calculator: {
       fallbackTitle: "Calculator",
       unknownPlatform: "Unknown platform: {platform}",
+      unknownPreset: "Unknown preset: {preset} for {platform}",
       pageDescription: "Calculate the ideal selling price for {platform} listings.",
       mode: {
         selector: "Calculator mode selector",
@@ -328,6 +329,46 @@ export const messages = {
         resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
         resultFailed: "Could not copy result"
+      },
+      presetHub: {
+        title: "Preset-based calculators",
+        description: "Start with a fee mix that matches a common {platform} selling scenario."
+      },
+      presetPage: {
+        title: "{platform} {preset} Fee Calculator",
+        description:
+          "Estimate selling price, fees, and profit for {platform} with the {preset} preset. {presetDescription}",
+        summary:
+          "This page preloads the {preset} setup for {platform}. It is a useful starting point when you want to model {presetDescription}",
+        intro:
+          "The {preset} preset starts from a saved fee mix for {platform}, so you can test prices quickly before fine-tuning individual values.",
+        recommendation:
+          "Use this page when you want a faster baseline for {platform} pricing with about {totalFee} in combined percentage fees before manual edits.",
+        snapshotTitle: "Preset snapshot",
+        relatedTitle: "Related calculators",
+        marketplaceBreakdown: "{value} marketplace fee",
+        paymentBreakdown: "{value} payment fee",
+        adsBreakdown: "{value} ads fee",
+        totalBreakdown: "{value} combined percentage fees",
+        marketplaceHighlight: "Marketplace fee baseline: {value}.",
+        paymentHighlight: "Payment fee baseline: {value}.",
+        adsHighlight: "Ads fee baseline: {value}.",
+        totalHighlight: "Combined percentage fees in this preset: {value}.",
+        faqIncludedQuestion: "What fees are included in the {platform} {preset} preset?",
+        faqIncludedAnswer: "It starts with {breakdown}. {note}",
+        faqUseQuestion: "When should I use the {platform} {preset} calculator?",
+        faqAdjustQuestion: "Can I change the preset values?",
+        faqAdjustAnswer:
+          "Yes. The preset only pre-fills the calculator. You can edit any fee, shipping, cost, or profit target after the page loads.",
+        exampleScenario:
+          "Example for {platform} {preset}: product cost {productCost}, shipping {shipping}, desired profit {desiredProfit}.",
+        exampleLine1:
+          "Recommended price = ({productCost} + {shipping} + {desiredProfit}) / (1 - {totalFee})",
+        exampleLine2: "Recommended price = {numerator} / {denominator}",
+        exampleLine3: "Recommended price = {recommendedPrice}",
+        feeLine: "Total percentage fees on the sale = {totalFees}",
+        profitLine:
+          "{recommendedPrice} - {totalFees} - {productCost} - {shipping} = {desiredProfit}"
       },
       meta: {
         fallbackTitle: "Calculator | PriceZ",
@@ -617,6 +658,7 @@ export const messages = {
     calculator: {
       fallbackTitle: "Calculadora",
       unknownPlatform: "Plataforma desconhecida: {platform}",
+      unknownPreset: "Preset desconhecido: {preset} para {platform}",
       pageDescription: "Calcule o preço de venda ideal para anúncios em {platform}.",
       mode: {
         selector: "Seletor do modo da calculadora",
@@ -810,6 +852,46 @@ export const messages = {
         resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",
         resultFailed: "Não foi possível copiar o resultado"
+      },
+      presetHub: {
+        title: "Calculadoras por preset",
+        description: "Comece com uma combinacao de taxas que corresponde a um cenário comum de venda em {platform}."
+      },
+      presetPage: {
+        title: "Calculadora de Taxa {platform} {preset}",
+        description:
+          "Estime preço de venda, taxas e lucro para {platform} com o preset {preset}. {presetDescription}",
+        summary:
+          "Esta página já carrega o preset {preset} para {platform}. É um bom ponto de partida quando você quer simular {presetDescription}",
+        intro:
+          "O preset {preset} começa com uma combinacao salva de taxas para {platform}, para você testar preços rapidamente antes de ajustar cada valor.",
+        recommendation:
+          "Use esta página quando quiser uma base mais rápida para precificar em {platform}, com cerca de {totalFee} em taxas percentuais combinadas antes de editar manualmente.",
+        snapshotTitle: "Resumo do preset",
+        relatedTitle: "Calculadoras relacionadas",
+        marketplaceBreakdown: "{value} de taxa do marketplace",
+        paymentBreakdown: "{value} de taxa de pagamento",
+        adsBreakdown: "{value} de taxa de anúncios",
+        totalBreakdown: "{value} em taxas percentuais combinadas",
+        marketplaceHighlight: "Base de taxa do marketplace: {value}.",
+        paymentHighlight: "Base de taxa de pagamento: {value}.",
+        adsHighlight: "Base de taxa de anúncios: {value}.",
+        totalHighlight: "Taxas percentuais combinadas neste preset: {value}.",
+        faqIncludedQuestion: "Quais taxas estão incluídas no preset {platform} {preset}?",
+        faqIncludedAnswer: "Ele começa com {breakdown}. {note}",
+        faqUseQuestion: "Quando devo usar a calculadora {platform} {preset}?",
+        faqAdjustQuestion: "Posso alterar os valores do preset?",
+        faqAdjustAnswer:
+          "Sim. O preset apenas preenche a calculadora. Você pode editar qualquer taxa, frete, custo ou meta de lucro depois que a página carregar.",
+        exampleScenario:
+          "Exemplo para {platform} {preset}: custo do produto {productCost}, frete {shipping}, lucro desejado {desiredProfit}.",
+        exampleLine1:
+          "Preço recomendado = ({productCost} + {shipping} + {desiredProfit}) / (1 - {totalFee})",
+        exampleLine2: "Preço recomendado = {numerator} / {denominator}",
+        exampleLine3: "Preço recomendado = {recommendedPrice}",
+        feeLine: "Taxas percentuais totais sobre a venda = {totalFees}",
+        profitLine:
+          "{recommendedPrice} - {totalFees} - {productCost} - {shipping} = {desiredProfit}"
       },
       meta: {
         fallbackTitle: "Calculadora | PriceZ",
