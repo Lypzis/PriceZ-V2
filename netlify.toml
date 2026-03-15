@@ -1,0 +1,88 @@
+[build]
+  command = "pnpm build"
+  publish = "dist/static"
+
+[[redirects]]
+  from = "/"
+  to = "/en"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/en/about"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/en/privacy-policy"
+  status = 301
+
+[[redirects]]
+  from = "/terms"
+  to = "/en/terms"
+  status = 301
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/en/terms"
+  status = 301
+
+[[redirects]]
+  from = "/contact"
+  to = "/en/contact"
+  status = 301
+
+[[redirects]]
+  from = "/calculators/:platform"
+  to = "/en/calculators/:platform"
+  status = 301
+
+[[redirects]]
+  from = "/calculator/:platform"
+  to = "/en/calculators/:platform"
+  status = 301
+
+[[redirects]]
+  from = "/en/terms-of-service"
+  to = "/en/terms"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/terms-of-service"
+  to = "/pt-br/terms"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculator/:platform"
+  to = "/en/calculators/:platform"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculator/:platform"
+  to = "/pt-br/calculators/:platform"
+  status = 301
+
+[[redirects]]
+  from = "/ml"
+  to = "/en/calculators/mercado-livre"
+  status = 301
+
+[[redirects]]
+  from = "/shp"
+  to = "/en/calculators/shopee"
+  status = 301
+
+[[redirects]]
+  from = "/amz"
+  to = "/en/calculators/amazon"
+  status = 301
+
+[[redirects]]
+  from = "/etsy"
+  to = "/en/calculators/etsy"
+  status = 301
+
+[[redirects]]
+  from = "/sfy"
+  to = "/en/calculators/shopify"
+  status = 301

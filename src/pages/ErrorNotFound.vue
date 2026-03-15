@@ -23,8 +23,23 @@
 </template>
 
 <script setup>
+import { useMeta } from "quasar"
 import { useI18nText } from "src/i18n"
 import { buildLocalizedPath } from "src/utils/localeRouting"
 
 const { locale, t } = useI18nText()
+
+useMeta(() => ({
+  title: `${t("pages.notFound.title")} | PriceZ`,
+  meta: {
+    description: {
+      name: "description",
+      content: t("pages.notFound.description")
+    },
+    robots: {
+      name: "robots",
+      content: "noindex,follow"
+    }
+  }
+}))
 </script>

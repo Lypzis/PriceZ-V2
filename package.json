@@ -13,7 +13,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "quasar dev",
-    "build": "quasar build",
+    "dev:ssr": "quasar dev -m ssr",
+    "build": "quasar build -m ssr && node scripts/export-static.mjs",
+    "build:ssr": "quasar build -m ssr",
+    "build:spa": "quasar build",
     "postinstall": "quasar prepare"
   },
   "dependencies": {
