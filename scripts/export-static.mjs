@@ -21,15 +21,12 @@ const routes = [
 ]
 
 let serverProcess
+let serverExitError
 
-try {
-  resetOutputDir()
-  serverProcess = startServer()
-  await waitForServer()
-  await exportRoutes()
-} finally {
-  await stopServer()
-}
+main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})
 
 function buildLocalizedRoutes () {
   const basePages = ["", "about", "privacy-policy", "terms", "contact"]
@@ -59,6 +56,15 @@ function startServer () {
   child.stderr.on("data", (chunk) => {
     process.stderr.write(chunk)
   })
+  child.once("exit", (code, signal) => {
+    if (code === 0 && signal === null) {
+      return
+    }
+
+    serverExitError = new Error(
+      `Static export SSR server exited early (code: ${code ?? "null"}, signal: ${signal ?? "null"}).`
+    )
+  })
 
   return child
 }
@@ -67,6 +73,10 @@ async function waitForServer () {
   const maxAttempts = 50
 
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    if (serverExitError) {
+      throw serverExitError
+    }
+
     try {
       const response = await fetch(`${origin}/en`)
 
@@ -78,6 +88,10 @@ async function waitForServer () {
     }
 
     await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+
+  if (serverExitError) {
+    throw serverExitError
   }
 
   throw new Error("Static export could not reach the local SSR server.")
@@ -112,7 +126,12 @@ function resolveOutputPath (route) {
 }
 
 async function stopServer () {
-  if (!serverProcess || serverProcess.killed) {
+  if (
+    !serverProcess ||
+    serverProcess.killed ||
+    serverProcess.exitCode !== null ||
+    serverProcess.signalCode !== null
+  ) {
     return
   }
 
@@ -120,4 +139,15 @@ async function stopServer () {
     serverProcess.once("exit", () => resolve())
     serverProcess.kill("SIGTERM")
   })
+}
+
+async function main () {
+  try {
+    resetOutputDir()
+    serverProcess = startServer()
+    await waitForServer()
+    await exportRoutes()
+  } finally {
+    await stopServer()
+  }
 }
