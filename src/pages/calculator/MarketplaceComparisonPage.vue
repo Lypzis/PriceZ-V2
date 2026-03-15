@@ -625,6 +625,11 @@ function handleSubmit () {
   }
 
   submitted.value = true
+  $q.notify({
+    type: "positive",
+    position: "bottom",
+    message: t("comparison.notify.done")
+  })
 }
 
 async function copyShareLink () {
@@ -636,6 +641,7 @@ async function copyShareLink () {
     await copyToClipboard(comparisonShareLink.value)
     $q.notify({
       type: "positive",
+      position: "bottom",
       message: t("comparison.notify.linkCopied")
     })
   } catch {
@@ -655,6 +661,7 @@ async function copyResultSummary () {
     await copyToClipboard(comparisonResultSummaryText.value)
     $q.notify({
       type: "positive",
+      position: "bottom",
       message: t("comparison.notify.resultCopied")
     })
   } catch {

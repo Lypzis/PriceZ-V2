@@ -190,6 +190,7 @@ export const messages = {
         link: "🔗 {value}"
       },
       notify: {
+        done: "Done!",
         requiredField: "Please fill in: {field}",
         invalidField: "{field} must be a valid non-negative number",
         salePricePositive: "Selling price must be greater than 0",
@@ -812,6 +813,7 @@ export const messages = {
         link: "🔗 {value}"
       },
       notify: {
+        done: "Concluído!",
         requiredField: "Preencha o campo: {field}",
         invalidField: "{field} deve ser um número válido e não negativo",
         salePricePositive: "O preço de venda deve ser maior que 0",
