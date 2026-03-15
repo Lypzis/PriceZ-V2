@@ -74,6 +74,7 @@ export const messages = {
       toolsTitle: "Tools",
       toolsIntro: "Pick a calculator by platform:",
       openCalculator: "Open calculator",
+      openCalculatorFor: "Open {platform}",
       faqTitle: "FAQ",
       faqItems: [
         {
@@ -554,6 +555,7 @@ export const messages = {
       toolsTitle: "Ferramentas",
       toolsIntro: "Escolha uma calculadora por plataforma:",
       openCalculator: "Abrir calculadora",
+      openCalculatorFor: "Abrir {platform}",
       faqTitle: "FAQ",
       faqItems: [
         {

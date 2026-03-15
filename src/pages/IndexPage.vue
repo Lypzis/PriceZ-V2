@@ -80,7 +80,12 @@
             class="calculator-card"
           >
             <q-card-section>
-              <div class="text-h6">{{ calculator.title }}</div>
+              <RouterLink
+                :to="calculator.to"
+                class="calculator-card__title-link text-h6"
+              >
+                {{ calculator.title }}
+              </RouterLink>
               <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
                 {{ calculator.summary }}
               </p>
@@ -93,7 +98,7 @@
                 flat
                 color="primary"
                 no-caps
-                :label="t('home.openCalculator')"
+                :label="t('home.openCalculatorFor', { platform: calculator.title })"
                 :to="calculator.to"
               />
             </q-card-actions>
@@ -116,6 +121,7 @@
 
 <script setup>
 import { computed } from "vue"
+import { RouterLink } from "vue-router"
 import { useMeta } from "quasar"
 import FAQSection from "src/components/FAQSection.vue"
 import heroLogo320Png from "src/assets/logo-320.png"
@@ -125,7 +131,15 @@ import heroLogo640Webp from "src/assets/logo-640.webp"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import { buildLocalizedPath } from "src/utils/localeRouting"
-import { buildAlternateLocaleLinks, buildCanonicalUrl, buildSocialMeta } from "src/utils/seo"
+import {
+  buildAlternateLocaleLinks,
+  buildCanonicalUrl,
+  buildFaqSchema,
+  buildItemListSchema,
+  buildSocialMeta,
+  buildStructuredDataScript,
+  buildWebSiteSchema
+} from "src/utils/seo"
 
 const { locale, t, tm } = useI18nText()
 
@@ -135,6 +149,31 @@ const alternateHomePaths = {
   en: buildLocalizedPath("en", "/"),
   "pt-BR": buildLocalizedPath("pt-BR", "/")
 }
+const calculatorCards = computed(() =>
+  calculators.map((calculator) => ({
+    slug: calculator.slug,
+    title: t(`calculators.${calculator.key}.toolName`),
+    summary: t(`calculators.${calculator.key}.summary`),
+    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`)
+  }))
+)
+const homeWebSiteSchema = computed(() =>
+  buildWebSiteSchema({
+    description: t("home.meta.description"),
+    path: localizedHomePath.value,
+    inLanguage: locale.value
+  })
+)
+const calculatorListSchema = computed(() =>
+  buildItemListSchema(
+    calculatorCards.value.map((calculator) => ({
+      name: calculator.title,
+      description: calculator.summary,
+      path: calculator.to
+    }))
+  )
+)
+const homeFaqSchema = computed(() => buildFaqSchema(faqItems.value))
 
 useMeta(() => ({
   title: t("home.meta.title"),
@@ -167,17 +206,13 @@ useMeta(() => ({
       imagesrcset: `${heroLogo320Webp} 320w, ${heroLogo640Webp} 640w`,
       imagesizes: "(max-width: 699px) 220px, 320px"
     }
+  },
+  script: {
+    websiteSchema: buildStructuredDataScript("home-website-schema", homeWebSiteSchema.value),
+    calculatorListSchema: buildStructuredDataScript("home-item-list-schema", calculatorListSchema.value),
+    faqSchema: buildStructuredDataScript("home-faq-schema", homeFaqSchema.value)
   }
 }))
-
-const calculatorCards = computed(() =>
-  calculators.map((calculator) => ({
-    slug: calculator.slug,
-    title: t(`calculators.${calculator.key}.toolName`),
-    summary: t(`calculators.${calculator.key}.summary`),
-    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`)
-  }))
-)
 
 const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || localizedHomePath.value)
 </script>
@@ -224,6 +259,17 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
 
 .calculator-card {
   height: 100%;
+}
+
+.calculator-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.calculator-card__title-link:hover,
+.calculator-card__title-link:focus-visible {
+  color: var(--q-primary);
+  text-decoration: underline;
 }
 
 @media (min-width: 700px) {

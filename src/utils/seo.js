@@ -77,3 +77,98 @@ export function buildSocialMeta ({ title, description, path, locale, imagePath =
     }
   }
 }
+
+export function buildStructuredDataScript (id, schema) {
+  return {
+    id,
+    type: "application/ld+json",
+    innerHTML: JSON.stringify(schema)
+  }
+}
+
+export function buildFaqSchema (items = []) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer
+      }
+    }))
+  }
+}
+
+export function buildItemListSchema (items = []) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      description: item.description,
+      url: buildCanonicalUrl(item.path || item.url || "/")
+    }))
+  }
+}
+
+export function buildBreadcrumbSchema (items = []) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: buildCanonicalUrl(item.path || item.url || "/")
+    }))
+  }
+}
+
+export function buildWebSiteSchema ({ name = "PriceZ", description = "", path = "/", inLanguage }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name,
+    url: buildCanonicalUrl(path),
+    ...(description ? { description } : {}),
+    ...(inLanguage ? { inLanguage } : {})
+  }
+}
+
+export function buildWebApplicationSchema ({
+  name,
+  description,
+  path,
+  inLanguage,
+  applicationCategory,
+  applicationSubCategory,
+  featureList = [],
+  offers,
+  operatingSystem = "Web"
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name,
+    url: buildCanonicalUrl(path),
+    description,
+    operatingSystem,
+    ...(inLanguage ? { inLanguage } : {}),
+    ...(applicationCategory ? { applicationCategory } : {}),
+    ...(applicationSubCategory ? { applicationSubCategory } : {}),
+    ...(featureList.length ? { featureList } : {}),
+    ...(offers ? { offers } : {}),
+    isAccessibleForFree: true,
+    publisher: {
+      "@type": "Organization",
+      name: "PriceZ",
+      url: SITE_URL
+    }
+  }
+}

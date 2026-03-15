@@ -643,7 +643,15 @@ import {
   suggestBatchHeaderMappings
 } from "src/utils/batchCsv"
 import { buildLocalizedPath } from "src/utils/localeRouting"
-import { buildAlternateLocaleLinks, buildCanonicalUrl, buildSocialMeta } from "src/utils/seo"
+import {
+  buildAlternateLocaleLinks,
+  buildBreadcrumbSchema,
+  buildCanonicalUrl,
+  buildFaqSchema,
+  buildSocialMeta,
+  buildStructuredDataScript,
+  buildWebApplicationSchema
+} from "src/utils/seo"
 
 const $q = useQuasar()
 const route = useRoute()
@@ -728,6 +736,7 @@ const canonicalCalculatorPath = computed(() => {
 
   return buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}`)
 })
+const localizedHomePath = computed(() => buildLocalizedPath(locale.value, "/"))
 
 const alternateCalculatorPaths = computed(() => {
   if (!calculator.value) {
@@ -1062,18 +1071,33 @@ const faqItems = computed(() => [
   }
 ])
 
-const faqSchemaJson = computed(() =>
-  JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqItems.value.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer
-      }
-    }))
+const faqSchema = computed(() => buildFaqSchema(faqItems.value))
+const breadcrumbSchema = computed(() =>
+  buildBreadcrumbSchema([
+    {
+      name: "PriceZ",
+      path: localizedHomePath.value
+    },
+    {
+      name: pageTitle.value,
+      path: canonicalCalculatorPath.value
+    }
+  ])
+)
+const calculatorAppSchema = computed(() =>
+  buildWebApplicationSchema({
+    name: calculator.value ? `${pageTitle.value} | PriceZ` : t("calculator.meta.fallbackTitle"),
+    description: pageDescription.value || t("calculator.meta.fallbackDescription"),
+    path: canonicalCalculatorPath.value,
+    inLanguage: locale.value,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Marketplace pricing calculator",
+    featureList: platformHighlights.value,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: currencyConfig.value.currency
+    }
   })
 )
 
@@ -1103,11 +1127,9 @@ useMeta(() => ({
     ...buildAlternateLocaleLinks(alternateCalculatorPaths.value)
   },
   script: {
-    faqSchema: {
-      id: "calculator-faq-schema",
-      type: "application/ld+json",
-      innerHTML: faqSchemaJson.value
-    }
+    calculatorAppSchema: buildStructuredDataScript("calculator-app-schema", calculatorAppSchema.value),
+    breadcrumbSchema: buildStructuredDataScript("calculator-breadcrumb-schema", breadcrumbSchema.value),
+    faqSchema: buildStructuredDataScript("calculator-faq-schema", faqSchema.value)
   }
 }))
 
