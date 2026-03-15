@@ -118,6 +118,9 @@ export const messages = {
       salePrice: "Selling price",
       productCost: "Product cost",
       shipping: "Shipping",
+      sliderTitle: "Price simulator",
+      sliderHint: "Move the slider to simulate price changes across every marketplace instantly.",
+      sliderRange: "Range: {min} to {max}",
       presetLabel: "{platform} preset",
       sortLabel: "Sort results by",
       sortOptions: {
@@ -719,6 +722,9 @@ export const messages = {
       salePrice: "Preço de venda",
       productCost: "Custo do produto",
       shipping: "Frete",
+      sliderTitle: "Simulador de preço",
+      sliderHint: "Mova o controle para simular mudanças de preço instantaneamente em todos os marketplaces.",
+      sliderRange: "Faixa: {min} até {max}",
       presetLabel: "Preset de {platform}",
       sortLabel: "Ordenar resultados por",
       sortOptions: {
