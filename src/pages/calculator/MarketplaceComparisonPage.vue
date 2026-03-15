@@ -19,6 +19,7 @@
               min="0"
               step="0.01"
               :label="t('comparison.salePrice')"
+              @update:model-value="handleSalePriceInput"
             />
             <q-input
               v-model.number="formState.productCost"
@@ -36,6 +37,39 @@
               step="0.01"
               :label="t('comparison.shipping')"
             />
+          </div>
+
+          <div
+            v-if="salePriceSlider.visible"
+            class="comparison-slider"
+          >
+            <div class="row items-center justify-between q-col-gutter-sm">
+              <div class="col">
+                <div class="text-subtitle2">{{ t("comparison.sliderTitle") }}</div>
+                <div class="text-caption text-grey-7">
+                  {{ t("comparison.sliderHint") }}
+                </div>
+              </div>
+              <div class="col-auto text-subtitle2 text-weight-medium">
+                {{ formatCurrency(salePriceSliderValue) }}
+              </div>
+            </div>
+
+            <q-slider
+              v-model="salePriceSliderValue"
+              class="q-mt-md"
+              color="primary"
+              :min="salePriceSlider.min"
+              :max="salePriceSlider.max"
+              :step="salePriceSlider.step"
+            />
+
+            <div class="text-caption text-grey-7 q-mt-sm">
+              {{ t("comparison.sliderRange", {
+                min: formatCurrency(salePriceSlider.min),
+                max: formatCurrency(salePriceSlider.max)
+              }) }}
+            </div>
           </div>
 
           <div class="preset-grid">
@@ -274,6 +308,7 @@ import PlatformInfo from "src/components/PlatformInfo.vue"
 import ToolLayout from "src/components/ToolLayout.vue"
 import { calculators } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
+import { buildSalePriceSliderConfig } from "src/utils/comparisonSlider"
 import { buildLocalizedPath } from "src/utils/localeRouting"
 import { buildMarketplaceComparison, sortMarketplaceComparisonEntries } from "src/utils/marketplaceComparison"
 import {
@@ -296,6 +331,7 @@ const formState = ref({
   shipping: 0
 })
 const selectedPresetIds = ref(createDefaultPresetSelections())
+const sliderReferencePrice = ref(0)
 const sortBy = ref("profit")
 const submitted = ref(false)
 
@@ -314,6 +350,21 @@ const normalizedInputs = computed(() => ({
   productCost: normalizeNumber(formState.value.productCost),
   shipping: normalizeNumber(formState.value.shipping)
 }))
+const salePriceSlider = computed(() =>
+  buildSalePriceSliderConfig({
+    salePrice: formState.value.salePrice,
+    productCost: formState.value.productCost,
+    shipping: formState.value.shipping,
+    referencePrice: sliderReferencePrice.value
+  })
+)
+const salePriceSliderValue = computed({
+  get: () => salePriceSlider.value.value,
+  set: (value) => {
+    formState.value.salePrice = Number(value)
+    enableLiveComparison()
+  }
+})
 const comparisonEntries = computed(() =>
   buildMarketplaceComparison({
     salePrice: normalizedInputs.value.salePrice,
@@ -480,6 +531,11 @@ function handleSubmit () {
   submitted.value = true
 }
 
+function handleSalePriceInput (value) {
+  const normalizedValue = Number(value)
+  sliderReferencePrice.value = !Number.isNaN(normalizedValue) && normalizedValue > 0 ? normalizedValue : 0
+}
+
 function buildPresetOptions (calculator) {
   return calculator.presets.map((preset) => ({
     label: t(`calculators.${calculator.key}.presets.${preset.id}`),
@@ -515,6 +571,14 @@ function getValidationError () {
   }
 
   return ""
+}
+
+function enableLiveComparison () {
+  if (getValidationError()) {
+    return
+  }
+
+  submitted.value = true
 }
 
 function formatCurrency (value) {
@@ -575,6 +639,13 @@ function getToneClass (value) {
   gap: 16px;
 }
 
+.comparison-slider {
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.92);
+}
+
 .comparison-card {
   height: 100%;
 }
@@ -593,6 +664,11 @@ function getToneClass (value) {
 
 :global(.body--dark) .comparison-value--neutral {
   color: #94a3b8;
+}
+
+:global(.body--dark) .comparison-slider {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.18);
 }
 
 @media (min-width: 700px) {
