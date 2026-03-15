@@ -6,6 +6,10 @@ const localizedChildren = [
   { path: "terms-of-service", redirect: (to) => `/${to.params.locale}/terms` },
   { path: "contact", component: () => import("pages/ContactPage.vue") },
   {
+    path: "compare-marketplaces",
+    component: () => import("pages/calculator/MarketplaceComparisonPage.vue")
+  },
+  {
     path: "calculators/:platform/:preset",
     component: () => import("pages/calculator/CalculatorPlatformPage.vue")
   },
@@ -78,6 +82,10 @@ const routes = [
         hash: to.hash
       }
     }
+  },
+  {
+    path: "/compare-marketplaces",
+    redirect: "/en/compare-marketplaces"
   },
   {
     path: "/calculators/:platform/:preset",

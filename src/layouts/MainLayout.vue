@@ -221,6 +221,7 @@ const languageOptions = computed(() => [
 ])
 
 const baseNavItems = computed(() => [
+  { label: t("nav.compare"), to: buildLocalizedPath(routeLocale.value, "/compare-marketplaces") },
   { label: t("nav.about"), to: buildLocalizedPath(routeLocale.value, "/about") }
 ])
 

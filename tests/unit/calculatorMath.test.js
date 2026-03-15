@@ -1,4 +1,4 @@
-import { calculateMetrics, calculatePrice } from "src/utils/calculatorMath"
+import { calculateMetrics, calculatePrice, calculateReverseMetrics } from "src/utils/calculatorMath"
 
 describe("calculatorMath", () => {
   it("calculates recommended selling price with the documented formula", () => {
@@ -69,6 +69,42 @@ describe("calculatorMath", () => {
       marketplaceFeeValue: 0,
       paymentFeeValue: 0,
       adsFeeValue: 0,
+      realizedProfit: 0,
+      profitMargin: 0
+    })
+  })
+
+  it("calculates reverse metrics from an existing sale price", () => {
+    const metrics = calculateReverseMetrics({
+      salePrice: 150,
+      cost: 80,
+      shipping: 10,
+      feePercent: 14,
+      paymentFeePercent: 4,
+      adsFeePercent: 8
+    })
+
+    expect(metrics.marketplaceFeeValue).toBeCloseTo(21, 4)
+    expect(metrics.paymentFeeValue).toBeCloseTo(6, 4)
+    expect(metrics.adsFeeValue).toBeCloseTo(12, 4)
+    expect(metrics.totalFeesValue).toBeCloseTo(39, 4)
+    expect(metrics.realizedProfit).toBeCloseTo(21, 4)
+    expect(metrics.profitMargin).toBeCloseTo(14, 4)
+  })
+
+  it("returns zero reverse metrics for invalid sale price or total fee", () => {
+    expect(
+      calculateReverseMetrics({
+        salePrice: 0,
+        cost: 80,
+        shipping: 10,
+        feePercent: 14
+      })
+    ).toEqual({
+      marketplaceFeeValue: 0,
+      paymentFeeValue: 0,
+      adsFeeValue: 0,
+      totalFeesValue: 0,
       realizedProfit: 0,
       profitMargin: 0
     })

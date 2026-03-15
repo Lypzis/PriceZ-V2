@@ -29,7 +29,7 @@ main().catch((error) => {
 })
 
 function buildLocalizedRoutes () {
-  const basePages = ["", "about", "privacy-policy", "terms", "contact"]
+  const basePages = ["", "about", "privacy-policy", "terms", "contact", "compare-marketplaces"]
 
   return locales.flatMap((locale) => [
     ...basePages.map((page) => (page ? `/${locale}/${page}` : `/${locale}`)),

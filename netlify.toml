@@ -33,6 +33,11 @@
   status = 301
 
 [[redirects]]
+  from = "/compare-marketplaces"
+  to = "/en/compare-marketplaces"
+  status = 301
+
+[[redirects]]
   from = "/calculators/:platform/:preset"
   to = "/en/calculators/:platform/:preset"
   status = 301

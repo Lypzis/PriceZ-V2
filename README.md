@@ -129,7 +129,14 @@ Users can apply a preset, then customize the values manually.
 Next tool ideas, ordered by leverage and fit with the current pricing engine:
 
 1. Marketplace comparison calculator
+   Status: shipped in v1.
    One product input, multiple platform outputs. Helps sellers decide where a listing is most profitable.
+   Follow-up ideas:
+   - support `feeBase: price | price+shipping`
+   - allow comparing only selected marketplaces instead of all supported ones
+   - add shareable comparison query params
+   - add comparison SEO pages later, such as `amazon-vs-etsy-fees`
+   - consider fixed-fee support for marketplaces with per-item or per-order charges
 2. Break-even calculator
    Shows the minimum sale price needed to avoid a loss after fees, shipping, and cost.
 3. Discount impact calculator
@@ -144,9 +151,9 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
 
 Current recommendation:
-- Build `Marketplace comparison calculator` first.
-- Build `Break-even calculator` second.
-- Build `Discount impact calculator` third.
+- Build `Break-even calculator` next.
+- Build `Discount impact calculator` after that.
+- Revisit follow-up improvements for `Marketplace comparison calculator` after initial usage feedback.
 - Wait for Search Console results from the new preset landing pages before expanding the SEO page set further.
 
 ## Project Structure
