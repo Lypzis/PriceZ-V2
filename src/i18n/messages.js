@@ -183,7 +183,9 @@ export const messages = {
         productCost: "Product cost: {value}",
         shipping: "Shipping: {value}",
         sortBy: "Sorted by: {value}",
-        bestResult: "Best profit: {platform} ({profit})",
+        bestPlatform: "🏆 Best platform: {platform} ({preset})",
+        bestProfit: "Profit: {profit}",
+        bestMargin: "Margin: {margin}",
         platformLine: "{platform} ({preset}) -> Profit: {profit} | Margin: {margin} | Fees: {fees}",
         link: "🔗 {value}"
       },
@@ -803,7 +805,9 @@ export const messages = {
         productCost: "Custo do produto: {value}",
         shipping: "Frete: {value}",
         sortBy: "Ordenado por: {value}",
-        bestResult: "Melhor lucro: {platform} ({profit})",
+        bestPlatform: "🏆 Melhor plataforma: {platform} ({preset})",
+        bestProfit: "Lucro: {profit}",
+        bestMargin: "Margem: {margin}",
         platformLine: "{platform} ({preset}) -> Lucro: {profit} | Margem: {margin} | Taxas: {fees}",
         link: "🔗 {value}"
       },

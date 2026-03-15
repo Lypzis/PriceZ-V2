@@ -515,7 +515,15 @@ const comparisonResultSummaryText = computed(() => {
     t("comparison.shareSummary.shipping", { value: formatCurrency(normalizedInputs.value.shipping) }),
     t("comparison.shareSummary.sortBy", { value: getSortLabel(sortBy.value) }),
     ...(bestPlatform
-      ? [t("comparison.shareSummary.bestResult", { platform: bestPlatform.platform, profit: bestPlatform.netProfit })]
+      ? [
+          "",
+          t("comparison.shareSummary.bestPlatform", {
+            platform: bestPlatform.platform,
+            preset: bestPlatform.preset
+          }),
+          t("comparison.shareSummary.bestProfit", { profit: bestPlatform.netProfit }),
+          t("comparison.shareSummary.bestMargin", { margin: bestPlatform.profitMargin })
+        ]
       : []),
     "",
     ...comparisonCards.value.map((card) =>
