@@ -53,6 +53,9 @@ export function useSingleCalculator ({
   const totalFeesValue = computed(() => marketplaceFeeValue.value + paymentFeeValue.value + adsFeeValue.value)
   const realizedProfit = computed(() => metrics.value.realizedProfit)
   const profitMargin = computed(() => metrics.value.profitMargin)
+  const isBreakEvenTarget = computed(
+    () => !isBlank(formState.value.desiredProfit) && normalizeNumber(formState.value.desiredProfit) === 0
+  )
   const showPaymentFeeResult = computed(
     () => optionalFields.value.paymentFee || sanitizedInputs.value.paymentFeePercent > 0
   )
@@ -86,7 +89,7 @@ export function useSingleCalculator ({
       ...feeRows,
       { key: "summary-divider", kind: "divider" },
       {
-        label: t("calculator.result.recommendedPrice"),
+        label: isBreakEvenTarget.value ? t("calculator.result.breakEvenPrice") : t("calculator.result.recommendedPrice"),
         value: formatCurrency(recommendedPrice.value),
         tone: getToneFromSign(realizedProfit.value),
         featured: true
@@ -151,7 +154,10 @@ export function useSingleCalculator ({
     return [
       t("calculator.shareSummary.title", { platform: calculatorName.value || t("calculator.fallbackTitle") }),
       "",
-      t("calculator.shareSummary.sellPrice", { value: formatCurrency(recommendedPrice.value) }),
+      t(
+        isBreakEvenTarget.value ? "calculator.shareSummary.breakEvenPrice" : "calculator.shareSummary.sellPrice",
+        { value: formatCurrency(recommendedPrice.value) }
+      ),
       t("calculator.shareSummary.profit", { value: formatCurrency(realizedProfit.value) }),
       t("calculator.shareSummary.margin", { value: formatPercent(profitMargin.value) }),
       t("calculator.shareSummary.shipping", { value: formatCurrency(sanitizedInputs.value.shipping) }),
@@ -192,6 +198,10 @@ export function useSingleCalculator ({
     })
   }
 
+  function activateBreakEvenTarget () {
+    formState.value.desiredProfit = 0
+  }
+
   async function copyShareLink () {
     try {
       await copyToClipboard(shareLink.value)
@@ -230,41 +240,44 @@ export function useSingleCalculator ({
     const paymentFeePercent = parseQueryNumber(route.query.pfee ?? route.query.paymentFee)
     const adsFeePercent = parseQueryNumber(route.query.afee ?? route.query.adsFee)
 
-    const coreValuesProvided = [cost, desiredProfit].every((value) => value !== null)
-    if (!coreValuesProvided) {
+    const queryHasShipping =
+      Object.prototype.hasOwnProperty.call(route.query, "ship") ||
+      Object.prototype.hasOwnProperty.call(route.query, "shipping")
+    const queryHasPaymentFee =
+      Object.prototype.hasOwnProperty.call(route.query, "pfee") ||
+      Object.prototype.hasOwnProperty.call(route.query, "paymentFee")
+    const queryHasAdsFee =
+      Object.prototype.hasOwnProperty.call(route.query, "afee") ||
+      Object.prototype.hasOwnProperty.call(route.query, "adsFee")
+
+    if ([cost, shipping, desiredProfit, feePercent, paymentFeePercent, adsFeePercent].every((value) => value === null)) {
       return
     }
 
-    const normalizedFee = feePercent ?? 0
-    const normalizedShipping = shipping ?? 0
-    const normalizedPaymentFee = paymentFeePercent ?? 0
-    const normalizedAdsFee = adsFeePercent ?? 0
+    const normalizedFee = feePercent ?? formState.value.feePercent ?? 0
+    const normalizedShipping = shipping ?? formState.value.shipping ?? 0
+    const normalizedPaymentFee = paymentFeePercent ?? formState.value.paymentFeePercent ?? 0
+    const normalizedAdsFee = adsFeePercent ?? formState.value.adsFeePercent ?? 0
 
     optionalFields.value = {
-      shipping:
-        normalizedShipping > 0 ||
-        Object.prototype.hasOwnProperty.call(route.query, "ship") ||
-        Object.prototype.hasOwnProperty.call(route.query, "shipping"),
-      paymentFee:
-        normalizedPaymentFee > 0 ||
-        Object.prototype.hasOwnProperty.call(route.query, "pfee") ||
-        Object.prototype.hasOwnProperty.call(route.query, "paymentFee"),
-      adsFee:
-        normalizedAdsFee > 0 ||
-        Object.prototype.hasOwnProperty.call(route.query, "afee") ||
-        Object.prototype.hasOwnProperty.call(route.query, "adsFee")
+      shipping: queryHasShipping ? normalizedShipping > 0 || queryHasShipping : optionalFields.value.shipping,
+      paymentFee: queryHasPaymentFee ? normalizedPaymentFee > 0 || queryHasPaymentFee : optionalFields.value.paymentFee,
+      adsFee: queryHasAdsFee ? normalizedAdsFee > 0 || queryHasAdsFee : optionalFields.value.adsFee
     }
 
     formState.value = {
-      productCost: cost,
+      productCost: cost ?? formState.value.productCost,
       shipping: normalizedShipping,
-      desiredProfit,
+      desiredProfit: desiredProfit ?? formState.value.desiredProfit,
       feePercent: normalizedFee,
       paymentFeePercent: normalizedPaymentFee,
       adsFeePercent: normalizedAdsFee
     }
 
-    submitted.value = normalizedFee + normalizedPaymentFee + normalizedAdsFee < 100
+    submitted.value =
+      [formState.value.productCost, formState.value.desiredProfit, formState.value.feePercent]
+        .every((value) => value !== null) &&
+      normalizedFee + normalizedPaymentFee + normalizedAdsFee < 100
   }
 
   function formatCurrency (value) {
@@ -351,8 +364,10 @@ export function useSingleCalculator ({
     formState,
     optionalFields,
     resultRows,
+    isBreakEvenTarget,
     canShareResult,
     handleSubmit,
+    activateBreakEvenTarget,
     copyShareLink,
     copyResultSummary,
     applySharedQueryState,

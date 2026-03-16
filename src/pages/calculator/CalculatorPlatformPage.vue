@@ -34,7 +34,7 @@
         <CalculatorForm
           v-if="calculatorMode === 'single'"
           :title="t('calculator.form.title')"
-          :description="t('calculator.form.description')"
+          :description="singleFormDescription"
           @submit="handleSubmit"
         >
           <template #header-actions>
@@ -83,6 +83,27 @@
                 class="text-caption q-mt-xs"
               >
                 {{ activeSinglePresetNote }}
+              </div>
+            </q-banner>
+            <q-banner
+              dense
+              rounded
+              class="bg-grey-2 text-grey-9"
+            >
+              <div class="row items-center q-col-gutter-sm">
+                <div class="col">
+                  <div class="text-body2">{{ t("calculator.form.breakEvenHint") }}</div>
+                </div>
+                <div class="col-auto">
+                  <q-btn
+                    outline
+                    no-caps
+                    color="primary"
+                    icon="calculate"
+                    :label="t('calculator.form.breakEvenCta')"
+                    @click="activateBreakEvenTarget"
+                  />
+                </div>
               </div>
             </q-banner>
             <q-input
@@ -459,9 +480,17 @@
       >
         <CalculationResult
           :title="t('calculator.result.title')"
-          :description="t('calculator.result.description')"
+          :description="singleResultDescription"
           :rows="resultRows"
         />
+        <q-banner
+          v-if="isBreakEvenTarget && canShareResult"
+          dense
+          rounded
+          class="bg-green-1 text-positive q-mt-sm"
+        >
+          {{ t("calculator.result.breakEvenHelper") }}
+        </q-banner>
         <div
           v-if="canShareResult"
           class="row justify-end q-gutter-sm q-mt-sm"
@@ -598,6 +627,21 @@
         >
           {{ marketplaceNotice }}
         </p>
+        <div
+          v-if="breakEvenLink.title"
+          class="q-mt-md"
+        >
+          <div class="text-subtitle2 q-mb-xs">{{ t("calculator.breakEvenLinks.title") }}</div>
+          <p class="text-body2 text-grey-7 q-mt-none q-mb-sm">
+            {{ t("calculator.breakEvenLinks.description", { platform: calculatorName }) }}
+          </p>
+          <RouterLink
+            :to="breakEvenLink.to"
+            class="preset-link text-body2 text-weight-medium"
+          >
+            {{ breakEvenLink.title }}
+          </RouterLink>
+        </div>
       </PlatformInfo>
     </template>
 
@@ -1395,8 +1439,10 @@ const {
   formState,
   optionalFields,
   resultRows,
+  isBreakEvenTarget,
   canShareResult,
   handleSubmit,
+  activateBreakEvenTarget,
   copyShareLink,
   copyResultSummary,
   applySharedQueryState,
@@ -1416,6 +1462,12 @@ const {
   sharePath: canonicalCalculatorPath,
   notify: $q.notify
 })
+const singleFormDescription = computed(() =>
+  isBreakEvenTarget.value ? t("calculator.form.breakEvenDescription") : t("calculator.form.description")
+)
+const singleResultDescription = computed(() =>
+  isBreakEvenTarget.value ? t("calculator.result.breakEvenDescription") : t("calculator.result.description")
+)
 
 const faqItems = computed(() => {
   if (activePreset.value) {
@@ -1442,6 +1494,14 @@ const faqItems = computed(() => {
       {
         question: t("calculator.presetPage.faqAdjustQuestion"),
         answer: t("calculator.presetPage.faqAdjustAnswer")
+      },
+      {
+        question: t("calculator.faq.breakEvenQuestion", {
+          platform: calculatorName.value || t("calculator.fallbackTitle")
+        }),
+        answer: t("calculator.faq.breakEvenAnswer", {
+          platform: calculatorName.value || t("calculator.fallbackTitle")
+        })
       }
     ]
   }
@@ -1460,6 +1520,14 @@ const faqItems = computed(() => {
     {
       question: t("calculator.faq.sellPriceQuestion"),
       answer: t("calculator.faq.sellPriceAnswer")
+    },
+    {
+      question: t("calculator.faq.breakEvenQuestion", {
+        platform: calculatorName.value || t("calculator.fallbackTitle")
+      }),
+      answer: t("calculator.faq.breakEvenAnswer", {
+        platform: calculatorName.value || t("calculator.fallbackTitle")
+      })
     }
   ]
 })
@@ -1578,13 +1646,16 @@ function syncSingleStateFromRoute () {
     return
   }
 
+  if (activePreset.value) {
+    selectSinglePreset(activePreset.value.id)
+  }
+
   if (hasSingleSharedQuery()) {
     applySharedQueryState()
     return
   }
 
   if (activePreset.value) {
-    selectSinglePreset(activePreset.value.id)
     return
   }
 
@@ -1910,6 +1981,32 @@ function hasSingleSharedQuery () {
 function hasReverseSharedQuery () {
   return String(route.query.mode || "").toLowerCase() === "reverse"
 }
+
+const breakEvenLink = computed(() => {
+  if (!calculator.value) {
+    return {
+      title: "",
+      to: localizedHomePath.value
+    }
+  }
+
+  return {
+    title: activePreset.value
+      ? t("calculator.breakEvenLinks.openPreset", {
+          platform: calculatorName.value,
+          preset: presetLabel.value
+        })
+      : t("calculator.breakEvenLinks.openPlatform", {
+          platform: calculatorName.value
+        }),
+    to: {
+      path: canonicalCalculatorPath.value,
+      query: {
+        profit: "0"
+      }
+    }
+  }
+})
 
 function buildPresetPagePath (presetId, targetLocale = locale.value) {
   if (!calculator.value) {

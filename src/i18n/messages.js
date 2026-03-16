@@ -69,17 +69,18 @@ export const messages = {
         "Compare marketplace fees, estimate margins, and choose profitable prices before you publish listings.",
       startCalculator: "Start with a calculator",
       learnMore: "About PriceZ",
+      openBreakEvenCalculatorFor: "Open break-even calculator",
       whatIsTitle: "What is PriceZ?",
       whatIsDescription:
-        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
       toolsTitle: "Tools",
-      toolsIntro: "Pick a calculator by platform:",
+      toolsIntro: "Pick a fee, profit, or break-even calculator by platform:",
       compareToolTitle: "Marketplace Comparison Calculator",
       compareToolSummary:
         "Compare profit, margin, and fee impact across supported marketplaces with one shared product scenario.",
       openComparisonTool: "Compare marketplaces",
       openCalculator: "Open calculator",
-      openCalculatorFor: "Open {platform}",
+      openCalculatorFor: "Open calculator",
       faqTitle: "FAQ",
       faqItems: [
         {
@@ -95,14 +96,19 @@ export const messages = {
           question: "How do I choose the right selling price?",
           answer:
             "Use your product cost, shipping, marketplace fee, and desired profit. PriceZ computes a recommended selling price from these inputs."
+        },
+        {
+          question: "Can PriceZ help me find my break-even price?",
+          answer:
+            "Yes. In single calculator mode, set desired profit to zero to turn the calculator into a break-even price finder for each marketplace."
         }
       ],
       meta: {
         title: "PriceZ | Smart pricing calculators for marketplace sellers",
         description:
-          "PriceZ offers marketplace fee and profit calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+          "PriceZ offers marketplace fee, profit, and break-even calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
         keywords:
-          "marketplace calculator, amazon fee calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
+          "marketplace calculator, amazon fee calculator, break-even calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
       }
     },
     comparison: {
@@ -236,7 +242,7 @@ export const messages = {
       fallbackTitle: "Calculator",
       unknownPlatform: "Unknown platform: {platform}",
       unknownPreset: "Unknown preset: {preset} for {platform}",
-      pageDescription: "Calculate the ideal selling price for {platform} listings.",
+      pageDescription: "Calculate selling price, fees, profit margin, and break-even price for {platform} listings.",
       mode: {
         selector: "Calculator mode selector",
         single: "Single",
@@ -267,6 +273,7 @@ export const messages = {
       form: {
         title: "Calculator tool",
         description: "Enter your values to calculate the recommended selling price.",
+        breakEvenDescription: "Use the same calculator with desired profit set to zero to find your break-even selling price.",
         includeShipping: "Include shipping",
         includePaymentFee: "Include payment fee",
         includeAdsFee: "Include ads fee",
@@ -275,7 +282,9 @@ export const messages = {
         marketplaceFee: "Marketplace fee (%)",
         paymentFee: "Payment fee (%)",
         adsFee: "Ads fee (%)",
-        desiredProfit: "Desired profit"
+        desiredProfit: "Desired profit",
+        breakEvenHint: "Set desired profit to zero to switch this calculator into break-even mode.",
+        breakEvenCta: "Set break-even target"
       },
       preset: {
         label: "Fee preset",
@@ -342,6 +351,8 @@ export const messages = {
       result: {
         title: "Result",
         description: "Estimated outputs based on your inputs.",
+        breakEvenDescription: "Minimum selling price to avoid losing money after fees, cost, and shipping.",
+        breakEvenHelper: "Sell below this price and you lose money. Sell at this price and you break even. Sell above it and you start making profit.",
         copyResult: "Copy result",
         copyShareLink: "Copy share link",
         fees: "Fees",
@@ -350,6 +361,7 @@ export const messages = {
         ads: "Ads",
         totalFees: "Total fees",
         recommendedPrice: "Recommended price",
+        breakEvenPrice: "Break-even price",
         profitMargin: "Profit margin"
       },
       example: {
@@ -400,18 +412,28 @@ export const messages = {
           "Profit margin (%) = ((sellingPrice - marketplaceFee - paymentFee - adsFee - cost - shipping) / sellingPrice) x 100.",
         sellPriceQuestion: "How much should I sell my product for?",
         sellPriceAnswer:
-          "Use SP = (cost + shipping + desiredProfit) / (1 - (feePercent + paymentFeePercent + adsFeePercent)/100)."
+          "Use SP = (cost + shipping + desiredProfit) / (1 - (feePercent + paymentFeePercent + adsFeePercent)/100).",
+        breakEvenQuestion: "How do I find the {platform} break-even price?",
+        breakEvenAnswer:
+          "Set desired profit to zero in single calculator mode. That turns the calculator into a {platform} break-even calculator and returns the minimum price that covers fees, cost, and shipping."
       },
       fallbackHighlights: [
         "Formula: (cost + shipping + desiredProfit) / (1 - (feePercent + paymentFeePercent + adsFeePercent)/100)",
         "Marketplace fee is applied on selling price.",
         "Payment fee is optional and applied on selling price.",
         "Ads fee is optional and applied on selling price.",
-        "Result includes recommended price and profit margin."
+        "Result includes recommended price, break-even price when profit target is zero, and profit margin."
       ],
+      breakEvenLinks: {
+        title: "Break-even shortcut",
+        description: "This calculator can also work as a {platform} break-even calculator.",
+        openPlatform: "{platform} break-even calculator",
+        openPreset: "{platform} {preset} break-even calculator"
+      },
       shareSummary: {
         title: "📦 {platform} price calculation",
         sellPrice: "Sell price: {value}",
+        breakEvenPrice: "Break-even price: {value}",
         profit: "Profit: {value}",
         margin: "Margin: {value}",
         shipping: "Shipping: {value}",
@@ -437,7 +459,7 @@ export const messages = {
       presetPage: {
         title: "{platform} {preset} Fee Calculator",
         description:
-          "Estimate selling price, fees, and profit for {platform} with the {preset} preset. {presetDescription}",
+          "Estimate selling price, fees, profit, and break-even price for {platform} with the {preset} preset. {presetDescription}",
         summary:
           "This page preloads the {preset} setup for {platform}. It is a useful starting point when you want to model {presetDescription}",
         intro:
@@ -479,7 +501,7 @@ export const messages = {
       mercadoLivre: {
         name: "Mercado Livre",
         toolName: "Mercado Livre Calculator",
-        summary: "Estimate selling fees and margin for Mercado Livre listings.",
+        summary: "Estimate selling fees, margin, and break-even price for Mercado Livre listings.",
         presets: {
           classico: "Classico",
           premium: "Premium",
@@ -508,7 +530,7 @@ export const messages = {
       shopee: {
         name: "Shopee",
         toolName: "Shopee Calculator",
-        summary: "Model Shopee fees, shipping impact, and expected profit.",
+        summary: "Model Shopee fees, shipping impact, expected profit, and break-even price.",
         presets: {
           standard: "Standard",
           freeShipping: "Free Shipping Program",
@@ -539,7 +561,7 @@ export const messages = {
       amazon: {
         name: "Amazon",
         toolName: "Amazon Fee Calculator",
-        summary: "Preview Amazon marketplace fees before publishing your product.",
+        summary: "Preview Amazon marketplace fees, profit, and break-even price before publishing your product.",
         presets: {
           electronics: "Electronics",
           general: "General Category",
@@ -568,7 +590,7 @@ export const messages = {
       etsy: {
         name: "Etsy",
         toolName: "Etsy Fee Calculator",
-        summary: "Calculate Etsy transaction and listing costs in advance.",
+        summary: "Calculate Etsy transaction costs, margin, and break-even price in advance.",
         presets: {
           standard: "Standard",
           offsiteAds: "Offsite Ads"
@@ -594,7 +616,7 @@ export const messages = {
       shopify: {
         name: "Shopify",
         toolName: "Shopify Profit Calculator",
-        summary: "Understand net profit after payment and operating costs on Shopify.",
+        summary: "Understand net profit, fees, and break-even price after payment and operating costs on Shopify.",
         presets: {
           basic: "Basic",
           grow: "Grow",
@@ -692,17 +714,18 @@ export const messages = {
         "Compare taxas de marketplace, estime margens e escolha preços lucrativos antes de publicar seus anúncios.",
       startCalculator: "Começar com uma calculadora",
       learnMore: "Sobre o PriceZ",
+      openBreakEvenCalculatorFor: "Abrir calculadora de ponto de equilíbrio",
       whatIsTitle: "O que é o PriceZ?",
       whatIsDescription:
-        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
       toolsTitle: "Ferramentas",
-      toolsIntro: "Escolha uma calculadora por plataforma:",
+      toolsIntro: "Escolha uma calculadora de taxas, lucro ou ponto de equilíbrio por plataforma:",
       compareToolTitle: "Calculadora de Comparação de Marketplaces",
       compareToolSummary:
         "Compare lucro, margem e impacto das taxas entre marketplaces com um único cenário de produto.",
       openComparisonTool: "Comparar marketplaces",
       openCalculator: "Abrir calculadora",
-      openCalculatorFor: "Abrir {platform}",
+      openCalculatorFor: "Abrir calculadora",
       faqTitle: "FAQ",
       faqItems: [
         {
@@ -718,14 +741,19 @@ export const messages = {
           question: "Como escolho o preço de venda ideal?",
           answer:
             "Use custo do produto, frete, taxa do marketplace e lucro desejado. O PriceZ calcula um preço de venda recomendado."
+        },
+        {
+          question: "O PriceZ ajuda a encontrar meu ponto de equilíbrio?",
+          answer:
+            "Sim. No modo individual, basta definir lucro desejado como zero para transformar a calculadora em um localizador de ponto de equilíbrio para cada marketplace."
         }
       ],
       meta: {
         title: "PriceZ | Calculadoras inteligentes de precificação para marketplaces",
         description:
-          "PriceZ oferece calculadoras de taxa e lucro para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+          "PriceZ oferece calculadoras de taxa, lucro e ponto de equilíbrio para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
         keywords:
-          "calculadora marketplace, calculadora amazon, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
+          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
       }
     },
     comparison: {
@@ -859,7 +887,7 @@ export const messages = {
       fallbackTitle: "Calculadora",
       unknownPlatform: "Plataforma desconhecida: {platform}",
       unknownPreset: "Preset desconhecido: {preset} para {platform}",
-      pageDescription: "Calcule o preço de venda ideal para anúncios em {platform}.",
+      pageDescription: "Calcule preço de venda, taxas, margem de lucro e ponto de equilíbrio para anúncios em {platform}.",
       mode: {
         selector: "Seletor do modo da calculadora",
         single: "Individual",
@@ -890,6 +918,7 @@ export const messages = {
       form: {
         title: "Ferramenta de cálculo",
         description: "Preencha os valores para calcular o preço de venda recomendado.",
+        breakEvenDescription: "Use a mesma calculadora com lucro desejado igual a zero para encontrar seu ponto de equilíbrio.",
         includeShipping: "Incluir frete",
         includePaymentFee: "Incluir taxa de pagamento",
         includeAdsFee: "Incluir taxa de anúncios",
@@ -898,7 +927,9 @@ export const messages = {
         marketplaceFee: "Taxa do marketplace (%)",
         paymentFee: "Taxa de pagamento (%)",
         adsFee: "Taxa de anúncios (%)",
-        desiredProfit: "Lucro desejado"
+        desiredProfit: "Lucro desejado",
+        breakEvenHint: "Defina lucro desejado como zero para usar esta calculadora em modo de ponto de equilíbrio.",
+        breakEvenCta: "Definir ponto de equilíbrio"
       },
       preset: {
         label: "Preset de taxas",
@@ -965,6 +996,8 @@ export const messages = {
       result: {
         title: "Resultado",
         description: "Resultados estimados com base nos seus dados.",
+        breakEvenDescription: "Preço mínimo de venda para não ter prejuízo após taxas, custo e frete.",
+        breakEvenHelper: "Vendendo abaixo deste preço, você tem prejuízo. Neste preço, você empata. Acima dele, começa a lucrar.",
         copyResult: "Copiar resultado",
         copyShareLink: "Copiar link",
         fees: "Taxas",
@@ -973,6 +1006,7 @@ export const messages = {
         ads: "Anúncios",
         totalFees: "Taxas totais",
         recommendedPrice: "Preço recomendado",
+        breakEvenPrice: "Preço de equilíbrio",
         profitMargin: "Margem de lucro"
       },
       example: {
@@ -1023,18 +1057,28 @@ export const messages = {
           "Margem de lucro (%) = ((precoVenda - taxaMarketplace - taxaPagamento - taxaAnuncios - custo - frete) / precoVenda) x 100.",
         sellPriceQuestion: "Por quanto devo vender meu produto?",
         sellPriceAnswer:
-          "Use PV = (custo + frete + lucroDesejado) / (1 - (taxaMarketplace + taxaPagamento + taxaAnuncios)/100)."
+          "Use PV = (custo + frete + lucroDesejado) / (1 - (taxaMarketplace + taxaPagamento + taxaAnuncios)/100).",
+        breakEvenQuestion: "Como encontro o ponto de equilíbrio em {platform}?",
+        breakEvenAnswer:
+          "Defina lucro desejado como zero no modo individual. Isso transforma a calculadora em uma calculadora de ponto de equilíbrio para {platform} e retorna o menor preço que cobre taxas, custo e frete."
       },
       fallbackHighlights: [
         "Fórmula: (custo + frete + lucroDesejado) / (1 - (taxaMarketplace + taxaPagamento + taxaAnuncios)/100)",
         "A taxa de marketplace é aplicada sobre o preço de venda.",
         "A taxa de pagamento é opcional e aplicada sobre o preço de venda.",
         "A taxa de anúncios é opcional e aplicada sobre o preço de venda.",
-        "O resultado inclui preço recomendado e margem de lucro."
+        "O resultado inclui preço recomendado, ponto de equilíbrio quando a meta de lucro é zero, e margem de lucro."
       ],
+      breakEvenLinks: {
+        title: "Atalho para ponto de equilíbrio",
+        description: "Esta calculadora também funciona como uma calculadora de ponto de equilíbrio para {platform}.",
+        openPlatform: "Calculadora de ponto de equilíbrio {platform}",
+        openPreset: "Calculadora de ponto de equilíbrio {platform} {preset}"
+      },
       shareSummary: {
         title: "📦 Cálculo de preço - {platform}",
         sellPrice: "Preço de venda: {value}",
+        breakEvenPrice: "Preço de equilíbrio: {value}",
         profit: "Lucro: {value}",
         margin: "Margem: {value}",
         shipping: "Frete: {value}",
@@ -1060,7 +1104,7 @@ export const messages = {
       presetPage: {
         title: "Calculadora de Taxa {platform} {preset}",
         description:
-          "Estime preço de venda, taxas e lucro para {platform} com o preset {preset}. {presetDescription}",
+          "Estime preço de venda, taxas, lucro e ponto de equilíbrio para {platform} com o preset {preset}. {presetDescription}",
         summary:
           "Esta página já carrega o preset {preset} para {platform}. É um bom ponto de partida quando você quer simular {presetDescription}",
         intro:
@@ -1102,7 +1146,7 @@ export const messages = {
       mercadoLivre: {
         name: "Mercado Livre",
         toolName: "Calculadora Mercado Livre",
-        summary: "Estime taxas de venda e margem para anúncios no Mercado Livre.",
+        summary: "Estime taxas de venda, margem e ponto de equilíbrio para anúncios no Mercado Livre.",
         presets: {
           classico: "Clássico",
           premium: "Premium",
@@ -1131,7 +1175,7 @@ export const messages = {
       shopee: {
         name: "Shopee",
         toolName: "Calculadora Shopee",
-        summary: "Modele taxas da Shopee, impacto do frete e lucro esperado.",
+        summary: "Modele taxas da Shopee, impacto do frete, lucro esperado e ponto de equilíbrio.",
         presets: {
           standard: "Padrão",
           freeShipping: "Programa de Frete Grátis",
@@ -1162,7 +1206,7 @@ export const messages = {
       amazon: {
         name: "Amazon",
         toolName: "Calculadora de Taxa Amazon",
-        summary: "Simule taxas da Amazon antes de publicar seu produto.",
+        summary: "Simule taxas, lucro e ponto de equilíbrio da Amazon antes de publicar seu produto.",
         presets: {
           electronics: "Eletrônicos",
           general: "Categoria Geral",
@@ -1191,7 +1235,7 @@ export const messages = {
       etsy: {
         name: "Etsy",
         toolName: "Calculadora Etsy",
-        summary: "Calcule custos de listagem e transação no Etsy com antecedência.",
+        summary: "Calcule custos de listagem, margem e ponto de equilíbrio no Etsy com antecedência.",
         presets: {
           standard: "Padrão",
           offsiteAds: "Offsite Ads"
@@ -1217,7 +1261,7 @@ export const messages = {
       shopify: {
         name: "Shopify",
         toolName: "Calculadora de Lucro Shopify",
-        summary: "Entenda o lucro líquido após custos de pagamento e operação no Shopify.",
+        summary: "Entenda lucro líquido, taxas e ponto de equilíbrio após custos de pagamento e operação no Shopify.",
         presets: {
           basic: "Basic",
           grow: "Grow",
