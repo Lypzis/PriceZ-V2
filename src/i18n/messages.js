@@ -80,7 +80,7 @@ export const messages = {
         "Compare profit, margin, and fee impact across supported marketplaces with one shared product scenario.",
       openComparisonTool: "Compare marketplaces",
       openCalculator: "Open calculator",
-      openCalculatorFor: "Open {platform}",
+      openCalculatorFor: "Open calculator",
       faqTitle: "FAQ",
       faqItems: [
         {
@@ -725,7 +725,7 @@ export const messages = {
         "Compare lucro, margem e impacto das taxas entre marketplaces com um único cenário de produto.",
       openComparisonTool: "Comparar marketplaces",
       openCalculator: "Abrir calculadora",
-      openCalculatorFor: "Abrir {platform}",
+      openCalculatorFor: "Abrir calculadora",
       faqTitle: "FAQ",
       faqItems: [
         {
