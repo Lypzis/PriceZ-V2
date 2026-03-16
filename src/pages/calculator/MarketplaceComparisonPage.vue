@@ -796,11 +796,11 @@ function isValidNonNegativeNumber (value) {
 
 function getToneClass (value) {
   if (value > 0) {
-    return "comparison-value--profit"
+    return "text-positive"
   }
 
   if (value < 0) {
-    return "comparison-value--danger"
+    return "text-negative"
   }
 
   return "comparison-value--neutral"
@@ -827,25 +827,12 @@ function getToneClass (value) {
   height: 100%;
 }
 
-.comparison-value--profit {
-  color: #22c55e;
-}
-
-.comparison-value--danger {
-  color: #ef4444;
-}
-
 .comparison-value--neutral {
   color: #64748b;
 }
 
 :global(.body--dark) .comparison-value--neutral {
   color: #94a3b8;
-}
-
-:global(.body--dark) .comparison-slider {
-  background: rgba(15, 23, 42, 0.78);
-  border-color: rgba(148, 163, 184, 0.18);
 }
 
 @media (min-width: 700px) {

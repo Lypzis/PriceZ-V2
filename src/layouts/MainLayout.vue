@@ -1,6 +1,9 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
+    <q-header
+      elevated
+      class="site-header text-white"
+    >
       <q-toolbar>
         <q-btn
           flat
@@ -271,6 +274,10 @@ function applyCountryLocale (isBrazil) {
 </script>
 
 <style scoped>
+.site-header {
+  background: #1e50bf;
+}
+
 .brand-link {
   display: inline-flex;
   align-items: center;
@@ -300,6 +307,12 @@ function applyCountryLocale (isBrazil) {
   border-radius: 8px;
 }
 
+.language-toggle :deep(.q-btn) {
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
 @media (max-width: 599px) {
   .brand-link {
     gap: 6px;
@@ -322,8 +335,6 @@ function applyCountryLocale (isBrazil) {
 
   .language-toggle {
     margin-left: 6px;
-    transform: scale(0.92);
-    transform-origin: right center;
   }
 }
 </style>

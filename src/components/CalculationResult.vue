@@ -87,11 +87,11 @@ const props = defineProps({
 
 function toneClass (row) {
   if (row?.tone === "profit") {
-    return "result-value--profit"
+    return "text-positive"
   }
 
   if (row?.tone === "danger") {
-    return "result-value--danger"
+    return "text-negative"
   }
 
   return "result-value--neutral"
@@ -99,20 +99,8 @@ function toneClass (row) {
 </script>
 
 <style scoped>
-.result-value--profit {
-  color: #22c55e;
-}
-
-.result-value--danger {
-  color: #ef4444;
-}
-
 .result-value--neutral {
-  color: #64748b;
-}
-
-:global(.body--dark) .result-value--neutral {
-  color: #94a3b8;
+  color: #4d596b;
 }
 
 .result-section-title {

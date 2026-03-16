@@ -9,7 +9,7 @@
 
     <q-separator />
 
-    <q-list v-if="props.items.length">
+    <div v-if="props.items.length">
       <q-expansion-item
         v-for="item in props.items"
         :key="item.question"
@@ -22,7 +22,7 @@
           </q-card-section>
         </q-card>
       </q-expansion-item>
-    </q-list>
+    </div>
 
     <q-card-section
       v-else

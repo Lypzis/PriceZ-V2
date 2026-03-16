@@ -104,7 +104,6 @@ const currentYear = new Date().getFullYear()
 :global(.body--dark) .site-footer {
   background: #0f172a;
   border-top-color: #1e293b;
-  color: #94a3b8;
 }
 
 :global(.body--dark) .footer-link {
