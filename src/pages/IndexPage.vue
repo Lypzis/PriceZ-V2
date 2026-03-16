@@ -89,6 +89,12 @@
               <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
                 {{ calculator.summary }}
               </p>
+              <RouterLink
+                :to="calculator.breakEvenTo"
+                class="calculator-card__secondary-link"
+              >
+                {{ t("home.openBreakEvenCalculatorFor", { platform: calculator.platformName }) }}
+              </RouterLink>
             </q-card-section>
 
             <q-separator />
@@ -178,8 +184,15 @@ const calculatorCards = computed(() =>
   calculators.map((calculator) => ({
     slug: calculator.slug,
     title: t(`calculators.${calculator.key}.toolName`),
+    platformName: t(`calculators.${calculator.key}.name`),
     summary: t(`calculators.${calculator.key}.summary`),
-    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`)
+    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`),
+    breakEvenTo: {
+      path: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`),
+      query: {
+        profit: "0"
+      }
+    }
   }))
 )
 const comparisonToolLink = computed(() => buildLocalizedPath(locale.value, "/compare-marketplaces"))
@@ -281,6 +294,13 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+}
+
+.calculator-card__secondary-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 500;
+  text-decoration: none;
 }
 
 .calculator-card {
