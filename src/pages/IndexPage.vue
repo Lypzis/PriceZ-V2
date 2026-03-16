@@ -89,23 +89,24 @@
               <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
                 {{ calculator.summary }}
               </p>
-              <RouterLink
-                :to="calculator.breakEvenTo"
-                class="calculator-card__secondary-link"
-              >
-                {{ t("home.openBreakEvenCalculatorFor", { platform: calculator.platformName }) }}
-              </RouterLink>
             </q-card-section>
 
             <q-separator />
 
-            <q-card-actions align="right">
+            <q-card-actions class="calculator-card__actions">
               <q-btn
                 flat
                 color="primary"
                 no-caps
                 :label="t('home.openCalculatorFor', { platform: calculator.title })"
                 :to="calculator.to"
+              />
+              <q-btn
+                flat
+                color="primary"
+                no-caps
+                :label="t('home.openBreakEvenCalculatorFor', { platform: calculator.platformName })"
+                :to="calculator.breakEvenTo"
               />
             </q-card-actions>
           </q-card>
@@ -296,15 +297,15 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
   gap: 16px;
 }
 
-.calculator-card__secondary-link {
-  display: inline-block;
-  margin-top: 12px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
 .calculator-card {
   height: 100%;
+}
+
+.calculator-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
 }
 
 .comparison-tool-card {
