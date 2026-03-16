@@ -1,6 +1,14 @@
 // app global css in SCSS form
 
 .body--light {
+  .text-positive {
+    color: #206439 !important;
+  }
+
+  .text-negative {
+    color: #a22e2e !important;
+  }
+
   .text-grey-7 {
     color: #475569 !important;
   }
@@ -19,5 +27,52 @@
 
   .bg-green-1.text-positive {
     color: #166534 !important;
+  }
+}
+
+.body--dark {
+  --q-primary: #7fa7ff;
+
+  .bg-primary {
+    background: #1e50bf !important;
+  }
+
+  .text-positive {
+    color: #22c55e !important;
+  }
+
+  .text-negative {
+    color: #ff8383 !important;
+  }
+
+  .bg-blue-1,
+  .bg-green-1,
+  .bg-red-1 {
+    background: #1d1d1d !important;
+  }
+
+  .text-grey-7 {
+    color: #a8a8a8 !important;
+  }
+
+  .text-grey-14 {
+    color: #a8a8a8 !important;
+  }
+
+  .text-grey-8 {
+    color: #a8a8a8 !important;
+  }
+
+  .site-footer .footer-brand.text-grey-7 {
+    color: #585858 !important;
+  }
+
+  .result-value--neutral {
+    color: #93aacc !important;
+  }
+
+  .comparison-slider {
+    background: #1d1d1d !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
   }
 }

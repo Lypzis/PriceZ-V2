@@ -38,22 +38,22 @@
           @submit="handleSubmit"
         >
           <template #header-actions>
-            <div class="column items-end">
+            <div class="column items-end calculator-header-toggles">
               <q-toggle
                 v-model="optionalFields.shipping"
-                dense
+                class="calculator-option-toggle"
                 color="primary"
                 :label="t('calculator.form.includeShipping')"
               />
               <q-toggle
                 v-model="optionalFields.paymentFee"
-                dense
+                class="calculator-option-toggle"
                 color="primary"
                 :label="t('calculator.form.includePaymentFee')"
               />
               <q-toggle
                 v-model="optionalFields.adsFee"
-                dense
+                class="calculator-option-toggle"
                 color="primary"
                 :label="t('calculator.form.includeAdsFee')"
               />
@@ -88,16 +88,15 @@
             <q-banner
               dense
               rounded
-              class="bg-grey-2 text-grey-9"
+              class="break-even-banner"
+              :class="isDarkMode ? 'break-even-banner--dark' : 'bg-grey-2 text-grey-9'"
             >
-              <div class="row items-center q-col-gutter-sm">
+              <div class="row items-center q-col-gutter-sm break-even-banner__content">
                 <div class="col">
                   <div class="text-body2">{{ t("calculator.form.breakEvenHint") }}</div>
                 </div>
-                <div class="col-auto">
+                <div class="col-auto break-even-banner__action">
                   <q-btn
-                    outline
-                    no-caps
                     color="primary"
                     icon="calculate"
                     :label="t('calculator.form.breakEvenCta')"
@@ -170,22 +169,22 @@
           @submit="handleReverseSubmit"
         >
           <template #header-actions>
-            <div class="column items-end">
+            <div class="column items-end calculator-header-toggles">
               <q-toggle
                 v-model="reverseOptionalFields.shipping"
-                dense
+                class="calculator-option-toggle"
                 color="primary"
                 :label="t('calculator.form.includeShipping')"
               />
               <q-toggle
                 v-model="reverseOptionalFields.paymentFee"
-                dense
+                class="calculator-option-toggle"
                 color="primary"
                 :label="t('calculator.form.includePaymentFee')"
               />
               <q-toggle
                 v-model="reverseOptionalFields.adsFee"
-                dense
+                class="calculator-option-toggle"
                 color="primary"
                 :label="t('calculator.form.includeAdsFee')"
               />
@@ -1465,6 +1464,7 @@ const {
 const singleFormDescription = computed(() =>
   isBreakEvenTarget.value ? t("calculator.form.breakEvenDescription") : t("calculator.form.description")
 )
+const isDarkMode = computed(() => $q.dark.isActive)
 const singleResultDescription = computed(() =>
   isBreakEvenTarget.value ? t("calculator.result.breakEvenDescription") : t("calculator.result.description")
 )
@@ -2360,8 +2360,46 @@ function createInitialOptionalFields () {
 </script>
 
 <style scoped>
+.preset-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.preset-link:hover,
+.preset-link:focus-visible {
+  color: var(--q-primary);
+  text-decoration: underline;
+}
+
+.break-even-banner--dark {
+  background: #1d1d1d !important;
+  color: #a8a8a8 !important;
+}
+
+@media (max-width: 640px) {
+  .break-even-banner__content {
+    align-items: stretch;
+  }
+
+  .break-even-banner__action {
+    width: 100%;
+  }
+
+  .break-even-banner__action :deep(.q-btn) {
+    width: 100%;
+  }
+}
+
 .batch-section {
   overflow-x: hidden;
+}
+
+.calculator-header-toggles {
+  gap: 4px;
+}
+
+.calculator-option-toggle {
+  min-height: 44px;
 }
 
 .batch-summary-card,
