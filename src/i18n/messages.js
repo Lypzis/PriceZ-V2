@@ -69,7 +69,7 @@ export const messages = {
         "Compare marketplace fees, estimate margins, and choose profitable prices before you publish listings.",
       startCalculator: "Start with a calculator",
       learnMore: "About PriceZ",
-      openBreakEvenCalculatorFor: "{platform} break-even calculator",
+      openBreakEvenCalculatorFor: "Open break-even calculator",
       whatIsTitle: "What is PriceZ?",
       whatIsDescription:
         "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
@@ -714,7 +714,7 @@ export const messages = {
         "Compare taxas de marketplace, estime margens e escolha preços lucrativos antes de publicar seus anúncios.",
       startCalculator: "Começar com uma calculadora",
       learnMore: "Sobre o PriceZ",
-      openBreakEvenCalculatorFor: "Calculadora de ponto de equilíbrio {platform}",
+      openBreakEvenCalculatorFor: "Abrir calculadora de ponto de equilíbrio",
       whatIsTitle: "O que é o PriceZ?",
       whatIsDescription:
         "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
