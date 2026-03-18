@@ -46,9 +46,9 @@ export const messages = {
     },
     localePrompt: {
       title: "Choose your language",
-      description: "Are you in Brazil? We use Portuguese for Brazil and English everywhere else.",
-      brazil: "I'm in Brazil",
-      elsewhere: "I'm elsewhere"
+      description: "Choose your language.",
+      english: "🌎 English",
+      portugueseBrazil: "🇧🇷 Português (Brasil)"
     },
     theme: {
       enableLight: "Enable light mode",
@@ -804,9 +804,9 @@ export const messages = {
     },
     localePrompt: {
       title: "Escolha seu idioma",
-      description: "Você está no Brasil? Usamos português para o Brasil e inglês para qualquer outro lugar.",
-      brazil: "Estou no Brasil",
-      elsewhere: "Estou em outro lugar"
+      description: "Escolha seu idioma.",
+      english: "🌎 English",
+      portugueseBrazil: "🇧🇷 Português (Brasil)"
     },
     theme: {
       enableLight: "Ativar modo claro",

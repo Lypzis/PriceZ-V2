@@ -26,6 +26,37 @@ export function hasStoredLocalePreference () {
   return Boolean(window.localStorage.getItem(LOCALE_STORAGE_KEY))
 }
 
+export function readNavigatorLocaleSignal () {
+  if (typeof window === "undefined") {
+    return {
+      locale: DEFAULT_LOCALE,
+      isSupported: true
+    }
+  }
+
+  const browserLanguage = String(window.navigator.language || "").trim()
+  const lower = browserLanguage.toLowerCase()
+
+  if (lower.startsWith("pt")) {
+    return {
+      locale: "pt-BR",
+      isSupported: true
+    }
+  }
+
+  if (lower.startsWith("en")) {
+    return {
+      locale: "en",
+      isSupported: true
+    }
+  }
+
+  return {
+    locale: DEFAULT_LOCALE,
+    isSupported: false
+  }
+}
+
 export function readStoredLocale () {
   if (typeof window === "undefined") {
     return DEFAULT_LOCALE
@@ -36,7 +67,7 @@ export function readStoredLocale () {
     return normalizeLocale(stored)
   }
 
-  return normalizeLocale(window.navigator.language)
+  return readNavigatorLocaleSignal().locale
 }
 
 export function persistLocale (value) {
@@ -61,4 +92,11 @@ export function markCountryPromptCompleted () {
   }
 
   window.localStorage.setItem(COUNTRY_PROMPT_STORAGE_KEY, "true")
+}
+
+export function shouldPromptForLocaleSelection (currentLocale) {
+  const normalizedCurrentLocale = normalizeLocale(currentLocale)
+  const navigatorSignal = readNavigatorLocaleSignal()
+
+  return !navigatorSignal.isSupported || navigatorSignal.locale !== normalizedCurrentLocale
 }

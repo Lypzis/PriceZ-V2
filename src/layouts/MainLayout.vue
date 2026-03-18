@@ -163,15 +163,15 @@
             flat
             no-caps
             color="primary"
-            :label="t('localePrompt.elsewhere')"
-            @click="applyCountryLocale(false)"
+            :label="t('localePrompt.english')"
+            @click="applyPromptLocale('en')"
           />
           <q-btn
             unelevated
             no-caps
             color="primary"
-            :label="t('localePrompt.brazil')"
-            @click="applyCountryLocale(true)"
+            :label="t('localePrompt.portugueseBrazil')"
+            @click="applyPromptLocale('pt-BR')"
           />
         </q-card-actions>
       </q-card>
@@ -191,7 +191,8 @@ import { setLocale, useI18nText } from "src/i18n"
 import {
   hasCompletedCountryPrompt,
   hasStoredLocalePreference,
-  markCountryPromptCompleted
+  markCountryPromptCompleted,
+  shouldPromptForLocaleSelection
 } from "src/i18n/localePreference"
 import { buildLocalizedPath, routeSegmentToLocale } from "src/utils/localeRouting"
 
@@ -246,7 +247,13 @@ onMounted(() => {
     $q.dark.set(false)
   }
 
-  if (!isPrerendering && !hasStoredLocalePreference() && !hasCompletedCountryPrompt() && route.path === localizedHomePath.value) {
+  if (
+    !isPrerendering &&
+    !hasStoredLocalePreference() &&
+    !hasCompletedCountryPrompt() &&
+    route.path === localizedHomePath.value &&
+    shouldPromptForLocaleSelection(routeLocale.value)
+  ) {
     showCountryPrompt.value = true
   }
 })
@@ -267,8 +274,8 @@ function toggleDarkMode () {
   $q.dark.toggle()
 }
 
-function applyCountryLocale (isBrazil) {
-  currentLocale.value = isBrazil ? "pt-BR" : "en"
+function applyPromptLocale (value) {
+  currentLocale.value = value
   markCountryPromptCompleted()
   showCountryPrompt.value = false
 }
