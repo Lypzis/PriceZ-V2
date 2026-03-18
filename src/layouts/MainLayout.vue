@@ -163,15 +163,15 @@
             flat
             no-caps
             color="primary"
-            :label="t('localePrompt.elsewhere')"
-            @click="applyCountryLocale(false)"
+            :label="t('localePrompt.english')"
+            @click="applyPromptLocale('en')"
           />
           <q-btn
             unelevated
             no-caps
             color="primary"
-            :label="t('localePrompt.brazil')"
-            @click="applyCountryLocale(true)"
+            :label="t('localePrompt.portugueseBrazil')"
+            @click="applyPromptLocale('pt-BR')"
           />
         </q-card-actions>
       </q-card>
@@ -267,8 +267,8 @@ function toggleDarkMode () {
   $q.dark.toggle()
 }
 
-function applyCountryLocale (isBrazil) {
-  currentLocale.value = isBrazil ? "pt-BR" : "en"
+function applyPromptLocale (value) {
+  currentLocale.value = value
   markCountryPromptCompleted()
   showCountryPrompt.value = false
 }
