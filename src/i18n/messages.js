@@ -35,6 +35,7 @@ export const messages = {
       primary: "Primary navigation",
       calculators: "Calculators",
       compare: "Compare",
+      discount: "Discount",
       about: "About",
       pages: "Pages"
     },
@@ -72,13 +73,17 @@ export const messages = {
       openBreakEvenCalculatorFor: "Open break-even calculator",
       whatIsTitle: "What is PriceZ?",
       whatIsDescription:
-        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, model discount impact, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
       toolsTitle: "Tools",
       toolsIntro: "Pick a fee, profit, or break-even calculator by platform:",
       compareToolTitle: "Marketplace Comparison Calculator",
       compareToolSummary:
         "Compare profit, margin, and fee impact across supported marketplaces with one shared product scenario.",
       openComparisonTool: "Compare marketplaces",
+      discountToolTitle: "Discount Impact Calculator",
+      discountToolSummary:
+        "Estimate how a planned campaign price or discount changes profit, fees, and margin before you launch it.",
+      openDiscountTool: "Analyze discount impact",
       openCalculator: "Open calculator",
       openCalculatorFor: "Open calculator",
       faqTitle: "FAQ",
@@ -106,9 +111,9 @@ export const messages = {
       meta: {
         title: "PriceZ | Smart pricing calculators for marketplace sellers",
         description:
-          "PriceZ offers marketplace fee, profit, and break-even calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+          "PriceZ offers marketplace fee, profit, break-even, comparison, and discount impact calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
         keywords:
-          "marketplace calculator, amazon fee calculator, break-even calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
+          "marketplace calculator, amazon fee calculator, break-even calculator, discount impact calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
       }
     },
     comparison: {
@@ -200,6 +205,114 @@ export const messages = {
         requiredField: "Please fill in: {field}",
         invalidField: "{field} must be a valid non-negative number",
         salePricePositive: "Selling price must be greater than 0",
+        linkCopied: "Link copied!",
+        resultCopied: "Result copied!",
+        shareFailed: "Could not copy share link",
+        resultFailed: "Could not copy result"
+      }
+    },
+    discount: {
+      pageTitle: "Discount Impact Calculator",
+      pageDescription:
+        "Estimate profit, fees, and margin before and after a planned discount or campaign price change.",
+      formTitle: "Discount scenario inputs",
+      formDescription:
+        "Choose a marketplace preset or enter your own fee mix, then compare the original price against the discounted scenario.",
+      platformLabel: "Marketplace",
+      presetLabel: "Fee preset",
+      salePrice: "Original selling price",
+      discountModeLabel: "Discount mode",
+      discountModes: {
+        percent: "Percentage",
+        amount: "Fixed amount"
+      },
+      discountPercent: "Discount (%)",
+      discountAmountInput: "Discount amount",
+      quickDiscounts: "Quick discounts",
+      quickDiscountHint: "Apply a common discount percentage with one tap.",
+      submit: "Analyze discount impact",
+      resultTitle: "Discount impact results",
+      resultDescription: "Compare the original scenario against the discounted selling price.",
+      empty: "Run the calculator to compare the original and discounted outcomes.",
+      summaryTitle: "Price change summary",
+      summaryDescription: "This highlights the selling-price change before you compare the deeper profit impact.",
+      originalPrice: "Original price",
+      discountedPrice: "Discounted price",
+      discountAmount: "Discount amount",
+      effectiveDiscount: "Effective discount",
+      breakEvenPrice: "Break-even price",
+      breakEvenDiscount: "Break-even discount",
+      beforeTitle: "Before discount",
+      beforeDescription: "Estimated result at the original selling price.",
+      afterTitle: "After discount",
+      afterDescription: "Estimated result after the planned campaign price change.",
+      impactTitle: "What changed",
+      impactDescription: "Use these deltas to see what the discount costs in profit and margin.",
+      totalFees: "Total fees",
+      netProfit: "Net profit",
+      profitMargin: "Profit margin",
+      marketplaceFee: "Marketplace fee",
+      paymentFee: "Payment fee",
+      adsFee: "Ads fee",
+      feeDelta: "Fee change",
+      profitDelta: "Profit change",
+      marginDelta: "Margin change",
+      warningTitle: "This discount makes the listing unprofitable.",
+      warningDescription: "Increase the selling price, reduce the discount, or lower costs before running this campaign.",
+      copyShareLink: "Copy share link",
+      copyResult: "Copy result",
+      summaryTitleInfo: "How this calculator helps",
+      summary:
+        "Use this tool to pressure-test discounts before a sale, campaign, or seasonal promotion changes your margin.",
+      highlights: [
+        "Reuses the same marketplace fee presets already available in the platform calculators.",
+        "Shows before and after profit, margin, and fee totals in one view.",
+        "Helps catch discounts that erase profit before you launch a promotion."
+      ],
+      exampleTitle: "Example discount analysis",
+      exampleScenario:
+        "Analyze an Amazon listing priced at 100 with product cost 45, shipping 5, and a planned 15% discount.",
+      faqTitle: "Discount impact FAQ",
+      faqItems: [
+        {
+          question: "What does the discount impact calculator do?",
+          answer:
+            "It compares the original selling price against a discounted scenario so you can see the before and after values for fees, net profit, and profit margin."
+        },
+        {
+          question: "Can I use marketplace presets and still edit the fees manually?",
+          answer:
+            "Yes. Choose a preset to load a common fee mix, then edit the marketplace, payment, or ads percentages if your scenario is different."
+        },
+        {
+          question: "Does this tool support percentage discounts and fixed-amount discounts?",
+          answer:
+            "Yes. You can model either a percentage discount or a fixed amount off the original selling price."
+        }
+      ],
+      shareSummary: {
+        title: "🏷️ PriceZ discount impact",
+        platform: "Marketplace: {value}",
+        preset: "Preset: {value}",
+        originalPrice: "Original price: {value}",
+        discountedPrice: "Discounted price: {value}",
+        discountAmount: "Discount amount: {value}",
+        breakEvenDiscount: "Break-even discount: {value}",
+        originalProfit: "Profit before discount: {value}",
+        discountedProfit: "Profit after discount: {value}",
+        originalMargin: "Margin before discount: {value}",
+        discountedMargin: "Margin after discount: {value}",
+        link: "🔗 {value}"
+      },
+      notify: {
+        done: "Done!",
+        requiredField: "Please fill in: {field}",
+        invalidField: "{field} must be a valid non-negative number",
+        salePricePositive: "Original selling price must be greater than 0",
+        discountPercentRange: "Percentage discount must be below 100%",
+        discountAmountRange: "Discount amount must be lower than the original selling price",
+        discountedPricePositive: "Discounted price must be greater than 0",
+        totalFeeRange: "Combined fee percentages must stay below 100%",
         linkCopied: "Link copied!",
         resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
@@ -680,6 +793,7 @@ export const messages = {
       primary: "Navegação principal",
       calculators: "Calculadoras",
       compare: "Comparar",
+      discount: "Desconto",
       about: "Sobre",
       pages: "Páginas"
     },
@@ -717,13 +831,17 @@ export const messages = {
       openBreakEvenCalculatorFor: "Abrir calculadora de ponto de equilíbrio",
       whatIsTitle: "O que é o PriceZ?",
       whatIsDescription:
-        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio, modelar impacto de desconto e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
       toolsTitle: "Ferramentas",
       toolsIntro: "Escolha uma calculadora de taxas, lucro ou ponto de equilíbrio por plataforma:",
       compareToolTitle: "Calculadora de Comparação de Marketplaces",
       compareToolSummary:
         "Compare lucro, margem e impacto das taxas entre marketplaces com um único cenário de produto.",
       openComparisonTool: "Comparar marketplaces",
+      discountToolTitle: "Calculadora de Impacto de Desconto",
+      discountToolSummary:
+        "Estime como uma campanha ou preço promocional altera lucro, taxas e margem antes de ativá-la.",
+      openDiscountTool: "Analisar impacto do desconto",
       openCalculator: "Abrir calculadora",
       openCalculatorFor: "Abrir calculadora",
       faqTitle: "FAQ",
@@ -751,9 +869,9 @@ export const messages = {
       meta: {
         title: "PriceZ | Calculadoras inteligentes de precificação para marketplaces",
         description:
-          "PriceZ oferece calculadoras de taxa, lucro e ponto de equilíbrio para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+          "PriceZ oferece calculadoras de taxa, lucro, ponto de equilíbrio, comparação e impacto de desconto para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
         keywords:
-          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
+          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora impacto de desconto, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
       }
     },
     comparison: {
@@ -845,6 +963,114 @@ export const messages = {
         requiredField: "Preencha o campo: {field}",
         invalidField: "{field} deve ser um número válido e não negativo",
         salePricePositive: "O preço de venda deve ser maior que 0",
+        linkCopied: "Link copiado!",
+        resultCopied: "Resultado copiado!",
+        shareFailed: "Não foi possível copiar o link",
+        resultFailed: "Não foi possível copiar o resultado"
+      }
+    },
+    discount: {
+      pageTitle: "Calculadora de Impacto de Desconto",
+      pageDescription:
+        "Estime lucro, taxas e margem antes e depois de um desconto planejado ou mudança de preço promocional.",
+      formTitle: "Entradas do cenário com desconto",
+      formDescription:
+        "Escolha um preset de marketplace ou informe sua combinação de taxas, depois compare o preço original com o cenário descontado.",
+      platformLabel: "Marketplace",
+      presetLabel: "Preset de taxas",
+      salePrice: "Preço de venda original",
+      discountModeLabel: "Modo de desconto",
+      discountModes: {
+        percent: "Percentual",
+        amount: "Valor fixo"
+      },
+      discountPercent: "Desconto (%)",
+      discountAmountInput: "Valor do desconto",
+      quickDiscounts: "Descontos rápidos",
+      quickDiscountHint: "Aplique um percentual comum com um toque.",
+      submit: "Analisar impacto do desconto",
+      resultTitle: "Resultado do impacto do desconto",
+      resultDescription: "Compare o cenário original com o preço de venda descontado.",
+      empty: "Execute a calculadora para comparar o cenário original com o descontado.",
+      summaryTitle: "Resumo da mudança de preço",
+      summaryDescription: "Este bloco mostra a mudança no preço antes de comparar o impacto mais profundo no lucro.",
+      originalPrice: "Preço original",
+      discountedPrice: "Preço com desconto",
+      discountAmount: "Valor do desconto",
+      effectiveDiscount: "Desconto efetivo",
+      breakEvenPrice: "Preço de equilíbrio",
+      breakEvenDiscount: "Desconto de equilíbrio",
+      beforeTitle: "Antes do desconto",
+      beforeDescription: "Resultado estimado no preço de venda original.",
+      afterTitle: "Depois do desconto",
+      afterDescription: "Resultado estimado após a mudança de preço planejada.",
+      impactTitle: "O que mudou",
+      impactDescription: "Use estas variações para ver quanto o desconto custa em lucro e margem.",
+      totalFees: "Taxas totais",
+      netProfit: "Lucro líquido",
+      profitMargin: "Margem de lucro",
+      marketplaceFee: "Taxa do marketplace",
+      paymentFee: "Taxa de pagamento",
+      adsFee: "Taxa de anúncios",
+      feeDelta: "Variação nas taxas",
+      profitDelta: "Variação no lucro",
+      marginDelta: "Variação na margem",
+      warningTitle: "Este desconto deixa o anúncio sem lucro.",
+      warningDescription: "Aumente o preço de venda, reduza o desconto ou baixe os custos antes de rodar esta campanha.",
+      copyShareLink: "Copiar link",
+      copyResult: "Copiar resultado",
+      summaryTitleInfo: "Como esta calculadora ajuda",
+      summary:
+        "Use esta ferramenta para testar descontos antes que uma promoção, liquidação ou campanha reduza sua margem.",
+      highlights: [
+        "Reaproveita os mesmos presets de taxas já disponíveis nas calculadoras por plataforma.",
+        "Mostra antes e depois para lucro, margem e total de taxas em uma única visão.",
+        "Ajuda a identificar descontos que eliminam o lucro antes de lançar uma promoção."
+      ],
+      exampleTitle: "Exemplo de análise de desconto",
+      exampleScenario:
+        "Analise um anúncio na Amazon com preço 100, custo do produto 45, frete 5 e desconto planejado de 15%.",
+      faqTitle: "FAQ sobre impacto do desconto",
+      faqItems: [
+        {
+          question: "O que a calculadora de impacto de desconto faz?",
+          answer:
+            "Ela compara o preço original com um cenário descontado para mostrar o antes e depois em taxas, lucro líquido e margem de lucro."
+        },
+        {
+          question: "Posso usar presets do marketplace e ainda editar as taxas manualmente?",
+          answer:
+            "Sim. Escolha um preset para carregar uma combinação comum de taxas e depois ajuste as porcentagens de marketplace, pagamento ou anúncios se o seu cenário for diferente."
+        },
+        {
+          question: "A ferramenta aceita desconto percentual e desconto em valor fixo?",
+          answer:
+            "Sim. Você pode simular um desconto percentual ou um valor fixo abatido do preço de venda original."
+        }
+      ],
+      shareSummary: {
+        title: "🏷️ Impacto de desconto - PriceZ",
+        platform: "Marketplace: {value}",
+        preset: "Preset: {value}",
+        originalPrice: "Preço original: {value}",
+        discountedPrice: "Preço com desconto: {value}",
+        discountAmount: "Valor do desconto: {value}",
+        breakEvenDiscount: "Desconto de equilíbrio: {value}",
+        originalProfit: "Lucro antes do desconto: {value}",
+        discountedProfit: "Lucro depois do desconto: {value}",
+        originalMargin: "Margem antes do desconto: {value}",
+        discountedMargin: "Margem depois do desconto: {value}",
+        link: "🔗 {value}"
+      },
+      notify: {
+        done: "Concluído!",
+        requiredField: "Preencha o campo: {field}",
+        invalidField: "{field} deve ser um número válido e não negativo",
+        salePricePositive: "O preço de venda original deve ser maior que 0",
+        discountPercentRange: "O desconto percentual deve ser menor que 100%",
+        discountAmountRange: "O valor do desconto deve ser menor que o preço de venda original",
+        discountedPricePositive: "O preço com desconto deve ser maior que 0",
+        totalFeeRange: "A soma das taxas percentuais deve permanecer abaixo de 100%",
         linkCopied: "Link copiado!",
         resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",

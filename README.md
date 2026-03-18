@@ -137,10 +137,16 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    - add shareable comparison query params
    - add comparison SEO pages later, such as `amazon-vs-etsy-fees`
    - consider fixed-fee support for marketplaces with per-item or per-order charges
-2. Break-even calculator
-   Shows the minimum sale price needed to avoid a loss after fees, shipping, and cost.
 3. Discount impact calculator
+   Status: shipped in v1.
    Estimates profit and margin after a planned discount or campaign price change.
+   V1 scope:
+   - Inputs: original sale price, discount mode (`%` or fixed amount), discount value, product cost, shipping, marketplace fee, payment fee, ads fee, and optional preset selection
+   - Outputs: discounted price, discount amount, break-even discount, profit before discount, profit after discount, margin before discount, margin after discount, and deltas for profit, margin, and fees
+   - Calculation model: reuse `calculateReverseMetrics()` twice, once for the original price and once for the discounted price
+   - UX: one shared form, a price change summary, before/after result cards, quick discount presets, a break-even discount insight, and a warning when the discounted scenario becomes unprofitable
+   - Route: `/:locale/discount-impact-calculator`
+   - Implementation shape: `src/pages/calculator/DiscountImpactPage.vue` plus a small helper in `src/utils/discountImpact.js`, localized copy, static export, sitemap entry, and unit tests
 4. Target margin calculator
    Similar to the current flow, but driven by desired margin percentage instead of profit amount.
 5. Bundle pricing calculator
@@ -151,8 +157,9 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
 
 Current recommendation:
-- Build `Break-even calculator` next.
-- Build `Discount impact calculator` after that.
+- Build `Target margin calculator` next.
+- Treat `feeBase: price | price+shipping` as a shared pricing-engine upgrade, not a single-tool patch, because it affects calculator, comparison, and discount-impact logic together.
+- Revisit whether `Break-even calculator` still needs a dedicated route, since the current single calculator already supports that intent.
 - Revisit follow-up improvements for `Marketplace comparison calculator` after initial usage feedback.
 - Wait for Search Console results from the new preset landing pages before expanding the SEO page set further.
 

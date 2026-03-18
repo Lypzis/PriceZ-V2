@@ -3,11 +3,6 @@
   publish = "dist/static"
 
 [[redirects]]
-  from = "/"
-  to = "/en"
-  status = 301
-
-[[redirects]]
   from = "/about"
   to = "/en/about"
   status = 301
@@ -35,6 +30,11 @@
 [[redirects]]
   from = "/compare-marketplaces"
   to = "/en/compare-marketplaces"
+  status = 301
+
+[[redirects]]
+  from = "/discount-impact-calculator"
+  to = "/en/discount-impact-calculator"
   status = 301
 
 [[redirects]]

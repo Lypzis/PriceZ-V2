@@ -112,30 +112,57 @@
           </q-card>
         </div>
 
-        <q-card
-          flat
-          bordered
-          class="comparison-tool-card q-mt-lg"
-        >
-          <q-card-section>
-            <div class="text-h6">{{ t("home.compareToolTitle") }}</div>
-            <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
-              {{ t("home.compareToolSummary") }}
-            </p>
-          </q-card-section>
+        <div class="utility-tool-grid q-mt-lg">
+          <q-card
+            flat
+            bordered
+            class="utility-tool-card"
+          >
+            <q-card-section>
+              <div class="text-h6">{{ t("home.compareToolTitle") }}</div>
+              <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
+                {{ t("home.compareToolSummary") }}
+              </p>
+            </q-card-section>
 
-          <q-separator />
+            <q-separator />
 
-          <q-card-actions align="right">
-            <q-btn
-              flat
-              color="primary"
-              no-caps
-              :label="t('home.openComparisonTool')"
-              :to="comparisonToolLink"
-            />
-          </q-card-actions>
-        </q-card>
+            <q-card-actions align="right">
+              <q-btn
+                flat
+                color="primary"
+                no-caps
+                :label="t('home.openComparisonTool')"
+                :to="comparisonToolLink"
+              />
+            </q-card-actions>
+          </q-card>
+
+          <q-card
+            flat
+            bordered
+            class="utility-tool-card"
+          >
+            <q-card-section>
+              <div class="text-h6">{{ t("home.discountToolTitle") }}</div>
+              <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
+                {{ t("home.discountToolSummary") }}
+              </p>
+            </q-card-section>
+
+            <q-separator />
+
+            <q-card-actions align="right">
+              <q-btn
+                flat
+                color="primary"
+                no-caps
+                :label="t('home.openDiscountTool')"
+                :to="discountToolLink"
+              />
+            </q-card-actions>
+          </q-card>
+        </div>
       </div>
     </section>
 
@@ -177,6 +204,7 @@ const { locale, t, tm } = useI18nText()
 
 const faqItems = computed(() => tm("home.faqItems") || [])
 const localizedHomePath = computed(() => buildLocalizedPath(locale.value, "/"))
+const homeCanonicalPath = computed(() => (locale.value === "pt-BR" ? localizedHomePath.value : "/"))
 const alternateHomePaths = {
   en: buildLocalizedPath("en", "/"),
   "pt-BR": buildLocalizedPath("pt-BR", "/")
@@ -197,10 +225,11 @@ const calculatorCards = computed(() =>
   }))
 )
 const comparisonToolLink = computed(() => buildLocalizedPath(locale.value, "/compare-marketplaces"))
+const discountToolLink = computed(() => buildLocalizedPath(locale.value, "/discount-impact-calculator"))
 const homeWebSiteSchema = computed(() =>
   buildWebSiteSchema({
     description: t("home.meta.description"),
-    path: localizedHomePath.value,
+    path: homeCanonicalPath.value,
     inLanguage: locale.value
   })
 )
@@ -229,16 +258,16 @@ useMeta(() => ({
     ...buildSocialMeta({
       title: t("home.meta.title"),
       description: t("home.meta.description"),
-      path: localizedHomePath.value,
+      path: homeCanonicalPath.value,
       locale: locale.value
     })
   },
   link: {
     canonical: {
       rel: "canonical",
-      href: buildCanonicalUrl(localizedHomePath.value)
+      href: buildCanonicalUrl(homeCanonicalPath.value)
     },
-    ...buildAlternateLocaleLinks(alternateHomePaths),
+    ...buildAlternateLocaleLinks(alternateHomePaths, { xDefaultPath: "/" }),
     heroImage: {
       rel: "preload",
       as: "image",
@@ -308,8 +337,14 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
   gap: 4px;
 }
 
-.comparison-tool-card {
-  max-width: 720px;
+.utility-tool-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.utility-tool-card {
+  height: 100%;
 }
 
 .calculator-card__title-link {
@@ -325,6 +360,10 @@ const primaryCalculatorLink = computed(() => calculatorCards.value[0]?.to || loc
 
 @media (min-width: 700px) {
   .calculator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .utility-tool-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

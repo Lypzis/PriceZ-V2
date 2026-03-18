@@ -1,3 +1,6 @@
+import { readStoredLocale } from "src/i18n/localePreference"
+import { localeToRouteSegment } from "src/utils/localeRouting"
+
 const localizedChildren = [
   { path: "", component: () => import("pages/IndexPage.vue") },
   { path: "about", component: () => import("pages/AboutPage.vue") },
@@ -8,6 +11,10 @@ const localizedChildren = [
   {
     path: "compare-marketplaces",
     component: () => import("pages/calculator/MarketplaceComparisonPage.vue")
+  },
+  {
+    path: "discount-impact-calculator",
+    component: () => import("pages/calculator/DiscountImpactPage.vue")
   },
   {
     path: "calculators/:platform/:preset",
@@ -43,7 +50,7 @@ const routes = [
   },
   {
     path: "/",
-    redirect: "/en"
+    redirect: () => `/${localeToRouteSegment(typeof window === "undefined" ? "en" : readStoredLocale())}`
   },
   {
     path: "/about",
@@ -86,6 +93,10 @@ const routes = [
   {
     path: "/compare-marketplaces",
     redirect: "/en/compare-marketplaces"
+  },
+  {
+    path: "/discount-impact-calculator",
+    redirect: "/en/discount-impact-calculator"
   },
   {
     path: "/calculators/:platform/:preset",

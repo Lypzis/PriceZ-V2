@@ -11,6 +11,11 @@ describe("router routes", () => {
     expect(comparisonRoute).toBeTruthy()
   })
 
+  it("includes discount impact route", () => {
+    const discountRoute = getMainChildren().find((route) => route.path === "discount-impact-calculator")
+    expect(discountRoute).toBeTruthy()
+  })
+
   it("includes dynamic calculators route", () => {
     const calculatorsRoute = getMainChildren().find((route) => route.path === "calculators/:platform")
     expect(calculatorsRoute).toBeTruthy()
@@ -36,8 +41,21 @@ describe("router routes", () => {
     expect(legacyTermsRoute.redirect({ params: { locale: "pt-br" } })).toBe("/pt-br/terms")
   })
 
+  it("redirects / using the stored locale on the client", () => {
+    window.localStorage.setItem("pricez-locale", "pt-BR")
+
+    const rootRoute = routes.find((route) => route.path === "/")
+    expect(typeof rootRoute?.redirect).toBe("function")
+    expect(rootRoute.redirect()).toBe("/pt-br")
+  })
+
   it("redirects /compare-marketplaces to localized comparison tool", () => {
     const redirectRoute = routes.find((route) => route.path === "/compare-marketplaces")
     expect(redirectRoute?.redirect).toBe("/en/compare-marketplaces")
+  })
+
+  it("redirects /discount-impact-calculator to localized discount tool", () => {
+    const redirectRoute = routes.find((route) => route.path === "/discount-impact-calculator")
+    expect(redirectRoute?.redirect).toBe("/en/discount-impact-calculator")
   })
 })
