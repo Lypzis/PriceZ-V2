@@ -328,9 +328,9 @@ export const messages = {
       },
       privacy: {
         title: "Privacy Policy",
-        p1: "PriceZ does not collect personal data.",
-        p2: "Anonymous usage analytics may be used to improve the service.",
-        p3: "We do not sell personal information or use your calculator inputs to identify individual users.",
+        p1: "PriceZ does not require personal accounts and does not use your calculator inputs to identify individual users.",
+        p2: "We use Google Analytics to measure page views and understand anonymous usage patterns that help improve the service.",
+        p3: "This analytics data may include technical information such as pages visited, browser or device details, and approximate location derived from IP address.",
         p4: "If you have questions about this Privacy Policy, you may contact us at privacy@pricezapp.com."
       },
       terms: {
@@ -1122,9 +1122,9 @@ export const messages = {
       },
       privacy: {
         title: "Política de Privacidade",
-        p1: "O PriceZ não coleta dados pessoais.",
-        p2: "Análises de uso anônimas podem ser usadas para melhorar o serviço.",
-        p3: "Não vendemos informações pessoais nem usamos os dados da calculadora para identificar usuários individualmente.",
+        p1: "O PriceZ não exige contas pessoais e não usa os dados inseridos na calculadora para identificar usuários individualmente.",
+        p2: "Usamos o Google Analytics para medir visualizações de página e entender padrões anônimos de uso que ajudam a melhorar o serviço.",
+        p3: "Esses dados analíticos podem incluir informações técnicas, como páginas visitadas, detalhes do navegador ou dispositivo e localização aproximada derivada do endereço IP.",
         p4: "Se você tiver dúvidas sobre esta Política de Privacidade, pode entrar em contato em privacy@pricezapp.com."
       },
       terms: {
