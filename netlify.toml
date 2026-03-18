@@ -3,11 +3,6 @@
   publish = "dist/static"
 
 [[redirects]]
-  from = "/"
-  to = "/en"
-  status = 301
-
-[[redirects]]
   from = "/about"
   to = "/en/about"
   status = 301

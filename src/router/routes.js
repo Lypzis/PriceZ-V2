@@ -1,3 +1,6 @@
+import { readStoredLocale } from "src/i18n/localePreference"
+import { localeToRouteSegment } from "src/utils/localeRouting"
+
 const localizedChildren = [
   { path: "", component: () => import("pages/IndexPage.vue") },
   { path: "about", component: () => import("pages/AboutPage.vue") },
@@ -47,7 +50,7 @@ const routes = [
   },
   {
     path: "/",
-    redirect: "/en"
+    redirect: () => `/${localeToRouteSegment(typeof window === "undefined" ? "en" : readStoredLocale())}`
   },
   {
     path: "/about",

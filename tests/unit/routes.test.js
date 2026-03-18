@@ -41,6 +41,14 @@ describe("router routes", () => {
     expect(legacyTermsRoute.redirect({ params: { locale: "pt-br" } })).toBe("/pt-br/terms")
   })
 
+  it("redirects / using the stored locale on the client", () => {
+    window.localStorage.setItem("pricez-locale", "pt-BR")
+
+    const rootRoute = routes.find((route) => route.path === "/")
+    expect(typeof rootRoute?.redirect).toBe("function")
+    expect(rootRoute.redirect()).toBe("/pt-br")
+  })
+
   it("redirects /compare-marketplaces to localized comparison tool", () => {
     const redirectRoute = routes.find((route) => route.path === "/compare-marketplaces")
     expect(redirectRoute?.redirect).toBe("/en/compare-marketplaces")
