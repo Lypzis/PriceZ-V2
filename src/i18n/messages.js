@@ -46,7 +46,7 @@ export const messages = {
     },
     localePrompt: {
       title: "Choose your language",
-      description: "Choose the language you want to use in PriceZ.",
+      description: "Choose your language.",
       english: "🌎 English",
       portugueseBrazil: "🇧🇷 Português (Brasil)"
     },
@@ -804,7 +804,7 @@ export const messages = {
     },
     localePrompt: {
       title: "Escolha seu idioma",
-      description: "Escolha o idioma que você quer usar no PriceZ.",
+      description: "Escolha seu idioma.",
       english: "🌎 English",
       portugueseBrazil: "🇧🇷 Português (Brasil)"
     },
