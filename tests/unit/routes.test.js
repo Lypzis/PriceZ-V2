@@ -11,6 +11,11 @@ describe("router routes", () => {
     expect(comparisonRoute).toBeTruthy()
   })
 
+  it("includes discount impact route", () => {
+    const discountRoute = getMainChildren().find((route) => route.path === "discount-impact-calculator")
+    expect(discountRoute).toBeTruthy()
+  })
+
   it("includes dynamic calculators route", () => {
     const calculatorsRoute = getMainChildren().find((route) => route.path === "calculators/:platform")
     expect(calculatorsRoute).toBeTruthy()
@@ -39,5 +44,10 @@ describe("router routes", () => {
   it("redirects /compare-marketplaces to localized comparison tool", () => {
     const redirectRoute = routes.find((route) => route.path === "/compare-marketplaces")
     expect(redirectRoute?.redirect).toBe("/en/compare-marketplaces")
+  })
+
+  it("redirects /discount-impact-calculator to localized discount tool", () => {
+    const redirectRoute = routes.find((route) => route.path === "/discount-impact-calculator")
+    expect(redirectRoute?.redirect).toBe("/en/discount-impact-calculator")
   })
 })

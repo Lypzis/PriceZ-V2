@@ -38,6 +38,11 @@
   status = 301
 
 [[redirects]]
+  from = "/discount-impact-calculator"
+  to = "/en/discount-impact-calculator"
+  status = 301
+
+[[redirects]]
   from = "/calculators/:platform/:preset"
   to = "/en/calculators/:platform/:preset"
   status = 301

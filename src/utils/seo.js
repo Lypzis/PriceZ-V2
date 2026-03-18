@@ -5,7 +5,9 @@ export function buildCanonicalUrl (path = "/") {
   return new URL(normalizedPath, SITE_URL).toString()
 }
 
-export function buildAlternateLocaleLinks (pathsByLocale) {
+export function buildAlternateLocaleLinks (pathsByLocale, options = {}) {
+  const xDefaultPath = options.xDefaultPath ?? pathsByLocale.en
+
   return {
     alternateEn: {
       rel: "alternate",
@@ -20,7 +22,7 @@ export function buildAlternateLocaleLinks (pathsByLocale) {
     alternateDefault: {
       rel: "alternate",
       hreflang: "x-default",
-      href: buildCanonicalUrl(pathsByLocale.en)
+      href: buildCanonicalUrl(xDefaultPath)
     }
   }
 }

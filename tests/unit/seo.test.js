@@ -1,5 +1,6 @@
 import {
   SITE_URL,
+  buildAlternateLocaleLinks,
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildItemListSchema,
@@ -49,6 +50,36 @@ describe("seo utils", () => {
           url: `${SITE_URL}/en/calculators/amazon`
         }
       ]
+    })
+  })
+
+  it("supports a custom x-default alternate URL", () => {
+    expect(
+      buildAlternateLocaleLinks(
+        {
+          en: "/en",
+          "pt-BR": "/pt-br"
+        },
+        {
+          xDefaultPath: "/"
+        }
+      )
+    ).toEqual({
+      alternateEn: {
+        rel: "alternate",
+        hreflang: "en",
+        href: `${SITE_URL}/en`
+      },
+      alternatePtBr: {
+        rel: "alternate",
+        hreflang: "pt-BR",
+        href: `${SITE_URL}/pt-br`
+      },
+      alternateDefault: {
+        rel: "alternate",
+        hreflang: "x-default",
+        href: `${SITE_URL}/`
+      }
     })
   })
 
