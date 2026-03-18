@@ -1,4 +1,10 @@
-import { calculateMetrics, calculatePrice, calculateReverseMetrics } from "src/utils/calculatorMath"
+import {
+  calculateMetrics,
+  calculatePrice,
+  calculatePriceForTargetMargin,
+  calculateReverseMetrics,
+  calculateTargetMarginMetrics
+} from "src/utils/calculatorMath"
 
 describe("calculatorMath", () => {
   it("calculates recommended selling price with the documented formula", () => {
@@ -90,6 +96,45 @@ describe("calculatorMath", () => {
     expect(metrics.totalFeesValue).toBeCloseTo(39, 4)
     expect(metrics.realizedProfit).toBeCloseTo(21, 4)
     expect(metrics.profitMargin).toBeCloseTo(14, 4)
+  })
+
+  it("calculates the required price for a target margin", () => {
+    const price = calculatePriceForTargetMargin(20, 6, 20, 16)
+    expect(price).toBeCloseTo(40.625, 4)
+  })
+
+  it("returns target margin metrics with the expected profit and margin", () => {
+    const metrics = calculateTargetMarginMetrics({
+      cost: 20,
+      shipping: 6,
+      targetMarginPercent: 20,
+      feePercent: 16
+    })
+
+    expect(metrics.requiredPrice).toBeCloseTo(40.625, 4)
+    expect(metrics.marketplaceFeeValue).toBeCloseTo(6.5, 4)
+    expect(metrics.paymentFeeValue).toBeCloseTo(0, 4)
+    expect(metrics.adsFeeValue).toBeCloseTo(0, 4)
+    expect(metrics.realizedProfit).toBeCloseTo(8.125, 4)
+    expect(metrics.profitMargin).toBeCloseTo(20, 4)
+  })
+
+  it("returns zero target margin metrics when target margin plus fees reaches 100%", () => {
+    expect(
+      calculateTargetMarginMetrics({
+        cost: 20,
+        shipping: 6,
+        targetMarginPercent: 84,
+        feePercent: 16
+      })
+    ).toEqual({
+      requiredPrice: 0,
+      marketplaceFeeValue: 0,
+      paymentFeeValue: 0,
+      adsFeeValue: 0,
+      realizedProfit: 0,
+      profitMargin: 0
+    })
   })
 
   it("returns zero reverse metrics for invalid sale price or total fee", () => {

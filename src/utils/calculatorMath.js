@@ -18,6 +18,27 @@ export function calculatePrice (
   return (Number(cost) + Number(shipping) + Number(desiredProfit)) / (1 - totalFee)
 }
 
+export function calculatePriceForTargetMargin (
+  cost,
+  shipping,
+  targetMarginPercent,
+  feePercent,
+  paymentFeePercent = 0,
+  adsFeePercent = 0
+) {
+  const fee = Number(feePercent) / 100
+  const paymentFee = Number(paymentFeePercent) / 100
+  const adsFee = Number(adsFeePercent) / 100
+  const targetMargin = Number(targetMarginPercent) / 100
+  const totalShare = fee + paymentFee + adsFee + targetMargin
+
+  if (totalShare >= 1) {
+    return 0
+  }
+
+  return (Number(cost) + Number(shipping)) / (1 - totalShare)
+}
+
 export function calculateMetrics ({
   cost,
   shipping,
@@ -102,6 +123,51 @@ export function calculateReverseMetrics ({
     paymentFeeValue,
     adsFeeValue,
     totalFeesValue,
+    realizedProfit,
+    profitMargin
+  }
+}
+
+export function calculateTargetMarginMetrics ({
+  cost,
+  shipping,
+  targetMarginPercent,
+  feePercent,
+  paymentFeePercent = 0,
+  adsFeePercent = 0
+}) {
+  const requiredPrice = calculatePriceForTargetMargin(
+    cost,
+    shipping,
+    targetMarginPercent,
+    feePercent,
+    paymentFeePercent,
+    adsFeePercent
+  )
+
+  if (requiredPrice <= 0) {
+    return {
+      requiredPrice: 0,
+      marketplaceFeeValue: 0,
+      paymentFeeValue: 0,
+      adsFeeValue: 0,
+      realizedProfit: 0,
+      profitMargin: 0
+    }
+  }
+
+  const marketplaceFeeValue = requiredPrice * (Number(feePercent) / 100)
+  const paymentFeeValue = requiredPrice * (Number(paymentFeePercent) / 100)
+  const adsFeeValue = requiredPrice * (Number(adsFeePercent) / 100)
+  const realizedProfit =
+    requiredPrice - marketplaceFeeValue - paymentFeeValue - adsFeeValue - Number(cost) - Number(shipping)
+  const profitMargin = (realizedProfit / requiredPrice) * 100
+
+  return {
+    requiredPrice,
+    marketplaceFeeValue,
+    paymentFeeValue,
+    adsFeeValue,
     realizedProfit,
     profitMargin
   }
