@@ -155,24 +155,6 @@
               {{ t("discount.resultDescription") }}
             </div>
           </div>
-          <div class="col-12 col-md-auto row q-gutter-sm">
-            <q-btn
-              flat
-              color="primary"
-              no-caps
-              :disable="!canShareResult"
-              :label="t('discount.copyShareLink')"
-              @click="copyShareLink"
-            />
-            <q-btn
-              flat
-              color="primary"
-              no-caps
-              :disable="!canShareResult"
-              :label="t('discount.copyResult')"
-              @click="copyResultSummary"
-            />
-          </div>
         </q-card-section>
 
         <q-separator />
@@ -219,6 +201,29 @@
           class="text-grey-7"
         >
           {{ t("discount.empty") }}
+        </q-card-section>
+
+        <q-card-section
+          v-if="canShareResult"
+          class="q-pt-none"
+        >
+          <div class="row justify-end q-gutter-sm">
+            <q-btn
+              no-caps
+              color="primary"
+              icon="content_copy"
+              :label="t('discount.copyResult')"
+              @click="copyResultSummary"
+            />
+            <q-btn
+              outline
+              no-caps
+              color="primary"
+              icon="link"
+              :label="t('discount.copyShareLink')"
+              @click="copyShareLink"
+            />
+          </div>
         </q-card-section>
       </q-card>
     </template>
