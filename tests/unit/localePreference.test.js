@@ -6,7 +6,9 @@ import {
   markCountryPromptCompleted,
   normalizeLocale,
   persistLocale,
-  readStoredLocale
+  readNavigatorLocaleSignal,
+  readStoredLocale,
+  shouldPromptForLocaleSelection
 } from "src/i18n/localePreference"
 
 describe("localePreference", () => {
@@ -28,6 +30,59 @@ describe("localePreference", () => {
     })
 
     expect(readStoredLocale()).toBe("pt-BR")
+
+    Object.defineProperty(window.navigator, "language", {
+      configurable: true,
+      value: originalLanguage
+    })
+  })
+
+  it("detects supported navigator locales explicitly", () => {
+    const originalLanguage = window.navigator.language
+
+    Object.defineProperty(window.navigator, "language", {
+      configurable: true,
+      value: "en-US"
+    })
+
+    expect(readNavigatorLocaleSignal()).toEqual({
+      locale: "en",
+      isSupported: true
+    })
+
+    Object.defineProperty(window.navigator, "language", {
+      configurable: true,
+      value: "pt-PT"
+    })
+
+    expect(readNavigatorLocaleSignal()).toEqual({
+      locale: "pt-BR",
+      isSupported: true
+    })
+
+    Object.defineProperty(window.navigator, "language", {
+      configurable: true,
+      value: originalLanguage
+    })
+  })
+
+  it("prompts only when the browser locale is unsupported or mismatched", () => {
+    const originalLanguage = window.navigator.language
+
+    Object.defineProperty(window.navigator, "language", {
+      configurable: true,
+      value: "pt-BR"
+    })
+
+    expect(shouldPromptForLocaleSelection("pt-BR")).toBe(false)
+    expect(shouldPromptForLocaleSelection("en")).toBe(true)
+
+    Object.defineProperty(window.navigator, "language", {
+      configurable: true,
+      value: "es-ES"
+    })
+
+    expect(shouldPromptForLocaleSelection("en")).toBe(true)
 
     Object.defineProperty(window.navigator, "language", {
       configurable: true,

@@ -191,7 +191,8 @@ import { setLocale, useI18nText } from "src/i18n"
 import {
   hasCompletedCountryPrompt,
   hasStoredLocalePreference,
-  markCountryPromptCompleted
+  markCountryPromptCompleted,
+  shouldPromptForLocaleSelection
 } from "src/i18n/localePreference"
 import { buildLocalizedPath, routeSegmentToLocale } from "src/utils/localeRouting"
 
@@ -246,7 +247,13 @@ onMounted(() => {
     $q.dark.set(false)
   }
 
-  if (!isPrerendering && !hasStoredLocalePreference() && !hasCompletedCountryPrompt() && route.path === localizedHomePath.value) {
+  if (
+    !isPrerendering &&
+    !hasStoredLocalePreference() &&
+    !hasCompletedCountryPrompt() &&
+    route.path === localizedHomePath.value &&
+    shouldPromptForLocaleSelection(routeLocale.value)
+  ) {
     showCountryPrompt.value = true
   }
 })
