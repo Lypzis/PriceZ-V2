@@ -101,13 +101,6 @@
                 :label="t('home.openCalculatorFor', { platform: calculator.title })"
                 :to="calculator.to"
               />
-              <q-btn
-                flat
-                color="primary"
-                no-caps
-                :label="t('home.openBreakEvenCalculatorFor', { platform: calculator.platformName })"
-                :to="calculator.breakEvenTo"
-              />
             </q-card-actions>
           </q-card>
         </div>
@@ -213,15 +206,8 @@ const calculatorCards = computed(() =>
   calculators.map((calculator) => ({
     slug: calculator.slug,
     title: t(`calculators.${calculator.key}.toolName`),
-    platformName: t(`calculators.${calculator.key}.name`),
     summary: t(`calculators.${calculator.key}.summary`),
-    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`),
-    breakEvenTo: {
-      path: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`),
-      query: {
-        profit: "0"
-      }
-    }
+    to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}`)
   }))
 )
 const comparisonToolLink = computed(() => buildLocalizedPath(locale.value, "/compare-marketplaces"))

@@ -148,7 +148,8 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    - Route: `/:locale/discount-impact-calculator`
    - Implementation shape: `src/pages/calculator/DiscountImpactPage.vue` plus a small helper in `src/utils/discountImpact.js`, localized copy, static export, sitemap entry, and unit tests
 4. Target margin calculator
-   Similar to the current flow, but driven by desired margin percentage instead of profit amount.
+   Status: shipped in v1.
+   Adds a dedicated `target-margin` mode to platform calculators so sellers can solve for the minimum selling price needed to preserve a chosen margin after fees.
 5. Bundle pricing calculator
    Models kits and multi-unit offers with combined product cost and shared shipping.
 6. Ad spend / ROAS calculator
@@ -157,7 +158,7 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
 
 Current recommendation:
-- Build `Target margin calculator` next.
+- Build `Bundle pricing calculator` next.
 - Treat `feeBase: price | price+shipping` as a shared pricing-engine upgrade, not a single-tool patch, because it affects calculator, comparison, and discount-impact logic together.
 - Revisit whether `Break-even calculator` still needs a dedicated route, since the current single calculator already supports that intent.
 - Revisit follow-up improvements for `Marketplace comparison calculator` after initial usage feedback.

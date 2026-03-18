@@ -355,10 +355,12 @@ export const messages = {
       fallbackTitle: "Calculator",
       unknownPlatform: "Unknown platform: {platform}",
       unknownPreset: "Unknown preset: {preset} for {platform}",
-      pageDescription: "Calculate selling price, fees, profit margin, and break-even price for {platform} listings.",
+      pageDescription:
+        "Calculate selling price, fees, target margin, profit margin, and break-even price for {platform} listings.",
       mode: {
         selector: "Calculator mode selector",
         single: "Single",
+        targetMargin: "Target margin",
         batch: "Batch",
         reverse: "Reverse"
       },
@@ -398,6 +400,32 @@ export const messages = {
         desiredProfit: "Desired profit",
         breakEvenHint: "Set desired profit to zero to switch this calculator into break-even mode.",
         breakEvenCta: "Set break-even target"
+      },
+      targetMargin: {
+        title: "Target margin calculator",
+        description: "Enter a target margin percentage to calculate the selling price required after fees, cost, and shipping.",
+        targetMargin: "Target margin (%)",
+        resultDescription: "Required selling price to keep your target margin after fees, cost, and shipping.",
+        shareSummary: {
+          title: "📦 {platform} target margin calculation",
+          requiredPrice: "Required price: {value}",
+          targetMargin: "Target margin: {value}",
+          profit: "Expected profit: {value}",
+          shipping: "Shipping: {value}",
+          marketplaceFee: "Marketplace fee: {value}",
+          paymentFee: "Payment fee: {value}",
+          adsFee: "Ads fee: {value}",
+          link: "🔗 {value}"
+        },
+        example: {
+          scenario: "Inputs: product_cost = 20, shipping = 6, target_margin = 20, fee = 16%.",
+          inputs: [
+            "product_cost = 20",
+            "shipping = 6",
+            "target_margin = 20",
+            "marketplace_fee_percent = 16"
+          ]
+        }
       },
       preset: {
         label: "Fee preset",
@@ -474,7 +502,10 @@ export const messages = {
         ads: "Ads",
         totalFees: "Total fees",
         recommendedPrice: "Recommended price",
+        requiredPrice: "Required selling price",
         breakEvenPrice: "Break-even price",
+        expectedProfit: "Expected profit",
+        targetMargin: "Target margin",
         profitMargin: "Profit margin"
       },
       example: {
@@ -526,16 +557,20 @@ export const messages = {
         sellPriceQuestion: "How much should I sell my product for?",
         sellPriceAnswer:
           "Use SP = (cost + shipping + desiredProfit) / (1 - (feePercent + paymentFeePercent + adsFeePercent)/100).",
+        targetMarginQuestion: "How do I price for a target margin?",
+        targetMarginAnswer:
+          "Use the target margin mode to solve for the minimum selling price that preserves your chosen margin after marketplace, payment, and ads fees.",
         breakEvenQuestion: "How do I find the {platform} break-even price?",
         breakEvenAnswer:
           "Set desired profit to zero in single calculator mode. That turns the calculator into a {platform} break-even calculator and returns the minimum price that covers fees, cost, and shipping."
       },
       fallbackHighlights: [
         "Formula: (cost + shipping + desiredProfit) / (1 - (feePercent + paymentFeePercent + adsFeePercent)/100)",
+        "Target margin mode solves for the minimum selling price needed to preserve your chosen margin after fees.",
         "Marketplace fee is applied on selling price.",
         "Payment fee is optional and applied on selling price.",
         "Ads fee is optional and applied on selling price.",
-        "Result includes recommended price, break-even price when profit target is zero, and profit margin."
+        "Result includes recommended price, target-margin price, break-even price when profit target is zero, and profit margin."
       ],
       breakEvenLinks: {
         title: "Break-even shortcut",
@@ -560,6 +595,7 @@ export const messages = {
         requiredField: "Please fill in: {field}",
         invalidNumberField: "{field} must be a valid non-negative number",
         totalFeeTooHigh: "Total fee percentage must be less than 100%",
+        targetMarginTooHigh: "Target margin plus total fees must be less than 100%",
         linkCopied: "Link copied!",
         resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
@@ -572,7 +608,7 @@ export const messages = {
       presetPage: {
         title: "{platform} {preset} Fee Calculator",
         description:
-          "Estimate selling price, fees, profit, and break-even price for {platform} with the {preset} preset. {presetDescription}",
+          "Estimate selling price, fees, profit, target margin, and break-even price for {platform} with the {preset} preset. {presetDescription}",
         summary:
           "This page preloads the {preset} setup for {platform}. It is a useful starting point when you want to model {presetDescription}",
         intro:
@@ -1113,10 +1149,12 @@ export const messages = {
       fallbackTitle: "Calculadora",
       unknownPlatform: "Plataforma desconhecida: {platform}",
       unknownPreset: "Preset desconhecido: {preset} para {platform}",
-      pageDescription: "Calcule preço de venda, taxas, margem de lucro e ponto de equilíbrio para anúncios em {platform}.",
+      pageDescription:
+        "Calcule preço de venda, taxas, margem alvo, margem de lucro e ponto de equilíbrio para anúncios em {platform}.",
       mode: {
         selector: "Seletor do modo da calculadora",
         single: "Individual",
+        targetMargin: "Margem alvo",
         batch: "Lote",
         reverse: "Reverso"
       },
@@ -1156,6 +1194,32 @@ export const messages = {
         desiredProfit: "Lucro desejado",
         breakEvenHint: "Defina lucro desejado como zero para usar esta calculadora em modo de ponto de equilíbrio.",
         breakEvenCta: "Definir ponto de equilíbrio"
+      },
+      targetMargin: {
+        title: "Calculadora de margem alvo",
+        description: "Informe a margem alvo para calcular o preço de venda necessário após taxas, custo e frete.",
+        targetMargin: "Margem alvo (%)",
+        resultDescription: "Preço de venda necessário para manter sua margem alvo após taxas, custo e frete.",
+        shareSummary: {
+          title: "📦 Cálculo de margem alvo - {platform}",
+          requiredPrice: "Preço necessário: {value}",
+          targetMargin: "Margem alvo: {value}",
+          profit: "Lucro esperado: {value}",
+          shipping: "Frete: {value}",
+          marketplaceFee: "Taxa do marketplace: {value}",
+          paymentFee: "Taxa de pagamento: {value}",
+          adsFee: "Taxa de anúncios: {value}",
+          link: "🔗 {value}"
+        },
+        example: {
+          scenario: "Entradas: custo_produto = 20, frete = 6, margem_alvo = 20, taxa = 16%.",
+          inputs: [
+            "custo_produto = 20",
+            "frete = 6",
+            "margem_alvo = 20",
+            "taxa_marketplace = 16"
+          ]
+        }
       },
       preset: {
         label: "Preset de taxas",
@@ -1232,7 +1296,10 @@ export const messages = {
         ads: "Anúncios",
         totalFees: "Taxas totais",
         recommendedPrice: "Preço recomendado",
+        requiredPrice: "Preço de venda necessário",
         breakEvenPrice: "Preço de equilíbrio",
+        expectedProfit: "Lucro esperado",
+        targetMargin: "Margem alvo",
         profitMargin: "Margem de lucro"
       },
       example: {
@@ -1284,16 +1351,20 @@ export const messages = {
         sellPriceQuestion: "Por quanto devo vender meu produto?",
         sellPriceAnswer:
           "Use PV = (custo + frete + lucroDesejado) / (1 - (taxaMarketplace + taxaPagamento + taxaAnuncios)/100).",
+        targetMarginQuestion: "Como precificar para uma margem alvo?",
+        targetMarginAnswer:
+          "Use o modo de margem alvo para encontrar o menor preço de venda que preserva a margem desejada após taxas de marketplace, pagamento e anúncios.",
         breakEvenQuestion: "Como encontro o ponto de equilíbrio em {platform}?",
         breakEvenAnswer:
           "Defina lucro desejado como zero no modo individual. Isso transforma a calculadora em uma calculadora de ponto de equilíbrio para {platform} e retorna o menor preço que cobre taxas, custo e frete."
       },
       fallbackHighlights: [
         "Fórmula: (custo + frete + lucroDesejado) / (1 - (taxaMarketplace + taxaPagamento + taxaAnuncios)/100)",
+        "O modo de margem alvo encontra o menor preço necessário para preservar a margem desejada após taxas.",
         "A taxa de marketplace é aplicada sobre o preço de venda.",
         "A taxa de pagamento é opcional e aplicada sobre o preço de venda.",
         "A taxa de anúncios é opcional e aplicada sobre o preço de venda.",
-        "O resultado inclui preço recomendado, ponto de equilíbrio quando a meta de lucro é zero, e margem de lucro."
+        "O resultado inclui preço recomendado, preço para margem alvo, ponto de equilíbrio quando a meta de lucro é zero, e margem de lucro."
       ],
       breakEvenLinks: {
         title: "Atalho para ponto de equilíbrio",
@@ -1318,6 +1389,7 @@ export const messages = {
         requiredField: "Preencha o campo: {field}",
         invalidNumberField: "{field} deve ser um número válido e não negativo",
         totalFeeTooHigh: "A soma das taxas deve ser menor que 100%",
+        targetMarginTooHigh: "A margem alvo mais a soma das taxas deve ser menor que 100%",
         linkCopied: "Link copiado!",
         resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",
@@ -1330,7 +1402,7 @@ export const messages = {
       presetPage: {
         title: "Calculadora de Taxa {platform} {preset}",
         description:
-          "Estime preço de venda, taxas, lucro e ponto de equilíbrio para {platform} com o preset {preset}. {presetDescription}",
+          "Estime preço de venda, taxas, lucro, margem alvo e ponto de equilíbrio para {platform} com o preset {preset}. {presetDescription}",
         summary:
           "Esta página já carrega o preset {preset} para {platform}. É um bom ponto de partida quando você quer simular {presetDescription}",
         intro:

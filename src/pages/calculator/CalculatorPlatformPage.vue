@@ -19,11 +19,16 @@
             :label="t('calculator.mode.single')"
             class="q-mr-md"
           />
-        <q-tab
-          name="batch"
-          :label="t('calculator.mode.batch')"
-          class="q-mr-md"
-        />
+          <q-tab
+            name="target-margin"
+            :label="t('calculator.mode.targetMargin')"
+            class="q-mr-md"
+          />
+          <q-tab
+            name="batch"
+            :label="t('calculator.mode.batch')"
+            class="q-mr-md"
+          />
           <q-tab
             name="reverse"
             :label="t('calculator.mode.reverse')"
@@ -157,6 +162,118 @@
               :label="t('calculator.form.desiredProfit')"
               outlined
               min="0"
+              step="0.01"
+            />
+          </div>
+        </CalculatorForm>
+
+        <CalculatorForm
+          v-else-if="calculatorMode === 'target-margin'"
+          :title="t('calculator.targetMargin.title')"
+          :description="targetMarginFormDescription"
+          @submit="handleTargetMarginSubmit"
+        >
+          <template #header-actions>
+            <div class="column items-end calculator-header-toggles">
+              <q-toggle
+                v-model="targetMarginOptionalFields.shipping"
+                class="calculator-option-toggle"
+                color="primary"
+                :label="t('calculator.form.includeShipping')"
+              />
+              <q-toggle
+                v-model="targetMarginOptionalFields.paymentFee"
+                class="calculator-option-toggle"
+                color="primary"
+                :label="t('calculator.form.includePaymentFee')"
+              />
+              <q-toggle
+                v-model="targetMarginOptionalFields.adsFee"
+                class="calculator-option-toggle"
+                color="primary"
+                :label="t('calculator.form.includeAdsFee')"
+              />
+            </div>
+          </template>
+
+          <div class="column q-gutter-md">
+            <q-select
+              v-if="calculatorPresetOptions.length"
+              v-model="targetMarginPresetSelection"
+              outlined
+              emit-value
+              map-options
+              :label="t('calculator.preset.label')"
+              :hint="t('calculator.preset.hint')"
+              :options="calculatorPresetOptions"
+            />
+            <q-banner
+              v-if="activeTargetMarginPresetDescription"
+              dense
+              rounded
+              class="bg-blue-1 text-primary"
+            >
+              <div>{{ activeTargetMarginPresetDescription }}</div>
+              <div
+                v-if="activeTargetMarginPresetNote"
+                class="text-caption q-mt-xs"
+              >
+                {{ activeTargetMarginPresetNote }}
+              </div>
+            </q-banner>
+            <q-input
+              v-model.number="targetMarginFormState.productCost"
+              type="number"
+              :label="t('calculator.form.productCost')"
+              outlined
+              min="0"
+              step="0.01"
+            />
+            <q-input
+              v-if="targetMarginOptionalFields.shipping"
+              v-model.number="targetMarginFormState.shipping"
+              type="number"
+              :label="t('calculator.form.shipping')"
+              outlined
+              min="0"
+              step="0.01"
+            />
+            <q-input
+              v-model.number="targetMarginFormState.feePercent"
+              type="number"
+              :label="t('calculator.form.marketplaceFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-if="targetMarginOptionalFields.paymentFee"
+              v-model.number="targetMarginFormState.paymentFeePercent"
+              type="number"
+              :label="t('calculator.form.paymentFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-if="targetMarginOptionalFields.adsFee"
+              v-model.number="targetMarginFormState.adsFeePercent"
+              type="number"
+              :label="t('calculator.form.adsFee')"
+              outlined
+              min="0"
+              max="99.99"
+              step="0.01"
+            />
+            <q-input
+              v-model.number="targetMarginFormState.targetMargin"
+              type="number"
+              :label="t('calculator.targetMargin.targetMargin')"
+              outlined
+              min="0"
+              max="99.99"
               step="0.01"
             />
           </div>
@@ -513,6 +630,37 @@
       </div>
 
       <div
+        v-else-if="calculatorMode === 'target-margin'"
+        class="column"
+      >
+        <CalculationResult
+          :title="t('calculator.result.title')"
+          :description="targetMarginResultDescription"
+          :rows="targetMarginResultRows"
+        />
+        <div
+          v-if="targetMarginCanShareResult"
+          class="row justify-end q-gutter-sm q-mt-sm"
+        >
+          <q-btn
+            no-caps
+            color="primary"
+            icon="content_copy"
+            :label="t('calculator.result.copyResult')"
+            @click="copyTargetMarginResultSummary"
+          />
+          <q-btn
+            outline
+            no-caps
+            color="primary"
+            icon="link"
+            :label="t('calculator.result.copyShareLink')"
+            @click="copyTargetMarginShareLink"
+          />
+        </div>
+      </div>
+
+      <div
         v-else-if="calculatorMode === 'reverse'"
         class="column"
       >
@@ -780,6 +928,7 @@ import PlatformInfo from "src/components/PlatformInfo.vue"
 import ToolLayout from "src/components/ToolLayout.vue"
 import { useBlockingProgress } from "src/composables/useBlockingProgress"
 import { useSingleCalculator } from "src/composables/useSingleCalculator"
+import { useTargetMarginCalculator } from "src/composables/useTargetMarginCalculator"
 import {
   calculators,
   getCalculatorBySlug,
@@ -1105,11 +1254,16 @@ const calculatorPresetOptions = computed(() => [
 const activeSinglePresetId = computed(() =>
   findMatchingPresetId(calculatorPresets.value, formState.value, optionalFields.value)
 )
+const activeTargetMarginPresetId = computed(() =>
+  findMatchingPresetId(calculatorPresets.value, targetMarginFormState.value, targetMarginOptionalFields.value)
+)
 const activeReversePresetId = computed(() =>
   findMatchingPresetId(calculatorPresets.value, reverseFormState.value, reverseOptionalFields.value)
 )
 const activeSinglePresetDescription = computed(() => getPresetDescription(activeSinglePresetId.value))
 const activeSinglePresetNote = computed(() => getPresetNote(activeSinglePresetId.value))
+const activeTargetMarginPresetDescription = computed(() => getPresetDescription(activeTargetMarginPresetId.value))
+const activeTargetMarginPresetNote = computed(() => getPresetNote(activeTargetMarginPresetId.value))
 const activeReversePresetDescription = computed(() => getPresetDescription(activeReversePresetId.value))
 const activeReversePresetNote = computed(() => getPresetNote(activeReversePresetId.value))
 const presetLandingCards = computed(() =>
@@ -1132,6 +1286,10 @@ const calculatorHubLink = computed(() => ({
 const singlePresetSelection = computed({
   get: () => activeSinglePresetId.value,
   set: (presetId) => selectSinglePreset(presetId)
+})
+const targetMarginPresetSelection = computed({
+  get: () => activeTargetMarginPresetId.value,
+  set: (presetId) => selectTargetMarginPreset(presetId)
 })
 const reversePresetSelection = computed({
   get: () => activeReversePresetId.value,
@@ -1298,6 +1456,9 @@ const activeExampleScenario = computed(() => {
   if (calculatorMode.value === "batch") {
     return t("calculator.exampleModes.batch.scenario")
   }
+  if (calculatorMode.value === "target-margin") {
+    return targetMarginExampleScenario.value
+  }
   if (calculatorMode.value === "reverse") {
     return t("calculator.exampleModes.reverse.scenario")
   }
@@ -1318,6 +1479,9 @@ const activeExampleInputs = computed(() => {
   if (calculatorMode.value === "batch") {
     return tm("calculator.exampleModes.batch.inputs") || []
   }
+  if (calculatorMode.value === "target-margin") {
+    return targetMarginExampleInputs.value
+  }
   if (calculatorMode.value === "reverse") {
     return tm("calculator.exampleModes.reverse.inputs") || []
   }
@@ -1331,6 +1495,9 @@ const activeExampleInputs = computed(() => {
 const activeExampleResult = computed(() => {
   if (calculatorMode.value === "batch") {
     return t("calculator.exampleModes.batch.result")
+  }
+  if (calculatorMode.value === "target-margin") {
+    return targetMarginExampleResult.value
   }
   if (calculatorMode.value === "reverse") {
     return [
@@ -1461,13 +1628,40 @@ const {
   sharePath: canonicalCalculatorPath,
   notify: $q.notify
 })
+const {
+  formState: targetMarginFormState,
+  optionalFields: targetMarginOptionalFields,
+  resultRows: targetMarginResultRows,
+  canShareResult: targetMarginCanShareResult,
+  handleSubmit: handleTargetMarginSubmit,
+  copyShareLink: copyTargetMarginShareLink,
+  copyResultSummary: copyTargetMarginResultSummary,
+  applySharedQueryState: applyTargetMarginSharedQueryState,
+  resetTargetMarginCalculatorState,
+  exampleScenario: targetMarginExampleScenario,
+  exampleInputs: targetMarginExampleInputs,
+  exampleResult: targetMarginExampleResult
+} = useTargetMarginCalculator({
+  t,
+  tm,
+  locale,
+  calculator,
+  platform,
+  calculatorName,
+  route,
+  router,
+  sharePath: canonicalCalculatorPath,
+  notify: $q.notify
+})
 const singleFormDescription = computed(() =>
   isBreakEvenTarget.value ? t("calculator.form.breakEvenDescription") : t("calculator.form.description")
 )
+const targetMarginFormDescription = computed(() => t("calculator.targetMargin.description"))
 const isDarkMode = computed(() => $q.dark.isActive)
 const singleResultDescription = computed(() =>
   isBreakEvenTarget.value ? t("calculator.result.breakEvenDescription") : t("calculator.result.description")
 )
+const targetMarginResultDescription = computed(() => t("calculator.targetMargin.resultDescription"))
 
 const faqItems = computed(() => {
   if (activePreset.value) {
@@ -1496,6 +1690,10 @@ const faqItems = computed(() => {
         answer: t("calculator.presetPage.faqAdjustAnswer")
       },
       {
+        question: t("calculator.faq.targetMarginQuestion"),
+        answer: t("calculator.faq.targetMarginAnswer")
+      },
+      {
         question: t("calculator.faq.breakEvenQuestion", {
           platform: calculatorName.value || t("calculator.fallbackTitle")
         }),
@@ -1520,6 +1718,10 @@ const faqItems = computed(() => {
     {
       question: t("calculator.faq.sellPriceQuestion"),
       answer: t("calculator.faq.sellPriceAnswer")
+    },
+    {
+      question: t("calculator.faq.targetMarginQuestion"),
+      answer: t("calculator.faq.targetMarginAnswer")
     },
     {
       question: t("calculator.faq.breakEvenQuestion", {
@@ -1635,7 +1837,9 @@ watch(
 )
 
 function syncStateFromRoute () {
+  calculatorMode.value = "single"
   syncSingleStateFromRoute()
+  syncTargetMarginStateFromRoute()
   syncReverseStateFromRoute()
 }
 
@@ -1680,6 +1884,30 @@ function syncReverseStateFromRoute () {
   }
 
   restoreStoredPreset("reverse")
+}
+
+function syncTargetMarginStateFromRoute () {
+  resetTargetMarginState()
+
+  if (!calculatorPageAvailable.value) {
+    return
+  }
+
+  if (activePreset.value) {
+    selectTargetMarginPreset(activePreset.value.id)
+  }
+
+  if (hasTargetMarginSharedQuery()) {
+    applyTargetMarginSharedQueryState()
+    calculatorMode.value = "target-margin"
+    return
+  }
+
+  if (activePreset.value) {
+    return
+  }
+
+  restoreStoredPreset("target-margin")
 }
 
 async function handleBatchSubmit () {
@@ -1811,6 +2039,26 @@ function selectSinglePreset (presetId) {
   formState.value = nextState.formState
   optionalFields.value = nextState.optionalFields
   persistPreset("single", presetId)
+}
+
+function selectTargetMarginPreset (presetId) {
+  if (presetId === CUSTOM_PRESET_ID) {
+    clearStoredPreset("target-margin")
+    return
+  }
+
+  const preset = calculatorPresets.value.find((item) => item.id === presetId)
+  if (!preset) {
+    return
+  }
+
+  const nextState = applyPresetToState(targetMarginFormState.value, targetMarginOptionalFields.value, preset)
+  targetMarginFormState.value = {
+    ...nextState.formState,
+    targetMargin: targetMarginFormState.value.targetMargin
+  }
+  targetMarginOptionalFields.value = nextState.optionalFields
+  persistPreset("target-margin", presetId)
 }
 
 function selectReversePreset (presetId) {
@@ -1948,6 +2196,11 @@ function restoreStoredPreset (mode) {
     return
   }
 
+  if (mode === "target-margin") {
+    selectTargetMarginPreset(storedPresetId)
+    return
+  }
+
   selectReversePreset(storedPresetId)
 }
 
@@ -1955,7 +2208,10 @@ function resetReverseState () {
   reverseFormState.value = createInitialReverseFormState()
   reverseOptionalFields.value = createInitialOptionalFields()
   reverseSubmitted.value = false
-  calculatorMode.value = "single"
+}
+
+function resetTargetMarginState () {
+  resetTargetMarginCalculatorState()
 }
 
 function downloadBatchSample () {
@@ -1974,12 +2230,21 @@ function extractFile (value) {
 }
 
 function hasSingleSharedQuery () {
+  const mode = String(route.query.mode || "").toLowerCase()
+  if (mode && mode !== "single") {
+    return false
+  }
+
   return ["cost", "profit", "fee", "ship", "shipping", "pfee", "paymentFee", "afee", "adsFee"]
     .some((key) => Object.prototype.hasOwnProperty.call(route.query, key))
 }
 
 function hasReverseSharedQuery () {
   return String(route.query.mode || "").toLowerCase() === "reverse"
+}
+
+function hasTargetMarginSharedQuery () {
+  return String(route.query.mode || "").toLowerCase() === "target-margin"
 }
 
 const breakEvenLink = computed(() => {
