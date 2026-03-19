@@ -2,6 +2,7 @@ import {
   SITE_URL,
   buildAlternateLocaleLinks,
   buildBreadcrumbSchema,
+  buildCanonicalUrl,
   buildFaqSchema,
   buildItemListSchema,
   buildStructuredDataScript,
@@ -21,7 +22,7 @@ describe("seo utils", () => {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "PriceZ",
-      url: `${SITE_URL}/en`,
+      url: `${SITE_URL}/en/`,
       description: "Marketplace calculators",
       inLanguage: "en"
     })
@@ -47,7 +48,7 @@ describe("seo utils", () => {
           position: 1,
           name: "Amazon Fee Calculator",
           description: "Preview Amazon marketplace fees",
-          url: `${SITE_URL}/en/calculators/amazon`
+          url: `${SITE_URL}/en/calculators/amazon/`
         }
       ]
     })
@@ -68,12 +69,12 @@ describe("seo utils", () => {
       alternateEn: {
         rel: "alternate",
         hreflang: "en",
-        href: `${SITE_URL}/en`
+        href: `${SITE_URL}/en/`
       },
       alternatePtBr: {
         rel: "alternate",
         hreflang: "pt-BR",
-        href: `${SITE_URL}/pt-br`
+        href: `${SITE_URL}/pt-br/`
       },
       alternateDefault: {
         rel: "alternate",
@@ -119,13 +120,13 @@ describe("seo utils", () => {
           "@type": "ListItem",
           position: 1,
           name: "PriceZ",
-          item: `${SITE_URL}/en`
+          item: `${SITE_URL}/en/`
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Amazon Fee Calculator",
-          item: `${SITE_URL}/en/calculators/amazon`
+          item: `${SITE_URL}/en/calculators/amazon/`
         }
       ]
     })
@@ -149,7 +150,7 @@ describe("seo utils", () => {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       name: "Amazon Fee Calculator | PriceZ",
-      url: `${SITE_URL}/en/calculators/amazon`,
+      url: `${SITE_URL}/en/calculators/amazon/`,
       description: "Calculate the ideal selling price for Amazon listings.",
       operatingSystem: "Web",
       inLanguage: "en",
@@ -186,5 +187,10 @@ describe("seo utils", () => {
         name: "PriceZ"
       })
     })
+  })
+
+  it("adds trailing slashes to page URLs but leaves asset paths unchanged", () => {
+    expect(buildCanonicalUrl("/en/compare-marketplaces")).toBe(`${SITE_URL}/en/compare-marketplaces/`)
+    expect(buildCanonicalUrl("/icons/icon-512.png")).toBe(`${SITE_URL}/icons/icon-512.png`)
   })
 })

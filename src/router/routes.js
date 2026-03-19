@@ -13,6 +13,10 @@ const localizedChildren = [
     component: () => import("pages/calculator/MarketplaceComparisonPage.vue")
   },
   {
+    path: "bundle-pricing-calculator",
+    component: () => import("pages/calculator/BundlePricingPage.vue")
+  },
+  {
     path: "discount-impact-calculator",
     component: () => import("pages/calculator/DiscountImpactPage.vue")
   },
@@ -93,6 +97,10 @@ const routes = [
   {
     path: "/compare-marketplaces",
     redirect: "/en/compare-marketplaces"
+  },
+  {
+    path: "/bundle-pricing-calculator",
+    redirect: "/en/bundle-pricing-calculator"
   },
   {
     path: "/discount-impact-calculator",

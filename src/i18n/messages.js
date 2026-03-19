@@ -35,6 +35,7 @@ export const messages = {
       primary: "Primary navigation",
       calculators: "Calculators",
       compare: "Compare",
+      bundle: "Bundle",
       discount: "Discount",
       about: "About",
       pages: "Pages"
@@ -73,13 +74,17 @@ export const messages = {
       openBreakEvenCalculatorFor: "Open break-even calculator",
       whatIsTitle: "What is PriceZ?",
       whatIsDescription:
-        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, model discount impact, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, model discount impact, price bundles, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
       toolsTitle: "Tools",
-      toolsIntro: "Pick a fee, profit, or break-even calculator by platform:",
+      toolsIntro: "Pick a marketplace calculator or one of the broader pricing tools for comparison, discounts, and bundles:",
       compareToolTitle: "Marketplace Comparison Calculator",
       compareToolSummary:
         "Compare profit, margin, and fee impact across supported marketplaces with one shared product scenario.",
       openComparisonTool: "Compare marketplaces",
+      bundleToolTitle: "Bundle Pricing Calculator",
+      bundleToolSummary:
+        "Build kits and multi-item offers with shared shipping, then estimate the selling price needed to hit your profit target.",
+      openBundleTool: "Price a bundle",
       discountToolTitle: "Discount Impact Calculator",
       discountToolSummary:
         "Estimate how a planned campaign price or discount changes profit, fees, and margin before you launch it.",
@@ -111,9 +116,9 @@ export const messages = {
       meta: {
         title: "PriceZ | Smart pricing calculators for marketplace sellers",
         description:
-          "PriceZ offers marketplace fee, profit, break-even, comparison, and discount impact calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+          "PriceZ offers marketplace fee, profit, break-even, comparison, discount impact, and bundle pricing calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
         keywords:
-          "marketplace calculator, amazon fee calculator, break-even calculator, discount impact calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
+          "marketplace calculator, amazon fee calculator, break-even calculator, discount impact calculator, bundle pricing calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
       }
     },
     comparison: {
@@ -349,6 +354,101 @@ export const messages = {
         title: "Oops. Nothing here...",
         description: "This page does not exist or may have moved.",
         goHome: "Go Home"
+      }
+    },
+    bundle: {
+      pageTitle: "Bundle Pricing Calculator",
+      pageDescription:
+        "Build a bundle with multiple items, shared shipping, and marketplace fees to estimate the selling price, total fees, and expected profit.",
+      formTitle: "Bundle pricing inputs",
+      formDescription:
+        "Choose a marketplace preset, add the items inside your bundle, then estimate the selling price needed to keep your desired profit.",
+      platformLabel: "Marketplace",
+      presetLabel: "Fee preset",
+      itemsTitle: "Bundle items",
+      itemsHint: "Add every item included in the kit with its unit cost and quantity.",
+      addItem: "Add item",
+      removeItem: "Remove item",
+      itemName: "Item name",
+      unitCost: "Unit cost",
+      quantity: "Quantity",
+      lineCost: "Line cost",
+      unnamedItem: "Bundle item",
+      itemSummary: "{quantity} x {unitCost}",
+      sharedShipping: "Shared shipping",
+      desiredProfit: "Desired profit",
+      submit: "Calculate bundle price",
+      resultTitle: "Bundle pricing result",
+      resultDescription: "Estimated selling price and profitability for the complete bundle.",
+      empty: "Run the calculator to see the bundle price recommendation.",
+      breakdownTitle: "Bundle breakdown",
+      breakdownDescription: "This shows the cost composition of the items inside the offer before shipping and fees.",
+      summaryTitle: "Bundle pricing summary",
+      summaryDescription: "Use this result to price a kit or multi-unit offer with one shared shipping value.",
+      bundleSubtotalCost: "Bundle subtotal cost",
+      totalUnits: "Total units",
+      totalCostWithShipping: "Total cost with shipping",
+      effectiveUnitPrice: "Effective price per included unit",
+      copyShareLink: "Copy share link",
+      copyResult: "Copy result",
+      summaryTitleInfo: "How this bundle calculator helps",
+      summary:
+        "This tool helps sellers price kits and grouped offers without manually adding line-item cost, shared shipping, and marketplace fees every time.",
+      highlights: [
+        "Aggregates multiple item lines into one bundle subtotal before applying fees.",
+        "Reuses marketplace presets so the pricing model stays consistent with the rest of PriceZ.",
+        "Shows an effective price per included unit for quick bundle sanity checks."
+      ],
+      exampleTitle: "Example bundle",
+      exampleScenario:
+        "Build a two-item bundle, add shared shipping, and estimate the recommended selling price with a marketplace preset.",
+      exampleInputs: [
+        "Item A = 12 x 2",
+        "Item B = 8 x 1",
+        "Shared shipping = 5",
+        "Desired profit = 10",
+        "Marketplace fee = 15%"
+      ],
+      exampleResult:
+        "Bundle subtotal: $ 32.00 | Recommended price: $ 55.29 | Profit margin: 18.09%",
+      faqTitle: "Bundle FAQ",
+      faqItems: [
+        {
+          question: "What does the bundle pricing calculator do?",
+          answer:
+            "It adds the cost of every item in the bundle, includes shared shipping, applies marketplace fees, and returns the selling price needed for your profit target."
+        },
+        {
+          question: "Can I use marketplace presets with bundles?",
+          answer:
+            "Yes. You can choose the same saved presets used in the platform calculators, then fine-tune the fee fields if your bundle has different assumptions."
+        },
+        {
+          question: "Why show effective price per included unit?",
+          answer:
+            "It helps you sanity-check whether the bundle still feels competitive when the final selling price is spread across the total quantity included."
+        }
+      ],
+      shareSummary: {
+        title: "📦 {platform} bundle pricing",
+        item: "{name}: {quantity} x {unitCost} = {total}",
+        shipping: "Shared shipping: {value}",
+        profitTarget: "Desired profit: {value}",
+        requiredPrice: "Recommended price: {value}",
+        totalFees: "Total fees: {value}",
+        profit: "Expected profit: {value}",
+        margin: "Profit margin: {value}",
+        perUnit: "Effective unit price: {value}",
+        link: "🔗 {value}"
+      },
+      notify: {
+        done: "Done!",
+        addAtLeastOneItem: "Add at least one bundle item.",
+        invalidItem: "Each bundle item needs a name, a valid unit cost, and a quantity greater than 0.",
+        linkCopied: "Link copied!",
+        resultCopied: "Result copied!",
+        shareFailed: "Could not copy share link",
+        resultFailed: "Could not copy result"
       }
     },
     calculator: {
@@ -829,6 +929,7 @@ export const messages = {
       primary: "Navegação principal",
       calculators: "Calculadoras",
       compare: "Comparar",
+      bundle: "Kits",
       discount: "Desconto",
       about: "Sobre",
       pages: "Páginas"
@@ -867,13 +968,17 @@ export const messages = {
       openBreakEvenCalculatorFor: "Abrir calculadora de ponto de equilíbrio",
       whatIsTitle: "O que é o PriceZ?",
       whatIsDescription:
-        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio, modelar impacto de desconto e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio, modelar impacto de desconto, precificar kits e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
       toolsTitle: "Ferramentas",
-      toolsIntro: "Escolha uma calculadora de taxas, lucro ou ponto de equilíbrio por plataforma:",
+      toolsIntro: "Escolha uma calculadora de marketplace ou uma ferramenta mais ampla para comparação, descontos e kits:",
       compareToolTitle: "Calculadora de Comparação de Marketplaces",
       compareToolSummary:
         "Compare lucro, margem e impacto das taxas entre marketplaces com um único cenário de produto.",
       openComparisonTool: "Comparar marketplaces",
+      bundleToolTitle: "Calculadora de Precificação de Kits",
+      bundleToolSummary:
+        "Monte kits e ofertas com vários itens, adicione frete compartilhado e estime o preço de venda necessário para atingir sua meta de lucro.",
+      openBundleTool: "Precificar kit",
       discountToolTitle: "Calculadora de Impacto de Desconto",
       discountToolSummary:
         "Estime como uma campanha ou preço promocional altera lucro, taxas e margem antes de ativá-la.",
@@ -905,9 +1010,9 @@ export const messages = {
       meta: {
         title: "PriceZ | Calculadoras inteligentes de precificação para marketplaces",
         description:
-          "PriceZ oferece calculadoras de taxa, lucro, ponto de equilíbrio, comparação e impacto de desconto para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+          "PriceZ oferece calculadoras de taxa, lucro, ponto de equilíbrio, comparação, impacto de desconto e precificação de kits para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
         keywords:
-          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora impacto de desconto, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
+          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora impacto de desconto, calculadora de kit, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
       }
     },
     comparison: {
@@ -1143,6 +1248,101 @@ export const messages = {
         title: "Ops. Nada por aqui...",
         description: "Esta página não existe ou pode ter sido movida.",
         goHome: "Voltar para início"
+      }
+    },
+    bundle: {
+      pageTitle: "Calculadora de Precificação de Kits",
+      pageDescription:
+        "Monte um kit com vários itens, frete compartilhado e taxas de marketplace para estimar preço de venda, taxas totais e lucro esperado.",
+      formTitle: "Entradas do kit",
+      formDescription:
+        "Escolha um preset de marketplace, adicione os itens incluídos no kit e estime o preço de venda necessário para atingir o lucro desejado.",
+      platformLabel: "Marketplace",
+      presetLabel: "Preset de taxas",
+      itemsTitle: "Itens do kit",
+      itemsHint: "Adicione cada item incluído na oferta com seu custo unitário e quantidade.",
+      addItem: "Adicionar item",
+      removeItem: "Remover item",
+      itemName: "Nome do item",
+      unitCost: "Custo unitário",
+      quantity: "Quantidade",
+      lineCost: "Custo da linha",
+      unnamedItem: "Item do kit",
+      itemSummary: "{quantity} x {unitCost}",
+      sharedShipping: "Frete compartilhado",
+      desiredProfit: "Lucro desejado",
+      submit: "Calcular preço do kit",
+      resultTitle: "Resultado do kit",
+      resultDescription: "Preço de venda estimado e lucratividade do kit completo.",
+      empty: "Execute a calculadora para ver a recomendação de preço do kit.",
+      breakdownTitle: "Composição do kit",
+      breakdownDescription: "Isto mostra a composição de custo dos itens da oferta antes do frete e das taxas.",
+      summaryTitle: "Resumo da precificação do kit",
+      summaryDescription: "Use este resultado para precificar kits e ofertas com vários itens usando um único valor de frete compartilhado.",
+      bundleSubtotalCost: "Subtotal do kit",
+      totalUnits: "Unidades totais",
+      totalCostWithShipping: "Custo total com frete",
+      effectiveUnitPrice: "Preço efetivo por unidade incluída",
+      copyShareLink: "Copiar link",
+      copyResult: "Copiar resultado",
+      summaryTitleInfo: "Como esta calculadora ajuda",
+      summary:
+        "Esta ferramenta ajuda vendedores a precificar kits e ofertas agrupadas sem somar manualmente os custos dos itens, o frete compartilhado e as taxas do marketplace toda vez.",
+      highlights: [
+        "Agrupa várias linhas de item em um subtotal de kit antes de aplicar as taxas.",
+        "Reutiliza presets de marketplace para manter o modelo de precificação consistente com o restante do PriceZ.",
+        "Mostra um preço efetivo por unidade incluída para validar rapidamente o kit."
+      ],
+      exampleTitle: "Exemplo de kit",
+      exampleScenario:
+        "Monte um kit com dois itens, adicione frete compartilhado e estime o preço de venda recomendado com um preset de marketplace.",
+      exampleInputs: [
+        "Item A = 12 x 2",
+        "Item B = 8 x 1",
+        "Frete compartilhado = 5",
+        "Lucro desejado = 10",
+        "Taxa do marketplace = 15%"
+      ],
+      exampleResult:
+        "Subtotal do kit: R$ 32,00 | Preço recomendado: R$ 55,29 | Margem de lucro: 18,09%",
+      faqTitle: "FAQ do kit",
+      faqItems: [
+        {
+          question: "O que a calculadora de kit faz?",
+          answer:
+            "Ela soma o custo de cada item do kit, inclui o frete compartilhado, aplica as taxas do marketplace e retorna o preço de venda necessário para sua meta de lucro."
+        },
+        {
+          question: "Posso usar presets de marketplace com kits?",
+          answer:
+            "Sim. Você pode escolher os mesmos presets salvos usados nas calculadoras de plataforma e depois ajustar os campos de taxa se o seu kit tiver premissas diferentes."
+        },
+        {
+          question: "Por que mostrar o preço efetivo por unidade incluída?",
+          answer:
+            "Isso ajuda a validar se o kit continua competitivo quando o preço final é distribuído pela quantidade total incluída."
+        }
+      ],
+      shareSummary: {
+        title: "📦 Precificação de kit em {platform}",
+        item: "{name}: {quantity} x {unitCost} = {total}",
+        shipping: "Frete compartilhado: {value}",
+        profitTarget: "Lucro desejado: {value}",
+        requiredPrice: "Preço recomendado: {value}",
+        totalFees: "Taxas totais: {value}",
+        profit: "Lucro esperado: {value}",
+        margin: "Margem de lucro: {value}",
+        perUnit: "Preço efetivo por unidade: {value}",
+        link: "🔗 {value}"
+      },
+      notify: {
+        done: "Concluído!",
+        addAtLeastOneItem: "Adicione pelo menos um item ao kit.",
+        invalidItem: "Cada item do kit precisa de nome, custo unitário válido e quantidade maior que 0.",
+        linkCopied: "Link copiado!",
+        resultCopied: "Resultado copiado!",
+        shareFailed: "Não foi possível copiar o link",
+        resultFailed: "Não foi possível copiar o resultado"
       }
     },
     calculator: {

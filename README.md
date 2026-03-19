@@ -15,6 +15,7 @@ Live site: `https://pricezapp.com`
 
 - Single calculator flow for recommended selling price
 - Reverse calculator flow for profit from an existing sale price
+- Dedicated utility tools for marketplace comparison, discount impact, and bundle pricing
 - Batch processing with `.csv`, `.xlsx`, `.xls`, and `.ods`
 - Batch column mapping for non-standard spreadsheets
 - Batch error report export
@@ -70,20 +71,28 @@ Primary localized routes:
 - `/en/privacy-policy`
 - `/en/terms`
 - `/en/contact`
+- `/en/compare-marketplaces`
+- `/en/bundle-pricing-calculator`
+- `/en/discount-impact-calculator`
 - `/en/calculators/:platform`
 - `/pt-br`
 - `/pt-br/about`
 - `/pt-br/privacy-policy`
 - `/pt-br/terms`
 - `/pt-br/contact`
+- `/pt-br/compare-marketplaces`
+- `/pt-br/bundle-pricing-calculator`
+- `/pt-br/discount-impact-calculator`
 - `/pt-br/calculators/:platform`
 
 Legacy compatibility redirects:
-- `/` -> `/en`
 - `/about` -> `/en/about`
 - `/privacy-policy` -> `/en/privacy-policy`
 - `/terms` -> `/en/terms`
 - `/contact` -> `/en/contact`
+- `/compare-marketplaces` -> `/en/compare-marketplaces`
+- `/bundle-pricing-calculator` -> `/en/bundle-pricing-calculator`
+- `/discount-impact-calculator` -> `/en/discount-impact-calculator`
 - `/calculator/:platform` -> `/en/calculators/:platform`
 - `/ml`, `/shp`, `/amz`, `/etsy`, `/sfy` -> canonical calculator URLs
 
@@ -149,16 +158,24 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    - Implementation shape: `src/pages/calculator/DiscountImpactPage.vue` plus a small helper in `src/utils/discountImpact.js`, localized copy, static export, sitemap entry, and unit tests
 4. Target margin calculator
    Status: shipped in v1.
-   Adds a dedicated `target-margin` mode to platform calculators so sellers can solve for the minimum selling price needed to preserve a chosen margin after fees.
+   Adds a dedicated calculator mode that solves for the selling price required to keep a chosen margin percentage after marketplace, payment, and ads fees.
 5. Bundle pricing calculator
+   Status: shipped in v1.
    Models kits and multi-unit offers with combined product cost and shared shipping.
+   V1 scope:
+   - Inputs: marketplace, optional preset, bundle line items (item name, unit cost, quantity), shared shipping, and desired profit
+   - Outputs: bundle subtotal cost, total cost with shipping, recommended selling price, total fees, expected profit, profit margin, and effective price per included unit
+   - Calculation model: aggregate line-item cost first, then reuse the existing single-price calculator math for fees and recommended selling price
+   - UX: dedicated bundle builder with add/remove item rows, preset support, one result card, share link/result actions, and a clear cost breakdown before pricing
+   - Route: `/:locale/bundle-pricing-calculator`
+   - Implementation shape: `src/pages/calculator/BundlePricingPage.vue` plus a small helper in `src/utils/bundlePricing.js`, localized copy, static export, sitemap entry, and unit tests
 6. Ad spend / ROAS calculator
    Helps sellers estimate allowable acquisition cost while protecting profit.
 7. Fee assumption tracker
    A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
 
 Current recommendation:
-- Build `Bundle pricing calculator` next.
+- Observe `Bundle pricing calculator` usage before expanding it with target-margin mode, saved templates, or comparison-aware bundle pricing.
 - Treat `feeBase: price | price+shipping` as a shared pricing-engine upgrade, not a single-tool patch, because it affects calculator, comparison, and discount-impact logic together.
 - Revisit whether `Break-even calculator` still needs a dedicated route, since the current single calculator already supports that intent.
 - Revisit follow-up improvements for `Marketplace comparison calculator` after initial usage feedback.
