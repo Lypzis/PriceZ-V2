@@ -1,8 +1,31 @@
 export const SITE_URL = "https://pricezapp.com"
 
 export function buildCanonicalUrl (path = "/") {
-  const normalizedPath = String(path || "/").startsWith("/") ? String(path || "/") : `/${path}`
+  const normalizedPath = normalizeCanonicalPath(path)
   return new URL(normalizedPath, SITE_URL).toString()
+}
+
+function normalizeCanonicalPath (path = "/") {
+  const input = String(path || "/")
+  const prefixedPath = input.startsWith("/") ? input : `/${input}`
+
+  if (prefixedPath === "/") {
+    return "/"
+  }
+
+  if (prefixedPath.endsWith("/")) {
+    return prefixedPath
+  }
+
+  const pathname = prefixedPath.split("?")[0].split("#")[0]
+  const lastSegment = pathname.split("/").filter(Boolean).pop() || ""
+  const hasFileExtension = lastSegment.includes(".")
+
+  if (hasFileExtension) {
+    return prefixedPath
+  }
+
+  return `${prefixedPath}/`
 }
 
 export function buildAlternateLocaleLinks (pathsByLocale, options = {}) {

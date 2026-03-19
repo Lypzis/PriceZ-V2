@@ -1,99 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://pricezapp.com/en</loc>
+    <loc>https://pricezapp.com/en/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/about</loc>
+    <loc>https://pricezapp.com/en/about/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/privacy-policy</loc>
+    <loc>https://pricezapp.com/en/privacy-policy/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/terms</loc>
+    <loc>https://pricezapp.com/en/terms/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/contact</loc>
+    <loc>https://pricezapp.com/en/contact/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/compare-marketplaces</loc>
+    <loc>https://pricezapp.com/en/compare-marketplaces/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/discount-impact-calculator</loc>
+    <loc>https://pricezapp.com/en/bundle-pricing-calculator/</loc>
+    <lastmod>2026-03-18</lastmod>
+  </url>
+  <url>
+    <loc>https://pricezapp.com/en/discount-impact-calculator/</loc>
     <lastmod>2026-03-17</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/calculators/mercado-livre</loc>
+    <loc>https://pricezapp.com/en/calculators/mercado-livre/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/calculators/shopee</loc>
+    <loc>https://pricezapp.com/en/calculators/shopee/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/calculators/amazon</loc>
+    <loc>https://pricezapp.com/en/calculators/amazon/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/calculators/etsy</loc>
+    <loc>https://pricezapp.com/en/calculators/etsy/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/en/calculators/shopify</loc>
+    <loc>https://pricezapp.com/en/calculators/shopify/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br</loc>
+    <loc>https://pricezapp.com/pt-br/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/about</loc>
+    <loc>https://pricezapp.com/pt-br/about/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/privacy-policy</loc>
+    <loc>https://pricezapp.com/pt-br/privacy-policy/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/terms</loc>
+    <loc>https://pricezapp.com/pt-br/terms/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/contact</loc>
+    <loc>https://pricezapp.com/pt-br/contact/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/compare-marketplaces</loc>
+    <loc>https://pricezapp.com/pt-br/compare-marketplaces/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/discount-impact-calculator</loc>
+    <loc>https://pricezapp.com/pt-br/bundle-pricing-calculator/</loc>
+    <lastmod>2026-03-18</lastmod>
+  </url>
+  <url>
+    <loc>https://pricezapp.com/pt-br/discount-impact-calculator/</loc>
     <lastmod>2026-03-17</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/calculators/mercado-livre</loc>
+    <loc>https://pricezapp.com/pt-br/calculators/mercado-livre/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/calculators/shopee</loc>
+    <loc>https://pricezapp.com/pt-br/calculators/shopee/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/calculators/amazon</loc>
+    <loc>https://pricezapp.com/pt-br/calculators/amazon/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/calculators/etsy</loc>
+    <loc>https://pricezapp.com/pt-br/calculators/etsy/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
   <url>
-    <loc>https://pricezapp.com/pt-br/calculators/shopify</loc>
+    <loc>https://pricezapp.com/pt-br/calculators/shopify/</loc>
     <lastmod>2026-03-13</lastmod>
   </url>
 </urlset>

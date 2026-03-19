@@ -33,6 +33,11 @@
   status = 301
 
 [[redirects]]
+  from = "/bundle-pricing-calculator"
+  to = "/en/bundle-pricing-calculator"
+  status = 301
+
+[[redirects]]
   from = "/discount-impact-calculator"
   to = "/en/discount-impact-calculator"
   status = 301
