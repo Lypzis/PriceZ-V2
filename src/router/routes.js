@@ -17,6 +17,10 @@ const localizedChildren = [
     component: () => import("pages/calculator/BundlePricingPage.vue")
   },
   {
+    path: "ad-spend-roas-calculator",
+    component: () => import("pages/calculator/AdSpendRoasPage.vue")
+  },
+  {
     path: "discount-impact-calculator",
     component: () => import("pages/calculator/DiscountImpactPage.vue")
   },
@@ -101,6 +105,10 @@ const routes = [
   {
     path: "/bundle-pricing-calculator",
     redirect: "/en/bundle-pricing-calculator"
+  },
+  {
+    path: "/ad-spend-roas-calculator",
+    redirect: "/en/ad-spend-roas-calculator"
   },
   {
     path: "/discount-impact-calculator",

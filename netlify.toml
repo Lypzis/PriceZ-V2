@@ -38,6 +38,11 @@
   status = 301
 
 [[redirects]]
+  from = "/ad-spend-roas-calculator"
+  to = "/en/ad-spend-roas-calculator"
+  status = 301
+
+[[redirects]]
   from = "/discount-impact-calculator"
   to = "/en/discount-impact-calculator"
   status = 301

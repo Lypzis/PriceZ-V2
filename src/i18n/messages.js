@@ -36,6 +36,7 @@ export const messages = {
       calculators: "Calculators",
       compare: "Compare",
       bundle: "Bundle",
+      adSpend: "ROAS",
       discount: "Discount",
       about: "About",
       pages: "Pages"
@@ -74,9 +75,9 @@ export const messages = {
       openBreakEvenCalculatorFor: "Open break-even calculator",
       whatIsTitle: "What is PriceZ?",
       whatIsDescription:
-        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, model discount impact, price bundles, and plan your selling price for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+        "PriceZ is a calculator hub for marketplace sellers who need fast pricing decisions. Use one interface to estimate platform fees, check gross margin, find break-even price, model discount impact, price bundles, plan ad spend, and set selling prices for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
       toolsTitle: "Tools",
-      toolsIntro: "Pick a marketplace calculator or one of the broader pricing tools for comparison, discounts, and bundles:",
+      toolsIntro: "Pick a marketplace calculator or one of the broader pricing tools for comparison, discounts, bundles, and ad spend:",
       compareToolTitle: "Marketplace Comparison Calculator",
       compareToolSummary:
         "Compare profit, margin, and fee impact across supported marketplaces with one shared product scenario.",
@@ -85,6 +86,10 @@ export const messages = {
       bundleToolSummary:
         "Build kits and multi-item offers with shared shipping, then estimate the selling price needed to hit your profit target.",
       openBundleTool: "Price a bundle",
+      adSpendToolTitle: "Ad Spend / ROAS Calculator",
+      adSpendToolSummary:
+        "Estimate how much you can spend to acquire a sale, what ROAS you need, and whether your current ad spend still protects profit.",
+      openAdSpendTool: "Plan ad spend",
       discountToolTitle: "Discount Impact Calculator",
       discountToolSummary:
         "Estimate how a planned campaign price or discount changes profit, fees, and margin before you launch it.",
@@ -116,9 +121,9 @@ export const messages = {
       meta: {
         title: "PriceZ | Smart pricing calculators for marketplace sellers",
         description:
-          "PriceZ offers marketplace fee, profit, break-even, comparison, discount impact, and bundle pricing calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
+          "PriceZ offers marketplace fee, profit, break-even, comparison, discount impact, bundle pricing, and ad spend / ROAS calculators for Mercado Livre, Shopee, Amazon, Etsy, and Shopify.",
         keywords:
-          "marketplace calculator, amazon fee calculator, break-even calculator, discount impact calculator, bundle pricing calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
+          "marketplace calculator, amazon fee calculator, break-even calculator, discount impact calculator, bundle pricing calculator, ad spend calculator, roas calculator, shopee calculator, etsy fee calculator, shopify profit calculator, mercado livre calculator"
       }
     },
     comparison: {
@@ -445,6 +450,116 @@ export const messages = {
         done: "Done!",
         addAtLeastOneItem: "Add at least one bundle item.",
         invalidItem: "Each bundle item needs a name, a valid unit cost, and a quantity greater than 0.",
+        linkCopied: "Link copied!",
+        resultCopied: "Result copied!",
+        shareFailed: "Could not copy share link",
+        resultFailed: "Could not copy result"
+      }
+    },
+    adSpend: {
+      pageTitle: "Ad Spend / ROAS Calculator",
+      pageDescription:
+        "Estimate maximum ad spend, required ROAS, and post-ad profitability for marketplace listings.",
+      formTitle: "Ad spend inputs",
+      formDescription:
+        "Choose a marketplace preset or enter your own fee mix, then calculate how much you can spend to acquire a sale while protecting your target profit.",
+      platformLabel: "Marketplace",
+      presetLabel: "Fee preset",
+      salePrice: "Selling price",
+      targetProfit: "Target profit",
+      actualAdSpend: "Actual ad spend per sale",
+      marketplaceAdsFee: "Marketplace ads fee (%)",
+      submit: "Analyze ad spend",
+      resultTitle: "Ad spend result",
+      resultDescription:
+        "See the allowable ad spend threshold first, then compare it against your current ad spend scenario.",
+      empty: "Run the calculator to see your allowable ad spend and required ROAS.",
+      thresholdTitle: "Ad spend threshold",
+      thresholdDescription:
+        "This is the maximum acquisition cost you can tolerate before profit falls below your target.",
+      actualScenarioTitle: "Actual ad spend scenario",
+      actualScenarioDescription:
+        "Use this card to check whether your current ad spend still preserves your target profit.",
+      feeContextTitle: "Marketplace fee context",
+      feeContextDescription:
+        "These marketplace-side fees are applied before external ad spend is subtracted from profit.",
+      profitBeforeAdSpend: "Profit before ad spend",
+      maxAdSpend: "Max ad spend",
+      requiredRoas: "Required ROAS",
+      breakEvenRoas: "Break-even ROAS",
+      actualRoas: "Actual ROAS",
+      profitAfterAdSpend: "Profit after ad spend",
+      marginAfterAdSpend: "Margin after ad spend",
+      targetProfitGap: "Profit vs target",
+      totalPlatformFees: "Total platform fees",
+      marketplaceFee: "Marketplace fee",
+      paymentFee: "Payment fee",
+      marketplaceAdsFeeValue: "Marketplace ads fee",
+      copyShareLink: "Copy share link",
+      copyResult: "Copy result",
+      notAvailable: "Not available",
+      warningNoBudgetTitle: "This listing does not support extra ad spend at your target profit.",
+      warningNoBudgetDescription:
+        "Raise the selling price, reduce costs, or lower the target profit before adding external ad spend.",
+      warningSpendTooHighTitle: "Your current ad spend is above the safe threshold.",
+      warningSpendTooHighDescription:
+        "Reduce ad spend or improve pricing before running this campaign if you want to keep the target profit.",
+      summaryTitleInfo: "How this calculator helps",
+      summary:
+        "This tool helps sellers translate listing economics into a clear ad-spend ceiling and ROAS threshold before they scale campaigns.",
+      highlights: [
+        "Separates marketplace-side ads fees from external ad spend per sale.",
+        "Shows the maximum ad spend that still preserves your target profit.",
+        "Calculates required ROAS and checks whether your current spend is still safe."
+      ],
+      exampleTitle: "Example ad-spend analysis",
+      exampleScenario:
+        "Analyze a listing sold for 100 with product cost 40, shipping 10, total platform fees of 15%, target profit 10, and actual ad spend of 15.",
+      exampleInputs: [
+        "Selling price = 100",
+        "Product cost = 40",
+        "Shipping = 10",
+        "Marketplace fee = 10%",
+        "Payment fee = 3%",
+        "Marketplace ads fee = 2%",
+        "Target profit = 10",
+        "Actual ad spend = 15"
+      ],
+      exampleResult:
+        "Profit before ad spend: $ 35.00 | Max ad spend: $ 25.00 | Required ROAS: 4.00x | Profit after ad spend: $ 20.00",
+      faqTitle: "Ad spend FAQ",
+      faqItems: [
+        {
+          question: "What does the ad spend / ROAS calculator do?",
+          answer:
+            "It estimates how much you can spend to acquire a sale, what ROAS you need, and whether a real ad spend scenario still protects your target profit."
+        },
+        {
+          question: "Does marketplace ads fee mean the same thing as ad spend per sale?",
+          answer:
+            "No. Marketplace ads fee is the percentage-based fee already charged on the sale by the platform. Ad spend per sale is the extra acquisition cost you want to test on top of that."
+        },
+        {
+          question: "What happens when max ad spend is zero?",
+          answer:
+            "It means the listing economics already fail to preserve your target profit before any extra external ad spend is added."
+        }
+      ],
+      shareSummary: {
+        title: "📣 {platform} ad spend / ROAS",
+        salePrice: "Selling price: {value}",
+        targetProfit: "Target profit: {value}",
+        profitBeforeAdSpend: "Profit before ad spend: {value}",
+        maxAdSpend: "Max ad spend: {value}",
+        requiredRoas: "Required ROAS: {value}",
+        actualAdSpend: "Actual ad spend: {value}",
+        actualProfit: "Profit after ad spend: {value}",
+        actualMargin: "Margin after ad spend: {value}",
+        link: "🔗 {value}"
+      },
+      notify: {
+        done: "Done!",
+        salePricePositive: "Selling price must be greater than 0",
         linkCopied: "Link copied!",
         resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
@@ -930,6 +1045,7 @@ export const messages = {
       calculators: "Calculadoras",
       compare: "Comparar",
       bundle: "Kits",
+      adSpend: "ROAS",
       discount: "Desconto",
       about: "Sobre",
       pages: "Páginas"
@@ -968,9 +1084,9 @@ export const messages = {
       openBreakEvenCalculatorFor: "Abrir calculadora de ponto de equilíbrio",
       whatIsTitle: "O que é o PriceZ?",
       whatIsDescription:
-        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio, modelar impacto de desconto, precificar kits e planejar seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+        "PriceZ é um hub de calculadoras para vendedores que precisam tomar decisões rápidas de preço. Use uma interface para estimar taxas da plataforma, conferir margem, encontrar o ponto de equilíbrio, modelar impacto de desconto, precificar kits, planejar gasto em anúncios e definir seu preço de venda para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
       toolsTitle: "Ferramentas",
-      toolsIntro: "Escolha uma calculadora de marketplace ou uma ferramenta mais ampla para comparação, descontos e kits:",
+      toolsIntro: "Escolha uma calculadora de marketplace ou uma ferramenta mais ampla para comparação, descontos, kits e anúncios:",
       compareToolTitle: "Calculadora de Comparação de Marketplaces",
       compareToolSummary:
         "Compare lucro, margem e impacto das taxas entre marketplaces com um único cenário de produto.",
@@ -979,6 +1095,10 @@ export const messages = {
       bundleToolSummary:
         "Monte kits e ofertas com vários itens, adicione frete compartilhado e estime o preço de venda necessário para atingir sua meta de lucro.",
       openBundleTool: "Precificar kit",
+      adSpendToolTitle: "Calculadora de Gasto em Anúncios / ROAS",
+      adSpendToolSummary:
+        "Estime quanto você pode gastar para adquirir uma venda, qual ROAS precisa atingir e se seu gasto atual ainda preserva o lucro.",
+      openAdSpendTool: "Planejar gasto em anúncios",
       discountToolTitle: "Calculadora de Impacto de Desconto",
       discountToolSummary:
         "Estime como uma campanha ou preço promocional altera lucro, taxas e margem antes de ativá-la.",
@@ -1010,9 +1130,9 @@ export const messages = {
       meta: {
         title: "PriceZ | Calculadoras inteligentes de precificação para marketplaces",
         description:
-          "PriceZ oferece calculadoras de taxa, lucro, ponto de equilíbrio, comparação, impacto de desconto e precificação de kits para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
+          "PriceZ oferece calculadoras de taxa, lucro, ponto de equilíbrio, comparação, impacto de desconto, precificação de kits e ROAS para Mercado Livre, Shopee, Amazon, Etsy e Shopify.",
         keywords:
-          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora impacto de desconto, calculadora de kit, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
+          "calculadora marketplace, calculadora amazon, calculadora ponto de equilíbrio, calculadora impacto de desconto, calculadora de kit, calculadora de roas, calculadora gasto em anúncios, calculadora shopee, calculadora etsy, calculadora shopify, calculadora mercado livre"
       }
     },
     comparison: {
@@ -1339,6 +1459,116 @@ export const messages = {
         done: "Concluído!",
         addAtLeastOneItem: "Adicione pelo menos um item ao kit.",
         invalidItem: "Cada item do kit precisa de nome, custo unitário válido e quantidade maior que 0.",
+        linkCopied: "Link copiado!",
+        resultCopied: "Resultado copiado!",
+        shareFailed: "Não foi possível copiar o link",
+        resultFailed: "Não foi possível copiar o resultado"
+      }
+    },
+    adSpend: {
+      pageTitle: "Calculadora de Gasto em Anúncios / ROAS",
+      pageDescription:
+        "Estime gasto máximo em anúncios, ROAS necessário e lucratividade após anúncios para anúncios de marketplace.",
+      formTitle: "Entradas de anúncios",
+      formDescription:
+        "Escolha um preset de marketplace ou informe suas próprias taxas, depois calcule quanto você pode gastar para adquirir uma venda sem perder sua meta de lucro.",
+      platformLabel: "Marketplace",
+      presetLabel: "Preset de taxas",
+      salePrice: "Preço de venda",
+      targetProfit: "Lucro alvo",
+      actualAdSpend: "Gasto real em anúncios por venda",
+      marketplaceAdsFee: "Taxa de anúncios do marketplace (%)",
+      submit: "Analisar gasto em anúncios",
+      resultTitle: "Resultado de anúncios",
+      resultDescription:
+        "Veja primeiro o limite aceitável de gasto em anúncios e depois compare com o seu cenário atual.",
+      empty: "Execute a calculadora para ver seu gasto máximo em anúncios e o ROAS necessário.",
+      thresholdTitle: "Limite de gasto em anúncios",
+      thresholdDescription:
+        "Este é o custo máximo de aquisição que você pode aceitar antes que o lucro fique abaixo da meta.",
+      actualScenarioTitle: "Cenário com gasto atual",
+      actualScenarioDescription:
+        "Use este cartão para conferir se o seu gasto atual em anúncios ainda preserva a meta de lucro.",
+      feeContextTitle: "Contexto das taxas da plataforma",
+      feeContextDescription:
+        "Estas taxas do marketplace são aplicadas antes de subtrair o gasto externo em anúncios do lucro.",
+      profitBeforeAdSpend: "Lucro antes dos anúncios",
+      maxAdSpend: "Gasto máximo em anúncios",
+      requiredRoas: "ROAS necessário",
+      breakEvenRoas: "ROAS de equilíbrio",
+      actualRoas: "ROAS atual",
+      profitAfterAdSpend: "Lucro após anúncios",
+      marginAfterAdSpend: "Margem após anúncios",
+      targetProfitGap: "Lucro vs meta",
+      totalPlatformFees: "Taxas totais da plataforma",
+      marketplaceFee: "Taxa do marketplace",
+      paymentFee: "Taxa de pagamento",
+      marketplaceAdsFeeValue: "Taxa de anúncios do marketplace",
+      copyShareLink: "Copiar link",
+      copyResult: "Copiar resultado",
+      notAvailable: "Indisponível",
+      warningNoBudgetTitle: "Este anúncio não suporta gasto extra em anúncios com a meta atual.",
+      warningNoBudgetDescription:
+        "Aumente o preço de venda, reduza custos ou diminua a meta de lucro antes de adicionar gasto externo em anúncios.",
+      warningSpendTooHighTitle: "Seu gasto atual em anúncios está acima do limite seguro.",
+      warningSpendTooHighDescription:
+        "Reduza o gasto em anúncios ou melhore a precificação antes de escalar a campanha se quiser manter a meta de lucro.",
+      summaryTitleInfo: "Como esta calculadora ajuda",
+      summary:
+        "Esta ferramenta ajuda vendedores a transformar a economia do anúncio em um teto claro de gasto em anúncios e em uma meta de ROAS antes de escalar campanhas.",
+      highlights: [
+        "Separa a taxa de anúncios do marketplace do gasto externo em anúncios por venda.",
+        "Mostra o gasto máximo em anúncios que ainda preserva sua meta de lucro.",
+        "Calcula o ROAS necessário e verifica se o gasto atual continua seguro."
+      ],
+      exampleTitle: "Exemplo de análise de anúncios",
+      exampleScenario:
+        "Analise um anúncio vendido por 100, com custo 40, frete 10, taxas totais da plataforma de 15%, lucro alvo 10 e gasto real em anúncios de 15.",
+      exampleInputs: [
+        "Preço de venda = 100",
+        "Custo do produto = 40",
+        "Frete = 10",
+        "Taxa do marketplace = 10%",
+        "Taxa de pagamento = 3%",
+        "Taxa de anúncios do marketplace = 2%",
+        "Lucro alvo = 10",
+        "Gasto real em anúncios = 15"
+      ],
+      exampleResult:
+        "Lucro antes dos anúncios: R$ 35,00 | Gasto máximo em anúncios: R$ 25,00 | ROAS necessário: 4,00x | Lucro após anúncios: R$ 20,00",
+      faqTitle: "FAQ de anúncios",
+      faqItems: [
+        {
+          question: "O que a calculadora de gasto em anúncios / ROAS faz?",
+          answer:
+            "Ela estima quanto você pode gastar para adquirir uma venda, qual ROAS precisa atingir e se um cenário real de gasto em anúncios ainda preserva sua meta de lucro."
+        },
+        {
+          question: "Taxa de anúncios do marketplace é a mesma coisa que gasto em anúncios por venda?",
+          answer:
+            "Não. A taxa de anúncios do marketplace é a cobrança percentual já aplicada sobre a venda pela plataforma. O gasto em anúncios por venda é o custo extra de aquisição que você quer testar por fora."
+        },
+        {
+          question: "O que significa quando o gasto máximo em anúncios é zero?",
+          answer:
+            "Significa que a economia do anúncio já não sustenta a meta de lucro antes mesmo de adicionar gasto externo em anúncios."
+        }
+      ],
+      shareSummary: {
+        title: "📣 Gasto em anúncios / ROAS - {platform}",
+        salePrice: "Preço de venda: {value}",
+        targetProfit: "Lucro alvo: {value}",
+        profitBeforeAdSpend: "Lucro antes dos anúncios: {value}",
+        maxAdSpend: "Gasto máximo em anúncios: {value}",
+        requiredRoas: "ROAS necessário: {value}",
+        actualAdSpend: "Gasto real em anúncios: {value}",
+        actualProfit: "Lucro após anúncios: {value}",
+        actualMargin: "Margem após anúncios: {value}",
+        link: "🔗 {value}"
+      },
+      notify: {
+        done: "Concluído!",
+        salePricePositive: "O preço de venda deve ser maior que 0",
         linkCopied: "Link copiado!",
         resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",
