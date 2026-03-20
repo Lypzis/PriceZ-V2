@@ -28,6 +28,11 @@
   status = 301
 
 [[redirects]]
+  from = "/fee-assumptions"
+  to = "/en/fee-assumptions"
+  status = 301
+
+[[redirects]]
   from = "/compare-marketplaces"
   to = "/en/compare-marketplaces"
   status = 301

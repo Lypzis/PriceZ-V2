@@ -37,6 +37,7 @@ export const messages = {
       compare: "Compare",
       bundle: "Bundle",
       adSpend: "ROAS",
+      feeAssumptions: "Fee assumptions",
       discount: "Discount",
       about: "About",
       pages: "Pages"
@@ -90,6 +91,10 @@ export const messages = {
       adSpendToolSummary:
         "Estimate how much you can spend to acquire a sale, what ROAS you need, and whether your current ad spend still protects profit.",
       openAdSpendTool: "Plan ad spend",
+      feeAssumptionsToolTitle: "Fee Assumption Tracker",
+      feeAssumptionsToolSummary:
+        "Review the current preset fee assumptions by marketplace, see when they were last reviewed, and jump into the matching calculators.",
+      openFeeAssumptionsTool: "Review fee assumptions",
       discountToolTitle: "Discount Impact Calculator",
       discountToolSummary:
         "Estimate how a planned campaign price or discount changes profit, fees, and margin before you launch it.",
@@ -454,6 +459,68 @@ export const messages = {
         resultCopied: "Result copied!",
         shareFailed: "Could not copy share link",
         resultFailed: "Could not copy result"
+      }
+    },
+    feeAssumptions: {
+      pageTitle: "Fee Assumption Tracker",
+      pageDescription:
+        "Review the current fee assumptions PriceZ uses for each marketplace preset, including last reviewed dates and links to the matching calculators.",
+      referenceTitle: "How to use this page",
+      referenceDescription:
+        "Use this reference page to understand the fee percentages behind each preset before running a calculator. These values are planning assumptions, not official marketplace guarantees.",
+      methodologyTitle: "Methodology",
+      methodologySummary:
+        "PriceZ uses a small set of practical preset fee mixes to help sellers estimate price, margin, and profit faster. Each preset is reviewed manually and may simplify marketplace policies.",
+      methodologyHighlights: [
+        "Preset percentages are references used for planning, not legal or official platform quotes.",
+        "Marketplace fee policies change over time, so always verify current platform rules before selling.",
+        "Preset calculator links let you start from the same assumption shown on this page."
+      ],
+      lastReviewed: "Last reviewed: {date}",
+      marketplaceFee: "Marketplace fee",
+      paymentFee: "Payment fee",
+      adsFee: "Ads fee",
+      totalFees: "Combined fees",
+      openPresetCalculator: "Open preset calculator",
+      faqTitle: "Fee assumption FAQ",
+      faqItems: [
+        {
+          question: "What does the fee assumption tracker show?",
+          answer:
+            "It lists the fee percentages PriceZ currently uses for each saved preset, along with assumption notes and the last reviewed date."
+        },
+        {
+          question: "Are these values official marketplace fees?",
+          answer:
+            "No. These are planning assumptions used inside PriceZ presets. They are useful starting points, but marketplace rules may change and should always be verified before selling."
+        },
+        {
+          question: "Why link each assumption to a calculator page?",
+          answer:
+            "This lets you move directly from the reference assumptions into a calculator that is already preloaded with the same fee mix."
+        }
+      ],
+      platforms: {
+        mercadoLivre: {
+          summary:
+            "Mercado Livre presets separate common Classico and Premium listing assumptions, with an optional ad-boost version for promoted visibility scenarios."
+        },
+        shopee: {
+          summary:
+            "Shopee presets model a standard fee mix, a higher-fee free-shipping participation scenario, and a simple ads-boost assumption."
+        },
+        amazon: {
+          summary:
+            "Amazon presets reflect a lower electronics referral-fee baseline, a broader general-category assumption, and a general-plus-ads scenario."
+        },
+        etsy: {
+          summary:
+            "Etsy presets combine transaction and payment-processing assumptions, with a separate version for sellers affected by Offsite Ads."
+        },
+        shopify: {
+          summary:
+            "Shopify presets focus on payment-processing differences across plan tiers instead of a marketplace referral-fee model."
+        }
       }
     },
     adSpend: {
@@ -1046,6 +1113,7 @@ export const messages = {
       compare: "Comparar",
       bundle: "Kits",
       adSpend: "ROAS",
+      feeAssumptions: "Premissas",
       discount: "Desconto",
       about: "Sobre",
       pages: "Páginas"
@@ -1099,6 +1167,10 @@ export const messages = {
       adSpendToolSummary:
         "Estime quanto você pode gastar para adquirir uma venda, qual ROAS precisa atingir e se seu gasto atual ainda preserva o lucro.",
       openAdSpendTool: "Planejar gasto em anúncios",
+      feeAssumptionsToolTitle: "Rastreador de Premissas de Taxas",
+      feeAssumptionsToolSummary:
+        "Revise as premissas atuais de taxas por marketplace, veja quando foram revisadas e abra as calculadoras correspondentes.",
+      openFeeAssumptionsTool: "Revisar premissas",
       discountToolTitle: "Calculadora de Impacto de Desconto",
       discountToolSummary:
         "Estime como uma campanha ou preço promocional altera lucro, taxas e margem antes de ativá-la.",
@@ -1463,6 +1535,68 @@ export const messages = {
         resultCopied: "Resultado copiado!",
         shareFailed: "Não foi possível copiar o link",
         resultFailed: "Não foi possível copiar o resultado"
+      }
+    },
+    feeAssumptions: {
+      pageTitle: "Rastreador de Premissas de Taxas",
+      pageDescription:
+        "Revise as premissas atuais de taxas que o PriceZ usa em cada preset de marketplace, incluindo datas de revisão e links para as calculadoras correspondentes.",
+      referenceTitle: "Como usar esta página",
+      referenceDescription:
+        "Use esta página de referência para entender os percentuais por trás de cada preset antes de executar uma calculadora. Esses valores são premissas de planejamento, não garantias oficiais do marketplace.",
+      methodologyTitle: "Metodologia",
+      methodologySummary:
+        "O PriceZ usa um pequeno conjunto de combinações práticas de taxas para ajudar vendedores a estimar preço, margem e lucro com mais rapidez. Cada preset é revisado manualmente e pode simplificar regras da plataforma.",
+      methodologyHighlights: [
+        "Os percentuais dos presets servem como referência de planejamento, não como citação oficial ou jurídica da plataforma.",
+        "As políticas de taxas mudam com o tempo, então sempre confirme as regras atuais antes de vender.",
+        "Os links dos presets levam você para calculadoras já carregadas com a mesma premissa mostrada aqui."
+      ],
+      lastReviewed: "Última revisão: {date}",
+      marketplaceFee: "Taxa do marketplace",
+      paymentFee: "Taxa de pagamento",
+      adsFee: "Taxa de anúncios",
+      totalFees: "Taxas combinadas",
+      openPresetCalculator: "Abrir calculadora do preset",
+      faqTitle: "FAQ das premissas",
+      faqItems: [
+        {
+          question: "O que o rastreador de premissas de taxas mostra?",
+          answer:
+            "Ele lista os percentuais de taxa que o PriceZ usa atualmente em cada preset salvo, junto com notas de premissa e a data da última revisão."
+        },
+        {
+          question: "Esses valores são taxas oficiais dos marketplaces?",
+          answer:
+            "Não. Essas são premissas de planejamento usadas nos presets do PriceZ. Elas são bons pontos de partida, mas as regras da plataforma podem mudar e devem sempre ser verificadas antes de vender."
+        },
+        {
+          question: "Por que cada premissa aponta para uma página de calculadora?",
+          answer:
+            "Isso permite ir direto da referência para uma calculadora já carregada com a mesma combinação de taxas."
+        }
+      ],
+      platforms: {
+        mercadoLivre: {
+          summary:
+            "Os presets do Mercado Livre separam premissas comuns de anúncios Clássico e Premium, com uma variação adicional para cenários com anúncios promovidos."
+        },
+        shopee: {
+          summary:
+            "Os presets da Shopee modelam uma estrutura padrão, um cenário com taxa maior para participação em frete grátis e uma premissa simples com impulso de anúncios."
+        },
+        amazon: {
+          summary:
+            "Os presets da Amazon refletem uma base menor para eletrônicos, uma premissa mais ampla para categoria geral e um cenário com categoria geral mais anúncios."
+        },
+        etsy: {
+          summary:
+            "Os presets da Etsy combinam premissas de taxa de transação e processamento de pagamento, com uma versão separada para vendedores afetados por Offsite Ads."
+        },
+        shopify: {
+          summary:
+            "Os presets da Shopify focam em diferenças de processamento de pagamento entre planos, em vez de uma taxa típica de marketplace."
+        }
       }
     },
     adSpend: {

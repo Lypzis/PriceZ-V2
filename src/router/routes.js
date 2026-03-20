@@ -8,6 +8,7 @@ const localizedChildren = [
   { path: "terms", component: () => import("pages/TermsOfServicePage.vue") },
   { path: "terms-of-service", redirect: (to) => `/${to.params.locale}/terms` },
   { path: "contact", component: () => import("pages/ContactPage.vue") },
+  { path: "fee-assumptions", component: () => import("pages/FeeAssumptionsPage.vue") },
   {
     path: "compare-marketplaces",
     component: () => import("pages/calculator/MarketplaceComparisonPage.vue")
@@ -79,6 +80,10 @@ const routes = [
   {
     path: "/contact",
     redirect: "/en/contact"
+  },
+  {
+    path: "/fee-assumptions",
+    redirect: "/en/fee-assumptions"
   },
   {
     path: "/:shortcut(ml|shp|amz|etsy|sfy)",

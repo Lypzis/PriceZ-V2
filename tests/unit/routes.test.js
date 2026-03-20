@@ -21,6 +21,11 @@ describe("router routes", () => {
     expect(bundleRoute).toBeTruthy()
   })
 
+  it("includes fee assumptions route", () => {
+    const feeAssumptionsRoute = getMainChildren().find((route) => route.path === "fee-assumptions")
+    expect(feeAssumptionsRoute).toBeTruthy()
+  })
+
   it("includes ad spend / ROAS route", () => {
     const adSpendRoute = getMainChildren().find((route) => route.path === "ad-spend-roas-calculator")
     expect(adSpendRoute).toBeTruthy()
@@ -67,6 +72,11 @@ describe("router routes", () => {
   it("redirects /bundle-pricing-calculator to localized bundle tool", () => {
     const redirectRoute = routes.find((route) => route.path === "/bundle-pricing-calculator")
     expect(redirectRoute?.redirect).toBe("/en/bundle-pricing-calculator")
+  })
+
+  it("redirects /fee-assumptions to localized fee-assumptions page", () => {
+    const redirectRoute = routes.find((route) => route.path === "/fee-assumptions")
+    expect(redirectRoute?.redirect).toBe("/en/fee-assumptions")
   })
 
   it("redirects /ad-spend-roas-calculator to localized ad-spend tool", () => {
