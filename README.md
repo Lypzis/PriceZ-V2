@@ -73,6 +73,7 @@ Primary localized routes:
 - `/en/contact`
 - `/en/compare-marketplaces`
 - `/en/bundle-pricing-calculator`
+- `/en/ad-spend-roas-calculator`
 - `/en/discount-impact-calculator`
 - `/en/calculators/:platform`
 - `/pt-br`
@@ -82,6 +83,7 @@ Primary localized routes:
 - `/pt-br/contact`
 - `/pt-br/compare-marketplaces`
 - `/pt-br/bundle-pricing-calculator`
+- `/pt-br/ad-spend-roas-calculator`
 - `/pt-br/discount-impact-calculator`
 - `/pt-br/calculators/:platform`
 
@@ -92,6 +94,7 @@ Legacy compatibility redirects:
 - `/contact` -> `/en/contact`
 - `/compare-marketplaces` -> `/en/compare-marketplaces`
 - `/bundle-pricing-calculator` -> `/en/bundle-pricing-calculator`
+- `/ad-spend-roas-calculator` -> `/en/ad-spend-roas-calculator`
 - `/discount-impact-calculator` -> `/en/discount-impact-calculator`
 - `/calculator/:platform` -> `/en/calculators/:platform`
 - `/ml`, `/shp`, `/amz`, `/etsy`, `/sfy` -> canonical calculator URLs
@@ -170,12 +173,20 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    - Route: `/:locale/bundle-pricing-calculator`
    - Implementation shape: `src/pages/calculator/BundlePricingPage.vue` plus a small helper in `src/utils/bundlePricing.js`, localized copy, static export, sitemap entry, and unit tests
 6. Ad spend / ROAS calculator
+   Status: shipped in v1.
    Helps sellers estimate allowable acquisition cost while protecting profit.
+   V1 scope:
+   - Inputs: marketplace, optional preset, sale price, product cost, shipping, marketplace fee, payment fee, marketplace ads fee, target profit, and optional actual ad spend
+   - Outputs: profit before ad spend, max ad spend, required ROAS, break-even ROAS, actual profit after ad spend, margin after ad spend, and fee breakdown
+   - Calculation model: reuse reverse calculator math for marketplace-side fees, then subtract external ad spend to model allowable acquisition cost
+   - UX: dedicated page with preset support, threshold summary, actual-spend scenario card, warnings when ad spend exceeds the target-profit threshold, and share link/result actions
+   - Route: `/:locale/ad-spend-roas-calculator`
+   - Implementation shape: `src/pages/calculator/AdSpendRoasPage.vue` plus shared helpers in `src/utils/adSpendRoas.js` and `src/utils/adSpendRoasShare.js`, localized copy, static export, sitemap entry, and unit tests
 7. Fee assumption tracker
    A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
 
 Current recommendation:
-- Observe `Bundle pricing calculator` usage before expanding it with target-margin mode, saved templates, or comparison-aware bundle pricing.
+- Observe `Bundle pricing calculator` and `Ad spend / ROAS calculator` usage before expanding either with more advanced scenarios.
 - Treat `feeBase: price | price+shipping` as a shared pricing-engine upgrade, not a single-tool patch, because it affects calculator, comparison, and discount-impact logic together.
 - Revisit whether `Break-even calculator` still needs a dedicated route, since the current single calculator already supports that intent.
 - Revisit follow-up improvements for `Marketplace comparison calculator` after initial usage feedback.

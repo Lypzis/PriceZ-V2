@@ -37,6 +37,7 @@ function buildLocalizedRoutes () {
     "contact",
     "compare-marketplaces",
     "bundle-pricing-calculator",
+    "ad-spend-roas-calculator",
     "discount-impact-calculator"
   ]
 
