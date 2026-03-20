@@ -187,6 +187,31 @@
             class="utility-tool-card"
           >
             <q-card-section>
+              <div class="text-h6">{{ t("home.feeAssumptionsToolTitle") }}</div>
+              <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
+                {{ t("home.feeAssumptionsToolSummary") }}
+              </p>
+            </q-card-section>
+
+            <q-separator />
+
+            <q-card-actions align="right">
+              <q-btn
+                flat
+                color="primary"
+                no-caps
+                :label="t('home.openFeeAssumptionsTool')"
+                :to="feeAssumptionsToolLink"
+              />
+            </q-card-actions>
+          </q-card>
+
+          <q-card
+            flat
+            bordered
+            class="utility-tool-card"
+          >
+            <q-card-section>
               <div class="text-h6">{{ t("home.discountToolTitle") }}</div>
               <p class="text-body2 text-grey-7 q-mt-sm q-mb-none">
                 {{ t("home.discountToolSummary") }}
@@ -263,6 +288,7 @@ const calculatorCards = computed(() =>
 const comparisonToolLink = computed(() => buildLocalizedPath(locale.value, "/compare-marketplaces"))
 const bundleToolLink = computed(() => buildLocalizedPath(locale.value, "/bundle-pricing-calculator"))
 const adSpendToolLink = computed(() => buildLocalizedPath(locale.value, "/ad-spend-roas-calculator"))
+const feeAssumptionsToolLink = computed(() => buildLocalizedPath(locale.value, "/fee-assumptions"))
 const discountToolLink = computed(() => buildLocalizedPath(locale.value, "/discount-impact-calculator"))
 const homeWebSiteSchema = computed(() =>
   buildWebSiteSchema({

@@ -71,6 +71,7 @@ Primary localized routes:
 - `/en/privacy-policy`
 - `/en/terms`
 - `/en/contact`
+- `/en/fee-assumptions`
 - `/en/compare-marketplaces`
 - `/en/bundle-pricing-calculator`
 - `/en/ad-spend-roas-calculator`
@@ -81,6 +82,7 @@ Primary localized routes:
 - `/pt-br/privacy-policy`
 - `/pt-br/terms`
 - `/pt-br/contact`
+- `/pt-br/fee-assumptions`
 - `/pt-br/compare-marketplaces`
 - `/pt-br/bundle-pricing-calculator`
 - `/pt-br/ad-spend-roas-calculator`
@@ -92,6 +94,7 @@ Legacy compatibility redirects:
 - `/privacy-policy` -> `/en/privacy-policy`
 - `/terms` -> `/en/terms`
 - `/contact` -> `/en/contact`
+- `/fee-assumptions` -> `/en/fee-assumptions`
 - `/compare-marketplaces` -> `/en/compare-marketplaces`
 - `/bundle-pricing-calculator` -> `/en/bundle-pricing-calculator`
 - `/ad-spend-roas-calculator` -> `/en/ad-spend-roas-calculator`
@@ -183,7 +186,15 @@ Next tool ideas, ordered by leverage and fit with the current pricing engine:
    - Route: `/:locale/ad-spend-roas-calculator`
    - Implementation shape: `src/pages/calculator/AdSpendRoasPage.vue` plus shared helpers in `src/utils/adSpendRoas.js` and `src/utils/adSpendRoasShare.js`, localized copy, static export, sitemap entry, and unit tests
 7. Fee assumption tracker
+   Status: shipped in v1.
    A tool/content hybrid page that shows current fee assumptions by platform, last reviewed date, and links into calculators.
+   V1 scope:
+   - Inputs: none, this is a reference page rather than an interactive calculator
+   - Outputs: marketplace sections, preset fee percentages, assumption notes, last reviewed dates, and links into the related preset calculators
+   - Calculation model: reuses the existing preset percentages from `src/data/calculators.js` and pairs them with editorial review metadata from a dedicated assumptions file
+   - UX: dedicated page with one section per marketplace, methodology notes, FAQ, and direct links into the relevant calculators
+   - Route: `/:locale/fee-assumptions`
+   - Implementation shape: `src/pages/FeeAssumptionsPage.vue` plus `src/data/feeAssumptions.js`, localized copy, static export, sitemap entry, and unit tests
 
 Current recommendation:
 - Observe `Bundle pricing calculator` and `Ad spend / ROAS calculator` usage before expanding either with more advanced scenarios.
