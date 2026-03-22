@@ -75,6 +75,19 @@ export const calculators = [
   }
 ]
 
+export function buildPresetSlug (presetOrId) {
+  const value = typeof presetOrId === "string" ? presetOrId : presetOrId?.slug || presetOrId?.id || ""
+
+  return String(value)
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/[\s_]+/g, "-")
+    .toLowerCase()
+}
+
+function buildPresetLookupKey (presetOrId) {
+  return buildPresetSlug(presetOrId).replace(/-/g, "")
+}
+
 export function getCalculatorBySlug (slug) {
   return calculators.find((calculator) => calculator.slug === String(slug || ""))
 }
@@ -87,10 +100,35 @@ export function getCalculatorPresetById (calculatorOrSlug, presetId) {
   return calculator?.presets.find((preset) => preset.id === String(presetId || "")) || null
 }
 
+export function getCalculatorPresetSlug (calculatorOrSlug, presetId) {
+  const preset = getCalculatorPresetById(calculatorOrSlug, presetId)
+  return preset ? buildPresetSlug(preset) : ""
+}
+
+export function resolveCalculatorPreset (calculatorOrSlug, presetRouteValue) {
+  const calculator = typeof calculatorOrSlug === "string"
+    ? getCalculatorBySlug(calculatorOrSlug)
+    : calculatorOrSlug
+
+  const rawValue = String(presetRouteValue || "")
+  if (!calculator || !rawValue) {
+    return null
+  }
+
+  const normalizedValue = buildPresetSlug(rawValue)
+  const lookupKey = buildPresetLookupKey(rawValue)
+
+  return calculator.presets.find((preset) =>
+    preset.id === rawValue ||
+    buildPresetSlug(preset) === normalizedValue ||
+    buildPresetLookupKey(preset) === lookupKey
+  ) || null
+}
+
 export function buildPresetCalculatorRoutes (locales = []) {
   return locales.flatMap((locale) =>
     calculators.flatMap((calculator) =>
-      calculator.presets.map((preset) => `/${locale}/calculators/${calculator.slug}/${preset.id}`)
+      calculator.presets.map((preset) => `/${locale}/calculators/${calculator.slug}/${buildPresetSlug(preset)}`)
     )
   )
 }
