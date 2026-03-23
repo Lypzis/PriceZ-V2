@@ -931,8 +931,10 @@ import { useSingleCalculator } from "src/composables/useSingleCalculator"
 import { useTargetMarginCalculator } from "src/composables/useTargetMarginCalculator"
 import {
   calculators,
+  getCalculatorPresetSlug,
   getCalculatorBySlug,
-  getCalculatorPresetById
+  getCalculatorPresetById,
+  resolveCalculatorPreset
 } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import { calculateMetrics } from "src/utils/calculatorMath"
@@ -987,7 +989,7 @@ const platform = computed(() => {
 const routePresetId = computed(() => String(route.params.preset || ""))
 const hasPresetRoute = computed(() => routePresetId.value.length > 0)
 const calculator = computed(() => getCalculatorBySlug(platform.value))
-const activePreset = computed(() => getCalculatorPresetById(calculator.value, routePresetId.value))
+const activePreset = computed(() => resolveCalculatorPreset(calculator.value, routePresetId.value))
 const calculatorPageAvailable = computed(() => Boolean(calculator.value) && (!hasPresetRoute.value || Boolean(activePreset.value)))
 
 const calculatorName = computed(() => {
@@ -1073,7 +1075,7 @@ const canonicalCalculatorPath = computed(() => {
     return route.path
   }
 
-  const suffix = activePreset.value ? `/${activePreset.value.id}` : ""
+  const suffix = activePreset.value ? `/${getCalculatorPresetSlug(calculator.value, activePreset.value.id)}` : ""
   return buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}${suffix}`)
 })
 const localizedHomePath = computed(() => buildLocalizedPath(locale.value, "/"))
@@ -1086,7 +1088,7 @@ const alternateCalculatorPaths = computed(() => {
     }
   }
 
-  const suffix = activePreset.value ? `/${activePreset.value.id}` : ""
+  const suffix = activePreset.value ? `/${getCalculatorPresetSlug(calculator.value, activePreset.value.id)}` : ""
 
   return {
     en: buildLocalizedPath("en", `/calculators/${calculator.value.slug}${suffix}`),
@@ -1837,10 +1839,33 @@ watch(
 )
 
 function syncStateFromRoute () {
+  if (normalizePresetRouteIfNeeded()) {
+    return
+  }
+
   calculatorMode.value = "single"
   syncSingleStateFromRoute()
   syncTargetMarginStateFromRoute()
   syncReverseStateFromRoute()
+}
+
+function normalizePresetRouteIfNeeded () {
+  if (!hasPresetRoute.value || !calculator.value || !activePreset.value) {
+    return false
+  }
+
+  const canonicalPresetSlug = getCalculatorPresetSlug(calculator.value, activePreset.value.id)
+  if (!canonicalPresetSlug || routePresetId.value === canonicalPresetSlug) {
+    return false
+  }
+
+  void router.replace({
+    path: buildLocalizedPath(locale.value, `/calculators/${calculator.value.slug}/${canonicalPresetSlug}`),
+    query: route.query,
+    hash: route.hash
+  })
+
+  return true
 }
 
 function syncSingleStateFromRoute () {
@@ -2278,7 +2303,7 @@ function buildPresetPagePath (presetId, targetLocale = locale.value) {
     return localizedHomePath.value
   }
 
-  return buildLocalizedPath(targetLocale, `/calculators/${calculator.value.slug}/${presetId}`)
+  return buildLocalizedPath(targetLocale, `/calculators/${calculator.value.slug}/${getCalculatorPresetSlug(calculator.value, presetId)}`)
 }
 
 function getPresetPageTitle (presetId) {

@@ -131,7 +131,7 @@ import { useMeta } from "quasar"
 import FAQSection from "src/components/FAQSection.vue"
 import PlatformInfo from "src/components/PlatformInfo.vue"
 import ToolLayout from "src/components/ToolLayout.vue"
-import { calculators } from "src/data/calculators"
+import { calculators, getCalculatorPresetSlug } from "src/data/calculators"
 import { feeAssumptions } from "src/data/feeAssumptions"
 import { useI18nText } from "src/i18n"
 import { buildLocalizedPath } from "src/utils/localeRouting"
@@ -177,7 +177,7 @@ const assumptionEntries = computed(() =>
           paymentFeePercent: preset.paymentFeePercent,
           adsFeePercent: preset.adsFeePercent,
           totalFeePercent: preset.feePercent + preset.paymentFeePercent + preset.adsFeePercent,
-          to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}/${preset.id}`)
+          to: buildLocalizedPath(locale.value, `/calculators/${calculator.slug}/${getCalculatorPresetSlug(calculator, preset.id)}`)
         }))
       }
     })

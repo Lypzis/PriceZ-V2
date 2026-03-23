@@ -53,6 +53,106 @@
   status = 301
 
 [[redirects]]
+  from = "/en/calculators/mercado-livre/premiumAds"
+  to = "/en/calculators/mercado-livre/premium-ads"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/mercado-livre/premiumads"
+  to = "/en/calculators/mercado-livre/premium-ads"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/shopee/freeShipping"
+  to = "/en/calculators/shopee/free-shipping"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/shopee/freeshipping"
+  to = "/en/calculators/shopee/free-shipping"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/shopee/adsBoost"
+  to = "/en/calculators/shopee/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/shopee/adsboost"
+  to = "/en/calculators/shopee/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/amazon/adsBoost"
+  to = "/en/calculators/amazon/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/amazon/adsboost"
+  to = "/en/calculators/amazon/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/etsy/offsiteAds"
+  to = "/en/calculators/etsy/offsite-ads"
+  status = 301
+
+[[redirects]]
+  from = "/en/calculators/etsy/offsiteads"
+  to = "/en/calculators/etsy/offsite-ads"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/mercado-livre/premiumAds"
+  to = "/pt-br/calculators/mercado-livre/premium-ads"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/mercado-livre/premiumads"
+  to = "/pt-br/calculators/mercado-livre/premium-ads"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/shopee/freeShipping"
+  to = "/pt-br/calculators/shopee/free-shipping"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/shopee/freeshipping"
+  to = "/pt-br/calculators/shopee/free-shipping"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/shopee/adsBoost"
+  to = "/pt-br/calculators/shopee/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/shopee/adsboost"
+  to = "/pt-br/calculators/shopee/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/amazon/adsBoost"
+  to = "/pt-br/calculators/amazon/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/amazon/adsboost"
+  to = "/pt-br/calculators/amazon/ads-boost"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/etsy/offsiteAds"
+  to = "/pt-br/calculators/etsy/offsite-ads"
+  status = 301
+
+[[redirects]]
+  from = "/pt-br/calculators/etsy/offsiteads"
+  to = "/pt-br/calculators/etsy/offsite-ads"
+  status = 301
+
+[[redirects]]
   from = "/calculators/:platform/:preset"
   to = "/en/calculators/:platform/:preset"
   status = 301

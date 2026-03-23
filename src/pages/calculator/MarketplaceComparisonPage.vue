@@ -330,7 +330,7 @@ import ExampleCalculation from "src/components/ExampleCalculation.vue"
 import FAQSection from "src/components/FAQSection.vue"
 import PlatformInfo from "src/components/PlatformInfo.vue"
 import ToolLayout from "src/components/ToolLayout.vue"
-import { calculators } from "src/data/calculators"
+import { calculators, getCalculatorPresetSlug } from "src/data/calculators"
 import { useI18nText } from "src/i18n"
 import { buildSalePriceSliderConfig } from "src/utils/comparisonSlider"
 import {
@@ -447,7 +447,7 @@ const comparisonCards = computed(() =>
       profitTone: getToneClass(entry.metrics.realizedProfit),
       marginTone: getToneClass(entry.metrics.profitMargin),
       isBest: entry.calculator.slug === bestComparisonSlug.value,
-      to: buildLocalizedPath(locale.value, `/calculators/${entry.calculator.slug}/${entry.preset.id}`)
+      to: buildLocalizedPath(locale.value, `/calculators/${entry.calculator.slug}/${getCalculatorPresetSlug(entry.calculator, entry.preset.id)}`)
     }
   })
 )
