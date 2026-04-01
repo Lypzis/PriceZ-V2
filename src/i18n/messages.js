@@ -898,6 +898,9 @@ export const messages = {
         recommendation:
           "Use this page when you want a faster baseline for {platform} pricing with about {totalFee} in combined percentage fees before manual edits.",
         snapshotTitle: "Preset snapshot",
+        fitTitle: "When this preset fits",
+        whenToUseTitle: "Use this preset if",
+        chooseInsteadTitle: "Choose another preset instead if",
         relatedTitle: "Related calculators",
         marketplaceBreakdown: "{value} marketplace fee",
         paymentBreakdown: "{value} payment fee",
@@ -948,6 +951,101 @@ export const messages = {
           premium: "Assumes a premium listing plan and excludes any extra fixed charges by price range.",
           premiumAds: "Adds a simple ad allowance on top of the premium plan as a planning assumption."
         },
+        presetPageContent: {
+          classico: {
+            scenario:
+              "This page works best when you want a lighter Mercado Livre fee baseline for standard listings and do not need premium exposure or extra ad spend in the first estimate.",
+            whenToUse: [
+              "You want a starting point closer to the lower Classico fee band.",
+              "You need a simpler baseline for standard listings before checking category-specific charges.",
+              "You are not modeling promoted visibility yet."
+            ],
+            chooseInstead: [
+              {
+                preset: "premium",
+                reason: "you need a higher-fee baseline for stronger listing placement"
+              },
+              {
+                preset: "premiumAds",
+                reason: "you want premium exposure plus a separate ads allowance"
+              }
+            ],
+            faq: [
+              {
+                question: "When should I use Mercado Livre Classico instead of Premium?",
+                answer:
+                  "Use Classico when you want a lower-fee planning baseline for standard listings and do not need the stronger exposure assumptions of Premium."
+              },
+              {
+                question: "Does the Mercado Livre Classico preset include fixed category charges?",
+                answer:
+                  "No. It is only a percentage-fee planning baseline, so any fixed charges by price range or category still need separate confirmation."
+              }
+            ]
+          },
+          premium: {
+            scenario:
+              "This preset is the stronger-exposure Mercado Livre baseline and is useful when you want pricing closer to premium listing economics without adding a separate ads allowance yet.",
+            whenToUse: [
+              "You want to price with a higher Mercado Livre fee band than Classico.",
+              "You need a baseline for stronger listing placement or premium exposure.",
+              "You do not need a separate ad-spend assumption on top of the premium fee yet."
+            ],
+            chooseInstead: [
+              {
+                preset: "classico",
+                reason: "you want the lower standard-listing fee baseline"
+              },
+              {
+                preset: "premiumAds",
+                reason: "you also want to model promoted visibility costs on top of premium"
+              }
+            ],
+            faq: [
+              {
+                question: "What changes between Mercado Livre Premium and Classico in PriceZ?",
+                answer:
+                  "Premium starts from a higher marketplace-fee assumption, which usually pushes the recommended price and break-even price above the Classico preset."
+              },
+              {
+                question: "Does Mercado Livre Premium already include ad spend?",
+                answer:
+                  "No. Premium models the higher premium listing fee baseline only. If you also want ad pressure, use the Premium + Ads preset instead."
+              }
+            ]
+          },
+          premiumAds: {
+            scenario:
+              "Use this preset when you want the premium Mercado Livre baseline plus a separate promoted-visibility allowance, making it the most conservative preset in this group.",
+            whenToUse: [
+              "You want to price for premium exposure and also reserve part of the sale for ads.",
+              "You need a stricter baseline than Premium alone.",
+              "You want to compare premium listings with and without a simple ads assumption."
+            ],
+            chooseInstead: [
+              {
+                preset: "premium",
+                reason: "you want the premium listing baseline without the extra ads allowance"
+              },
+              {
+                preset: "classico",
+                reason: "you want the lightest Mercado Livre fee starting point"
+              }
+            ],
+            faq: [
+              {
+                question: "What is different in Mercado Livre Premium + Ads?",
+                answer:
+                  "PriceZ keeps the higher Premium listing fee baseline and adds an extra ads percentage, so the preset shows a more conservative profitability scenario."
+              },
+              {
+                question: "Is Mercado Livre Premium + Ads an official Mercado Livre advertising rate?",
+                answer:
+                  "No. It is a planning assumption meant to show how promoted visibility can affect your margin and break-even price."
+              }
+            ]
+          }
+        },
         marketplaceInfo: {
           description:
             "Mercado Livre fees vary by listing type, category, and product price. In Brazil, official help docs indicate different ranges for Classico and Premium listings, plus possible fixed charges depending on product value and category.",
@@ -976,6 +1074,101 @@ export const messages = {
           standard: "Reference starting point for a common Shopee commission setup.",
           freeShipping: "Assumes participation in a fee-adding program such as free-shipping support.",
           adsBoost: "Uses a small ad allocation as a planning assumption, not an official rate."
+        },
+        presetPageContent: {
+          standard: {
+            scenario:
+              "This is the plain Shopee baseline for sellers who want to start from the standard commission model before layering free-shipping or ads assumptions on top.",
+            whenToUse: [
+              "You want the simplest Shopee fee baseline first.",
+              "You are not modeling free-shipping program costs yet.",
+              "You do not want ad spend pressure in the initial estimate."
+            ],
+            chooseInstead: [
+              {
+                preset: "freeShipping",
+                reason: "you participate in a fee-adding free-shipping program"
+              },
+              {
+                preset: "adsBoost",
+                reason: "you want to include a simple ads allowance in the scenario"
+              }
+            ],
+            faq: [
+              {
+                question: "When should I use Shopee Standard instead of Free Shipping Program?",
+                answer:
+                  "Use Standard when you want the base Shopee commission model without adding the extra fee pressure of a free-shipping program."
+              },
+              {
+                question: "Does the Shopee Standard preset include fixed per-item charges?",
+                answer:
+                  "No. It only presets the percentage-based baseline used in PriceZ. If fixed item charges matter, check them separately before pricing."
+              }
+            ]
+          },
+          freeShipping: {
+            scenario:
+              "This preset is meant for Shopee sellers who expect the extra fee pressure that often comes with participating in a free-shipping support program.",
+            whenToUse: [
+              "You already use a Shopee free-shipping support program.",
+              "You want to compare the base commission model against a higher-fee shipping-incentive scenario.",
+              "You need a more conservative Shopee pricing baseline than Standard."
+            ],
+            chooseInstead: [
+              {
+                preset: "standard",
+                reason: "you want the base Shopee commission baseline without extra program fees"
+              },
+              {
+                preset: "adsBoost",
+                reason: "you want to model advertising spend instead of the free-shipping program uplift"
+              }
+            ],
+            faq: [
+              {
+                question: "What does the Shopee Free Shipping Program preset change?",
+                answer:
+                  "It raises the total percentage-fee baseline so you can estimate prices and margins under a more expensive Shopee program scenario."
+              },
+              {
+                question: "Does the Free Shipping Program preset also include ads?",
+                answer:
+                  "No. It only reflects the higher free-shipping-program fee assumption. If you want ad pressure too, you need to adjust the calculator manually after loading the preset."
+              }
+            ]
+          },
+          adsBoost: {
+            scenario:
+              "This preset fits Shopee sellers who want to include a small ads budget on top of the standard commission model, making it useful for campaign-driven pricing tests.",
+            whenToUse: [
+              "You expect to pay for Shopee promotions or campaign traffic.",
+              "You want a more conservative baseline than Standard without using the Free Shipping Program scenario.",
+              "You want to compare a no-ads Shopee price against an ad-assisted one."
+            ],
+            chooseInstead: [
+              {
+                preset: "standard",
+                reason: "you want the same Shopee baseline without the ads allowance"
+              },
+              {
+                preset: "freeShipping",
+                reason: "your main extra cost is a shipping-support program rather than ads"
+              }
+            ],
+            faq: [
+              {
+                question: "What is included in the Shopee Ads Boost preset beyond Standard?",
+                answer:
+                  "PriceZ keeps the baseline Shopee commission and adds a small ads percentage so you can see how campaign spend changes profit and break-even pricing."
+              },
+              {
+                question: "Is the Shopee Ads Boost percentage an official Shopee ads rate?",
+                answer:
+                  "No. It is only a planning allowance used to simulate the effect of advertising on your pricing decisions."
+              }
+            ]
+          }
         },
         marketplaceInfo: {
           description:
@@ -1008,6 +1201,101 @@ export const messages = {
           general: "Assumes a common referral-fee band and excludes storage or fulfillment costs.",
           adsBoost: "Adds a small ad budget for planning, separate from Amazon category fees."
         },
+        presetPageContent: {
+          electronics: {
+            scenario:
+              "This page is best when you want an Amazon pricing baseline that starts below the general-category referral fee assumption and is closer to common electronics fee ranges.",
+            whenToUse: [
+              "You sell in an electronics-adjacent category and want a lower referral-fee planning baseline.",
+              "You need a faster first-pass estimate before checking the exact Amazon category rule.",
+              "You do not want to blend advertising spend into the preset yet."
+            ],
+            chooseInstead: [
+              {
+                preset: "general",
+                reason: "you need a broader baseline for standard categories outside electronics"
+              },
+              {
+                preset: "adsBoost",
+                reason: "you also want to model ad pressure on top of the general referral fee assumption"
+              }
+            ],
+            faq: [
+              {
+                question: "How is the Amazon Electronics preset different from General Category?",
+                answer:
+                  "It starts from a lower marketplace-fee assumption, so the recommended price and break-even price will usually come out lower than the General Category preset."
+              },
+              {
+                question: "Does the Amazon Electronics preset include FBA or storage costs?",
+                answer:
+                  "No. It only presets the percentage-based marketplace fee baseline used by PriceZ. Fulfillment, storage, and other Amazon-specific overhead still need to be modeled separately."
+              }
+            ]
+          },
+          general: {
+            scenario:
+              "This page is the broadest Amazon preset and works best when you want a standard referral-fee planning baseline for categories that do not need a lower electronics-style assumption.",
+            whenToUse: [
+              "You want a general Amazon pricing baseline before checking a category-specific table.",
+              "You need a safer middle-ground assumption than the lower Electronics preset.",
+              "You are not modeling separate ad pressure yet."
+            ],
+            chooseInstead: [
+              {
+                preset: "electronics",
+                reason: "your category usually sits closer to lower electronics-style referral fees"
+              },
+              {
+                preset: "adsBoost",
+                reason: "you want to layer a small advertising budget on top of the general referral fee baseline"
+              }
+            ],
+            faq: [
+              {
+                question: "When should I use Amazon General Category instead of Electronics?",
+                answer:
+                  "Use General Category when you need a broader referral-fee baseline for standard Amazon categories and do not want to start from the lower electronics assumption."
+              },
+              {
+                question: "Does the Amazon General Category preset include advertising or fulfillment costs?",
+                answer:
+                  "No. It models the general referral-fee assumption only. Ads, FBA, storage, and other operational costs need to be added separately if they matter for your listing."
+              }
+            ]
+          },
+          adsBoost: {
+            scenario:
+              "This preset is for Amazon sellers who want to price with a small advertising budget already included, so the calculator reflects both the general referral-fee baseline and campaign pressure.",
+            whenToUse: [
+              "You expect to spend on ads and want that pressure visible in profit and break-even calculations.",
+              "You need a more conservative planning price than the plain General Category preset.",
+              "You want to compare a no-ads baseline versus an ad-assisted Amazon scenario."
+            ],
+            chooseInstead: [
+              {
+                preset: "general",
+                reason: "you want the same category baseline without adding ad spend pressure"
+              },
+              {
+                preset: "electronics",
+                reason: "your listing is closer to lower electronics-style referral fees and you are not modeling ads"
+              }
+            ],
+            faq: [
+              {
+                question: "What changes when I use the Amazon General + Ads preset?",
+                answer:
+                  "PriceZ adds a small ads percentage on top of the general Amazon referral-fee baseline, which raises the required sale price and lowers projected profit compared with the plain General Category preset."
+              },
+              {
+                question: "Is the Amazon General + Ads preset an official Amazon ads rate?",
+                answer:
+                  "No. It is only a planning assumption for sellers who want to see how a modest ad budget changes pricing and break-even calculations."
+              }
+            ]
+          }
+        },
         marketplaceInfo: {
           description:
             "Amazon referral fees depend on product category and are charged on total sale price (item price, shipping, and gift wrap when applicable). Many categories use percentage rates with a minimum per-item charge.",
@@ -1033,6 +1321,62 @@ export const messages = {
         presetNotes: {
           standard: "Reference mix only and does not include listing renewals or special cases.",
           offsiteAds: "Assumes offsite ads are active and modeled as a simple extra percentage."
+        },
+        presetPageContent: {
+          standard: {
+            scenario:
+              "This preset is the default Etsy pricing baseline for sellers who want the standard transaction and payment-processing mix without adding Offsite Ads pressure.",
+            whenToUse: [
+              "You want a clean Etsy starting point before adding Offsite Ads.",
+              "You need to price typical Etsy orders using the standard fee mix.",
+              "You want to compare the default Etsy fee stack against an offsite-ads scenario."
+            ],
+            chooseInstead: [
+              {
+                preset: "offsiteAds",
+                reason: "you expect Offsite Ads to take an extra percentage from the sale"
+              }
+            ],
+            faq: [
+              {
+                question: "When should I use Etsy Standard instead of Offsite Ads?",
+                answer:
+                  "Use Standard when you want Etsy transaction and payment-processing fees without adding the extra percentage impact of Offsite Ads."
+              },
+              {
+                question: "Does the Etsy Standard preset include listing renewals or optional extras?",
+                answer:
+                  "No. It is a simplified planning mix focused on the common percentage fees. Listing renewals and special cases still need separate consideration."
+              }
+            ]
+          },
+          offsiteAds: {
+            scenario:
+              "This preset is for Etsy sellers who want to see how Offsite Ads changes their pricing, margin, and break-even point relative to the standard Etsy fee mix.",
+            whenToUse: [
+              "You participate in Offsite Ads or want to model that possibility conservatively.",
+              "You need to compare standard Etsy pricing against an ad-affected scenario.",
+              "You want to see how much the extra Etsy ad percentage changes your floor price."
+            ],
+            chooseInstead: [
+              {
+                preset: "standard",
+                reason: "you want the default Etsy fee stack without the added Offsite Ads percentage"
+              }
+            ],
+            faq: [
+              {
+                question: "What changes when I switch from Etsy Standard to Offsite Ads?",
+                answer:
+                  "PriceZ adds the Offsite Ads percentage on top of the standard Etsy fee mix, which usually raises the recommended price and lowers projected profit."
+              },
+              {
+                question: "Is the Etsy Offsite Ads preset guaranteed to match every order?",
+                answer:
+                  "No. It is a planning scenario. The preset is useful for testing how an additional Etsy ad percentage can affect your pricing before you confirm the exact program rules."
+              }
+            ]
+          }
         },
         marketplaceInfo: {
           description:
@@ -1062,6 +1406,101 @@ export const messages = {
           basic: "Focuses on payment processing only and excludes subscription or app costs.",
           grow: "Assumes a mid-tier plan with reduced card fees but no extra operating costs.",
           advanced: "Uses a lower processing rate and still excludes fixed platform overhead."
+        },
+        presetPageContent: {
+          basic: {
+            scenario:
+              "This page is the Shopify entry-plan baseline and is best when you want to model payment-processing costs without assuming lower card rates from higher plans.",
+            whenToUse: [
+              "You want the highest of the saved Shopify processing presets as a starting point.",
+              "You are pricing as if you are still on the entry Shopify plan.",
+              "You want to compare the entry plan against Grow or Advanced before changing platforms."
+            ],
+            chooseInstead: [
+              {
+                preset: "grow",
+                reason: "you already use a mid-tier Shopify plan with a lower card rate"
+              },
+              {
+                preset: "advanced",
+                reason: "you want the lowest saved Shopify processing assumption"
+              }
+            ],
+            faq: [
+              {
+                question: "When should I use Shopify Basic instead of Grow or Advanced?",
+                answer:
+                  "Use Basic when you want the entry-plan processing baseline and do not want to assume the lower card fees of the higher Shopify plans."
+              },
+              {
+                question: "Does the Shopify Basic preset include subscription or app costs?",
+                answer:
+                  "No. It only presets the payment-processing percentage. Subscription, app, and operating costs still need to be added separately if they matter to your pricing."
+              }
+            ]
+          },
+          grow: {
+            scenario:
+              "This preset fits sellers who want a Shopify mid-tier processing baseline that sits between the Basic and Advanced saved card-fee assumptions.",
+            whenToUse: [
+              "You want a lower payment-processing assumption than Basic.",
+              "You need a midpoint baseline between entry and advanced Shopify pricing.",
+              "You want to compare whether the lower card rate changes your profit floor meaningfully."
+            ],
+            chooseInstead: [
+              {
+                preset: "basic",
+                reason: "you want to stay with the higher entry-plan processing baseline"
+              },
+              {
+                preset: "advanced",
+                reason: "you want the lowest saved Shopify processing assumption"
+              }
+            ],
+            faq: [
+              {
+                question: "How is Shopify Grow different from Basic in PriceZ?",
+                answer:
+                  "Grow uses a slightly lower payment-processing percentage, so the recommended price and break-even point normally come out a bit lower than the Basic preset."
+              },
+              {
+                question: "Does Shopify Grow include non-payment operating costs?",
+                answer:
+                  "No. It only adjusts the saved payment-processing rate. Subscription and app overhead still need separate treatment."
+              }
+            ]
+          },
+          advanced: {
+            scenario:
+              "This is the lowest saved Shopify processing baseline in PriceZ and works best when you want to model pricing with the most favorable card-fee assumption among the built-in plans.",
+            whenToUse: [
+              "You want the lowest built-in Shopify processing assumption.",
+              "You need to see how much margin improves under the Advanced plan baseline.",
+              "You want the most optimistic saved Shopify card-fee starting point before adding other costs."
+            ],
+            chooseInstead: [
+              {
+                preset: "grow",
+                reason: "you want a mid-tier card-fee baseline instead of the lowest one"
+              },
+              {
+                preset: "basic",
+                reason: "you want the entry-plan processing assumption"
+              }
+            ],
+            faq: [
+              {
+                question: "What is the main effect of the Shopify Advanced preset?",
+                answer:
+                  "It uses the lowest saved payment-processing percentage among the Shopify presets, which usually lowers the required sale price and improves projected margin versus Basic and Grow."
+              },
+              {
+                question: "Does Shopify Advanced remove all fixed Shopify costs from pricing?",
+                answer:
+                  "No. The preset only changes the processing-rate assumption. Subscription, apps, shipping tools, and other operating overhead still need to be considered separately."
+              }
+            ]
+          }
         },
         marketplaceInfo: {
           description:
@@ -1974,6 +2413,9 @@ export const messages = {
         recommendation:
           "Use esta página quando quiser uma base mais rápida para precificar em {platform}, com cerca de {totalFee} em taxas percentuais combinadas antes de editar manualmente.",
         snapshotTitle: "Resumo do preset",
+        fitTitle: "Quando este preset faz sentido",
+        whenToUseTitle: "Use este preset se",
+        chooseInsteadTitle: "Escolha outro preset se",
         relatedTitle: "Calculadoras relacionadas",
         marketplaceBreakdown: "{value} de taxa do marketplace",
         paymentBreakdown: "{value} de taxa de pagamento",
@@ -2024,6 +2466,101 @@ export const messages = {
           premium: "Supõe um plano premium e não inclui cobranças fixas extras por faixa de preço.",
           premiumAds: "Adiciona uma reserva simples para anúncios sobre o plano premium como hipótese."
         },
+        presetPageContent: {
+          classico: {
+            scenario:
+              "Esta página funciona melhor quando você quer uma base mais leve de taxas do Mercado Livre para anúncios padrão e não precisa de exposição premium nem de um orçamento extra de anúncios na primeira estimativa.",
+            whenToUse: [
+              "Você quer um ponto de partida mais próximo da faixa menor de taxas do Clássico.",
+              "Você precisa de uma base mais simples para anúncios padrão antes de conferir cobranças específicas da categoria.",
+              "Você ainda não está modelando visibilidade promovida."
+            ],
+            chooseInstead: [
+              {
+                preset: "premium",
+                reason: "você precisa de uma base com taxa maior para melhor posicionamento"
+              },
+              {
+                preset: "premiumAds",
+                reason: "você quer exposição premium com uma reserva separada para anúncios"
+              }
+            ],
+            faq: [
+              {
+                question: "Quando devo usar Mercado Livre Clássico em vez de Premium?",
+                answer:
+                  "Use Clássico quando quiser uma base de taxas menor para anúncios padrão e não precisar das hipóteses de exposição mais forte do Premium."
+              },
+              {
+                question: "O preset Mercado Livre Clássico inclui cobranças fixas por categoria?",
+                answer:
+                  "Não. Ele é apenas uma base percentual de planejamento. Cobranças fixas por faixa de preço ou categoria ainda precisam ser confirmadas separadamente."
+              }
+            ]
+          },
+          premium: {
+            scenario:
+              "Este preset é a base de maior exposição do Mercado Livre e funciona melhor quando você quer simular um cenário premium sem ainda adicionar uma reserva separada para anúncios.",
+            whenToUse: [
+              "Você quer precificar com uma faixa de taxa maior do que a do Clássico.",
+              "Você precisa de uma base para melhor posicionamento ou exposição premium.",
+              "Você ainda não precisa somar uma hipótese separada de anúncios sobre a taxa premium."
+            ],
+            chooseInstead: [
+              {
+                preset: "classico",
+                reason: "você quer a base mais leve de taxa para anúncios padrão"
+              },
+              {
+                preset: "premiumAds",
+                reason: "você também quer modelar custo de visibilidade promovida sobre o Premium"
+              }
+            ],
+            faq: [
+              {
+                question: "O que muda entre Mercado Livre Premium e Clássico no PriceZ?",
+                answer:
+                  "O Premium começa com uma hipótese maior de taxa do marketplace, então o preço recomendado e o ponto de equilíbrio normalmente ficam acima do preset Clássico."
+              },
+              {
+                question: "Mercado Livre Premium já inclui gasto com anúncios?",
+                answer:
+                  "Não. Premium modela apenas a base maior de taxa do anúncio premium. Se você também quiser pressão de anúncios, use o preset Premium + Anúncios."
+              }
+            ]
+          },
+          premiumAds: {
+            scenario:
+              "Use este preset quando quiser a base premium do Mercado Livre somada a uma reserva separada para visibilidade promovida, tornando-o o preset mais conservador deste grupo.",
+            whenToUse: [
+              "Você quer precificar para exposição premium e também reservar parte da venda para anúncios.",
+              "Você precisa de uma base mais rígida do que Premium sozinho.",
+              "Você quer comparar anúncios premium com e sem uma hipótese simples de anúncios."
+            ],
+            chooseInstead: [
+              {
+                preset: "premium",
+                reason: "você quer a base premium sem a reserva extra de anúncios"
+              },
+              {
+                preset: "classico",
+                reason: "você quer o ponto de partida mais leve do Mercado Livre"
+              }
+            ],
+            faq: [
+              {
+                question: "O que muda no Mercado Livre Premium + Anúncios?",
+                answer:
+                  "O PriceZ mantém a base maior de taxa do Premium e adiciona um percentual extra de anúncios, criando um cenário de lucratividade mais conservador."
+              },
+              {
+                question: "Mercado Livre Premium + Anúncios é uma taxa oficial de publicidade do Mercado Livre?",
+                answer:
+                  "Não. É apenas uma hipótese de planejamento para mostrar como a visibilidade promovida pode afetar margem e ponto de equilíbrio."
+              }
+            ]
+          }
+        },
         marketplaceInfo: {
           description:
             "As taxas do Mercado Livre variam por tipo de anúncio, categoria e valor do produto. No Brasil, as páginas oficiais indicam faixas diferentes para Clássico e Premium, além de possíveis custos fixos conforme faixa de preço e categoria.",
@@ -2052,6 +2589,101 @@ export const messages = {
           standard: "Ponto de partida de referência para uma configuração comum de comissão da Shopee.",
           freeShipping: "Supõe participação em um programa que adiciona taxa, como frete grátis.",
           adsBoost: "Usa uma pequena reserva de anúncios como hipótese de planejamento, não taxa oficial."
+        },
+        presetPageContent: {
+          standard: {
+            scenario:
+              "Esta é a base simples da Shopee para quem quer começar pela comissão padrão antes de adicionar hipóteses de frete grátis ou anúncios.",
+            whenToUse: [
+              "Você quer começar pela base mais simples de taxas da Shopee.",
+              "Você ainda não está modelando custos de programa de frete grátis.",
+              "Você não quer incluir pressão de anúncios na estimativa inicial."
+            ],
+            chooseInstead: [
+              {
+                preset: "freeShipping",
+                reason: "você participa de um programa de frete grátis que adiciona taxa"
+              },
+              {
+                preset: "adsBoost",
+                reason: "você quer incluir uma reserva simples para anúncios no cenário"
+              }
+            ],
+            faq: [
+              {
+                question: "Quando devo usar Shopee Padrão em vez de Programa de Frete Grátis?",
+                answer:
+                  "Use Padrão quando quiser a comissão base da Shopee sem adicionar a pressão extra de taxas de um programa de frete grátis."
+              },
+              {
+                question: "O preset Shopee Padrão inclui taxas fixas por item?",
+                answer:
+                  "Não. Ele apenas define a base percentual usada no PriceZ. Se taxas fixas por item forem relevantes, você ainda deve conferi-las separadamente."
+              }
+            ]
+          },
+          freeShipping: {
+            scenario:
+              "Este preset é voltado para vendedores da Shopee que esperam a pressão extra de taxas que costuma acompanhar programas de apoio ao frete grátis.",
+            whenToUse: [
+              "Você já usa algum programa de apoio ao frete grátis da Shopee.",
+              "Você quer comparar a comissão base com um cenário de taxas mais altas por incentivo de frete.",
+              "Você precisa de uma base mais conservadora do que o preset Padrão."
+            ],
+            chooseInstead: [
+              {
+                preset: "standard",
+                reason: "você quer a base de comissão sem o acréscimo do programa de frete grátis"
+              },
+              {
+                preset: "adsBoost",
+                reason: "seu principal custo extra é anúncio, e não um programa de frete"
+              }
+            ],
+            faq: [
+              {
+                question: "O que o preset Shopee Programa de Frete Grátis altera?",
+                answer:
+                  "Ele aumenta a base de taxas percentuais para que você estime preços e margens em um cenário mais caro de programa da Shopee."
+              },
+              {
+                question: "O preset Programa de Frete Grátis também inclui anúncios?",
+                answer:
+                  "Não. Ele reflete apenas a hipótese maior de taxa do programa. Se você quiser pressão de anúncios também, terá de ajustar a calculadora manualmente depois."
+              }
+            ]
+          },
+          adsBoost: {
+            scenario:
+              "Este preset combina com vendedores da Shopee que querem incluir um pequeno orçamento de anúncios sobre a comissão padrão, o que o torna útil para testar preços voltados a campanhas.",
+            whenToUse: [
+              "Você espera pagar por promoções ou tráfego de campanha na Shopee.",
+              "Você quer uma base mais conservadora do que o preset Padrão sem usar o cenário de Frete Grátis.",
+              "Você quer comparar um preço sem anúncios com outro apoiado por anúncios."
+            ],
+            chooseInstead: [
+              {
+                preset: "standard",
+                reason: "você quer a mesma base da Shopee sem a reserva de anúncios"
+              },
+              {
+                preset: "freeShipping",
+                reason: "seu custo extra principal vem de um programa de frete grátis, não de anúncios"
+              }
+            ],
+            faq: [
+              {
+                question: "O que o preset Shopee Impulso de Anúncios inclui além do Padrão?",
+                answer:
+                  "O PriceZ mantém a comissão base da Shopee e soma um pequeno percentual de anúncios, para que você veja como o gasto de campanha altera lucro e ponto de equilíbrio."
+              },
+              {
+                question: "O percentual do preset Shopee Impulso de Anúncios é uma taxa oficial da Shopee?",
+                answer:
+                  "Não. É apenas uma reserva de planejamento usada para simular o efeito dos anúncios nas decisões de precificação."
+              }
+            ]
+          }
         },
         marketplaceInfo: {
           description:
@@ -2084,6 +2716,101 @@ export const messages = {
           general: "Supõe uma faixa comum de comissão e não inclui armazenagem ou fulfillment.",
           adsBoost: "Adiciona um pequeno orçamento de anúncios separado das taxas da categoria."
         },
+        presetPageContent: {
+          electronics: {
+            scenario:
+              "Esta página funciona melhor quando você quer uma base de precificação da Amazon abaixo da comissão da categoria geral e mais próxima de faixas comuns para eletrônicos.",
+            whenToUse: [
+              "Você vende em uma categoria próxima de eletrônicos e quer uma base com comissão menor.",
+              "Você precisa de uma estimativa inicial rápida antes de conferir a regra exata da categoria na Amazon.",
+              "Você ainda não quer incluir gasto com anúncios no preset."
+            ],
+            chooseInstead: [
+              {
+                preset: "general",
+                reason: "você precisa de uma base mais ampla para categorias padrão fora de eletrônicos"
+              },
+              {
+                preset: "adsBoost",
+                reason: "você também quer simular pressão de anúncios sobre a base geral de comissão"
+              }
+            ],
+            faq: [
+              {
+                question: "Qual é a diferença entre o preset Amazon Eletrônicos e Categoria Geral?",
+                answer:
+                  "Ele começa com uma hipótese menor de taxa do marketplace, então o preço recomendado e o ponto de equilíbrio costumam ficar abaixo do preset Categoria Geral."
+              },
+              {
+                question: "O preset Amazon Eletrônicos inclui FBA ou custos de armazenagem?",
+                answer:
+                  "Não. Ele apenas define a base percentual de taxa usada pelo PriceZ. Fulfillment, armazenagem e outros custos específicos da Amazon ainda precisam ser considerados separadamente."
+              }
+            ]
+          },
+          general: {
+            scenario:
+              "Esta é a base mais ampla da Amazon e funciona melhor quando você quer uma referência padrão de comissão para categorias que não precisam da hipótese menor de eletrônicos.",
+            whenToUse: [
+              "Você quer uma base geral de precificação da Amazon antes de consultar uma tabela específica de categoria.",
+              "Você precisa de uma hipótese mais conservadora do que o preset Eletrônicos.",
+              "Você ainda não está modelando pressão de anúncios separadamente."
+            ],
+            chooseInstead: [
+              {
+                preset: "electronics",
+                reason: "sua categoria costuma ficar mais próxima de taxas menores de eletrônicos"
+              },
+              {
+                preset: "adsBoost",
+                reason: "você quer somar um pequeno orçamento de anúncios à base geral de comissão"
+              }
+            ],
+            faq: [
+              {
+                question: "Quando devo usar Amazon Categoria Geral em vez de Eletrônicos?",
+                answer:
+                  "Use Categoria Geral quando precisar de uma base mais ampla de comissão para categorias padrão da Amazon e não quiser começar com a hipótese menor de eletrônicos."
+              },
+              {
+                question: "O preset Amazon Categoria Geral inclui anúncios ou fulfillment?",
+                answer:
+                  "Não. Ele modela apenas a hipótese geral de comissão. Anúncios, FBA, armazenagem e outros custos operacionais precisam ser adicionados separadamente se forem relevantes para seu anúncio."
+              }
+            ]
+          },
+          adsBoost: {
+            scenario:
+              "Este preset é para vendedores da Amazon que querem precificar já incluindo um pequeno orçamento de anúncios, para que a calculadora reflita a base geral de comissão junto com a pressão de campanha.",
+            whenToUse: [
+              "Você espera gastar com anúncios e quer enxergar esse impacto no lucro e no ponto de equilíbrio.",
+              "Você precisa de um preço de planejamento mais conservador do que no preset Categoria Geral.",
+              "Você quer comparar um cenário sem anúncios com um cenário da Amazon apoiado por anúncios."
+            ],
+            chooseInstead: [
+              {
+                preset: "general",
+                reason: "você quer a mesma base de categoria sem adicionar pressão de anúncios"
+              },
+              {
+                preset: "electronics",
+                reason: "seu anúncio está mais próximo de taxas menores de eletrônicos e você não quer modelar anúncios"
+              }
+            ],
+            faq: [
+              {
+                question: "O que muda ao usar o preset Amazon Geral + Anúncios?",
+                answer:
+                  "O PriceZ adiciona um pequeno percentual de anúncios sobre a base geral de comissão da Amazon, o que eleva o preço necessário e reduz o lucro projetado em relação ao preset Categoria Geral."
+              },
+              {
+                question: "O preset Amazon Geral + Anúncios é uma taxa oficial de anúncios da Amazon?",
+                answer:
+                  "Não. É apenas uma hipótese de planejamento para vendedores que querem ver como um orçamento modesto de anúncios afeta a precificação e o ponto de equilíbrio."
+              }
+            ]
+          }
+        },
         marketplaceInfo: {
           description:
             "As taxas de comissão da Amazon dependem da categoria e são cobradas sobre o valor total da venda (produto, frete e embrulho quando aplicável). Muitas categorias usam percentual com valor mínimo por item.",
@@ -2109,6 +2836,62 @@ export const messages = {
         presetNotes: {
           standard: "Mistura de referência que não inclui renovações de anúncio nem casos especiais.",
           offsiteAds: "Supõe Offsite Ads ativo e modelado como um percentual adicional simples."
+        },
+        presetPageContent: {
+          standard: {
+            scenario:
+              "Este preset é a base padrão do Etsy para quem quer trabalhar com a combinação normal de taxa de transação e processamento, sem adicionar a pressão de Offsite Ads.",
+            whenToUse: [
+              "Você quer um ponto de partida limpo no Etsy antes de somar Offsite Ads.",
+              "Você precisa precificar pedidos comuns usando a combinação padrão de taxas do Etsy.",
+              "Você quer comparar a pilha padrão do Etsy com um cenário afetado por anúncios."
+            ],
+            chooseInstead: [
+              {
+                preset: "offsiteAds",
+                reason: "você espera que Offsite Ads adicione um percentual extra sobre a venda"
+              }
+            ],
+            faq: [
+              {
+                question: "Quando devo usar Etsy Padrão em vez de Offsite Ads?",
+                answer:
+                  "Use Padrão quando quiser as taxas de transação e processamento do Etsy sem adicionar o impacto percentual extra de Offsite Ads."
+              },
+              {
+                question: "O preset Etsy Padrão inclui renovações de anúncio ou extras opcionais?",
+                answer:
+                  "Não. É uma mistura simplificada de planejamento focada nas taxas percentuais mais comuns. Renovações e casos especiais ainda precisam ser avaliados separadamente."
+              }
+            ]
+          },
+          offsiteAds: {
+            scenario:
+              "Este preset é para vendedores do Etsy que querem ver como Offsite Ads altera preço, margem e ponto de equilíbrio em relação à mistura padrão de taxas.",
+            whenToUse: [
+              "Você participa de Offsite Ads ou quer modelar essa possibilidade de forma conservadora.",
+              "Você precisa comparar a precificação padrão do Etsy com um cenário afetado por anúncios.",
+              "Você quer enxergar quanto o percentual extra do Etsy altera seu preço mínimo."
+            ],
+            chooseInstead: [
+              {
+                preset: "standard",
+                reason: "você quer a pilha padrão de taxas do Etsy sem o percentual adicional de Offsite Ads"
+              }
+            ],
+            faq: [
+              {
+                question: "O que muda quando troco Etsy Padrão por Offsite Ads?",
+                answer:
+                  "O PriceZ adiciona o percentual de Offsite Ads sobre a mistura padrão de taxas do Etsy, o que normalmente aumenta o preço recomendado e reduz o lucro projetado."
+              },
+              {
+                question: "O preset Etsy Offsite Ads garante o valor exato de toda venda?",
+                answer:
+                  "Não. É um cenário de planejamento. Ele serve para testar como um percentual adicional de anúncios do Etsy pode afetar sua precificação antes de confirmar a regra exata do programa."
+              }
+            ]
+          }
         },
         marketplaceInfo: {
           description:
@@ -2138,6 +2921,101 @@ export const messages = {
           basic: "Foca apenas no processamento de pagamento e não inclui assinatura nem apps.",
           grow: "Supõe um plano intermediário com menor taxa de cartão, sem outros custos operacionais.",
           advanced: "Usa uma taxa menor de processamento e ainda exclui custos fixos da plataforma."
+        },
+        presetPageContent: {
+          basic: {
+            scenario:
+              "Esta página é a base do plano inicial do Shopify e funciona melhor quando você quer modelar o custo de processamento sem assumir taxas menores de cartão dos planos superiores.",
+            whenToUse: [
+              "Você quer começar pela maior das taxas salvas de processamento do Shopify.",
+              "Você está precificando como se ainda estivesse no plano inicial do Shopify.",
+              "Você quer comparar o plano inicial com Grow ou Advanced antes de mudar de plano."
+            ],
+            chooseInstead: [
+              {
+                preset: "grow",
+                reason: "você já usa um plano intermediário com taxa menor de cartão"
+              },
+              {
+                preset: "advanced",
+                reason: "você quer a menor hipótese salva de processamento do Shopify"
+              }
+            ],
+            faq: [
+              {
+                question: "Quando devo usar Shopify Basic em vez de Grow ou Advanced?",
+                answer:
+                  "Use Basic quando quiser a base de processamento do plano inicial e não quiser assumir as taxas menores de cartão dos planos superiores do Shopify."
+              },
+              {
+                question: "O preset Shopify Basic inclui assinatura ou custos de apps?",
+                answer:
+                  "Não. Ele apenas define o percentual de processamento. Assinatura, apps e custos operacionais ainda precisam ser adicionados separadamente se forem relevantes."
+              }
+            ]
+          },
+          grow: {
+            scenario:
+              "Este preset atende vendedores que querem uma base intermediária de processamento do Shopify, posicionada entre Basic e Advanced nas hipóteses salvas de taxa de cartão.",
+            whenToUse: [
+              "Você quer uma hipótese de processamento menor do que a do Basic.",
+              "Você precisa de um ponto intermediário entre a precificação de entrada e a avançada do Shopify.",
+              "Você quer avaliar se a taxa menor de cartão muda de forma relevante sua margem mínima."
+            ],
+            chooseInstead: [
+              {
+                preset: "basic",
+                reason: "você quer manter a hipótese maior de processamento do plano inicial"
+              },
+              {
+                preset: "advanced",
+                reason: "você quer a menor hipótese salva de processamento do Shopify"
+              }
+            ],
+            faq: [
+              {
+                question: "Como o Shopify Grow difere do Basic no PriceZ?",
+                answer:
+                  "Grow usa um percentual um pouco menor de processamento, então o preço recomendado e o ponto de equilíbrio normalmente ficam um pouco abaixo do preset Basic."
+              },
+              {
+                question: "Shopify Grow inclui custos operacionais além do pagamento?",
+                answer:
+                  "Não. Ele apenas ajusta a taxa salva de processamento. Assinatura e overhead de apps continuam fora do preset."
+              }
+            ]
+          },
+          advanced: {
+            scenario:
+              "Esta é a menor base salva de processamento do Shopify no PriceZ e funciona melhor quando você quer precificar com a hipótese mais favorável de taxa de cartão entre os planos embutidos.",
+            whenToUse: [
+              "Você quer a menor hipótese embutida de processamento do Shopify.",
+              "Você precisa ver quanto a margem melhora sob a base do plano Advanced.",
+              "Você quer o ponto de partida mais otimista de taxa de cartão antes de somar outros custos."
+            ],
+            chooseInstead: [
+              {
+                preset: "grow",
+                reason: "você quer uma base intermediária de taxa de cartão em vez da menor"
+              },
+              {
+                preset: "basic",
+                reason: "você quer a hipótese de processamento do plano inicial"
+              }
+            ],
+            faq: [
+              {
+                question: "Qual é o principal efeito do preset Shopify Advanced?",
+                answer:
+                  "Ele usa o menor percentual salvo de processamento entre os presets do Shopify, o que normalmente reduz o preço necessário e melhora a margem projetada em relação a Basic e Grow."
+              },
+              {
+                question: "Shopify Advanced elimina todos os custos fixos da operação?",
+                answer:
+                  "Não. O preset apenas muda a hipótese de taxa de processamento. Assinatura, apps, ferramentas de frete e outros custos ainda precisam ser considerados separadamente."
+              }
+            ]
+          }
         },
         marketplaceInfo: {
           description:

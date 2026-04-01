@@ -863,6 +863,58 @@
         </q-card-section>
       </q-card>
 
+      <q-card
+        v-if="presetScenarioText || presetWhenToUseItems.length || presetAlternativeCards.length"
+        flat
+        bordered
+        class="q-mb-md"
+      >
+        <q-card-section>
+          <div class="text-h6 q-mb-sm">{{ t("calculator.presetPage.fitTitle") }}</div>
+          <p
+            v-if="presetScenarioText"
+            class="text-body2 text-grey-7 q-mt-none q-mb-md"
+          >
+            {{ presetScenarioText }}
+          </p>
+
+          <div
+            v-if="presetWhenToUseItems.length"
+            class="q-mb-md"
+          >
+            <div class="text-subtitle2 q-mb-sm">{{ t("calculator.presetPage.whenToUseTitle") }}</div>
+            <div class="column q-gutter-sm">
+              <div
+                v-for="item in presetWhenToUseItems"
+                :key="item"
+                class="text-body2 text-grey-8"
+              >
+                {{ item }}
+              </div>
+            </div>
+          </div>
+
+          <div v-if="presetAlternativeCards.length">
+            <div class="text-subtitle2 q-mb-sm">{{ t("calculator.presetPage.chooseInsteadTitle") }}</div>
+            <div class="column q-gutter-sm">
+              <div
+                v-for="card in presetAlternativeCards"
+                :key="card.path"
+                class="text-body2 text-grey-8"
+              >
+                <RouterLink
+                  :to="card.path"
+                  class="preset-link text-weight-medium"
+                >
+                  {{ card.title }}
+                </RouterLink>
+                <span>{{ `: ${card.reason}` }}</span>
+              </div>
+            </div>
+          </div>
+        </q-card-section>
+      </q-card>
+
       <div class="text-h6 q-mb-sm">{{ t("calculator.presetPage.relatedTitle") }}</div>
       <div class="preset-link-grid">
         <q-card
@@ -1245,6 +1297,69 @@ const presetRecommendationText = computed(() => {
     preset: presetLabel.value,
     totalFee: formatCompactPercent(presetTotalFeePercent.value)
   })
+})
+const presetContent = computed(() => {
+  if (!calculator.value || !activePreset.value) {
+    return null
+  }
+
+  const value = tm(`calculators.${calculator.value.key}.presetPageContent.${activePreset.value.id}`)
+  return value && typeof value === "object" && !Array.isArray(value) ? value : null
+})
+const presetScenarioText = computed(() =>
+  presetContent.value && typeof presetContent.value.scenario === "string"
+    ? presetContent.value.scenario
+    : ""
+)
+const presetWhenToUseItems = computed(() =>
+  Array.isArray(presetContent.value?.whenToUse)
+    ? presetContent.value.whenToUse.filter((item) => typeof item === "string" && item.length > 0)
+    : []
+)
+const presetAlternativeCards = computed(() => {
+  if (!calculator.value || !Array.isArray(presetContent.value?.chooseInstead)) {
+    return []
+  }
+
+  return presetContent.value.chooseInstead
+    .map((item) => {
+      if (!item || typeof item !== "object") {
+        return null
+      }
+
+      const presetId = typeof item.preset === "string" ? item.preset : ""
+      const reason = typeof item.reason === "string" ? item.reason : ""
+      const preset = getCalculatorPresetById(calculator.value, presetId)
+
+      if (!preset || !reason) {
+        return null
+      }
+
+      return {
+        title: getPresetPageTitle(preset.id),
+        path: buildPresetPagePath(preset.id),
+        reason
+      }
+    })
+    .filter(Boolean)
+})
+const presetExtraFaqItems = computed(() => {
+  if (!Array.isArray(presetContent.value?.faq)) {
+    return []
+  }
+
+  return presetContent.value.faq
+    .map((item) => {
+      if (!item || typeof item !== "object") {
+        return null
+      }
+
+      const question = typeof item.question === "string" ? item.question : ""
+      const answer = typeof item.answer === "string" ? item.answer : ""
+
+      return question && answer ? { question, answer } : null
+    })
+    .filter(Boolean)
 })
 const calculatorPresetOptions = computed(() => [
   { label: t("calculator.preset.custom"), value: CUSTOM_PRESET_ID, disable: true },
@@ -1687,6 +1802,7 @@ const faqItems = computed(() => {
         }),
         answer: presetRecommendationText.value
       },
+      ...presetExtraFaqItems.value,
       {
         question: t("calculator.presetPage.faqAdjustQuestion"),
         answer: t("calculator.presetPage.faqAdjustAnswer")
