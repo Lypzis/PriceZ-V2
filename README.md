@@ -63,6 +63,21 @@ Build for production:
 pnpm build
 ```
 
+## CI/CD
+
+GitHub Actions CI runs on pushes and pull requests to `main`, plus manual dispatch. It installs dependencies with the pinned pnpm version, then runs lint, tests, and the production static build.
+
+Deployment remains handled by Netlify from `netlify.toml` using `pnpm build` and publishing `dist/static`.
+
+## AI-First Project Notes
+
+Codex-facing project instructions live in [AGENTS.md](./AGENTS.md). Repo-specific skills live under [.agents/skills](./.agents/skills):
+
+- `$pricez-quasar-frontend`: Quasar/Vue pages, components, forms, responsive UI, and calculator workflows.
+- `$pricez-pricing-engine`: pricing math, presets, fee assumptions, batch processing, share helpers, and formula tests.
+- `$pricez-seo-i18n`: localized routes, i18n copy, SEO metadata, sitemap, structured data, and static export route coverage.
+- `$pricez-netlify-static`: Netlify config, static export, SSR build settings, analytics, privacy, and deployment boundaries.
+
 ## Routes
 
 Primary localized routes:
