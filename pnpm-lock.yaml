@@ -18,8 +18,8 @@ importers:
         specifier: ^4.21.2
         version: 4.22.1
       quasar:
-        specifier: ^2.16.0
-        version: 2.18.6
+        specifier: ^2.20.0
+        version: 2.20.0
       vue:
         specifier: ^3.5.22
         version: 3.5.30
@@ -35,7 +35,7 @@ importers:
         version: 9.39.4
       '@quasar/app-vite':
         specifier: ^2.1.0
-        version: 2.4.1(@types/node@25.4.0)(eslint@9.39.4)(quasar@2.18.6)(rollup@4.59.0)(sass@1.98.0)(terser@5.46.0)(vue-router@5.0.3(@vue/compiler-sfc@3.5.30)(vue@3.5.30))(vue@3.5.30)(yaml@2.8.2)
+        version: 2.4.1(@types/node@25.4.0)(eslint@9.39.4)(quasar@2.20.0)(rollup@4.59.0)(sass@1.98.0)(terser@5.46.0)(vue-router@5.0.3(@vue/compiler-sfc@3.5.30)(vue@3.5.30))(vue@3.5.30)(yaml@2.8.2)
       '@vitejs/plugin-vue':
         specifier: ^6.0.4
         version: 6.0.4(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30)
@@ -2301,8 +2301,8 @@ packages:
   quansync@0.2.11:
     resolution: {integrity: sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA==}
 
-  quasar@2.18.6:
-    resolution: {integrity: sha512-ZlK+vJXOBPSFDCNQDBDNwSI+AHoqaFPxK8ve6mhsYLhMKWI5b8zsGY9VU1xYjngO2aBvU4fvGWXy4tTbzrBk8Q==}
+  quasar@2.20.0:
+    resolution: {integrity: sha512-TIiEF6DG62TlbjivLU8puwWk0XXryTHW2aJMQu5/d37c2ysOp+vWg/1WH77nNRaK5b2lHIb30Y0POgPlqOs4xw==}
     engines: {node: '>= 10.18.1', npm: '>= 6.13.4', yarn: '>= 1.21.1'}
 
   randombytes@2.1.0:
@@ -3466,11 +3466,11 @@ snapshots:
 
   '@pkgr/core@0.2.9': {}
 
-  '@quasar/app-vite@2.4.1(@types/node@25.4.0)(eslint@9.39.4)(quasar@2.18.6)(rollup@4.59.0)(sass@1.98.0)(terser@5.46.0)(vue-router@5.0.3(@vue/compiler-sfc@3.5.30)(vue@3.5.30))(vue@3.5.30)(yaml@2.8.2)':
+  '@quasar/app-vite@2.4.1(@types/node@25.4.0)(eslint@9.39.4)(quasar@2.20.0)(rollup@4.59.0)(sass@1.98.0)(terser@5.46.0)(vue-router@5.0.3(@vue/compiler-sfc@3.5.30)(vue@3.5.30))(vue@3.5.30)(yaml@2.8.2)':
     dependencies:
       '@quasar/render-ssr-error': 1.0.3
       '@quasar/ssl-certificate': 1.0.0
-      '@quasar/vite-plugin': 1.10.0(@vitejs/plugin-vue@6.0.4(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30))(quasar@2.18.6)(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30)
+      '@quasar/vite-plugin': 1.10.0(@vitejs/plugin-vue@6.0.4(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30))(quasar@2.20.0)(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30)
       '@types/chrome': 0.0.262
       '@types/compression': 1.8.1
       '@types/cordova': 11.0.3
@@ -3497,7 +3497,7 @@ snapshots:
       minimist: 1.2.8
       mlly: 1.8.1
       open: 10.2.0
-      quasar: 2.18.6
+      quasar: 2.20.0
       rollup-plugin-visualizer: 5.14.0(rollup@4.59.0)
       sass-embedded: 1.98.0
       semver: 7.7.4
@@ -3539,10 +3539,10 @@ snapshots:
       fs-extra: 11.3.4
       selfsigned: 2.4.1
 
-  '@quasar/vite-plugin@1.10.0(@vitejs/plugin-vue@6.0.4(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30))(quasar@2.18.6)(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30)':
+  '@quasar/vite-plugin@1.10.0(@vitejs/plugin-vue@6.0.4(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30))(quasar@2.20.0)(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30)':
     dependencies:
       '@vitejs/plugin-vue': 6.0.4(vite@7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2))(vue@3.5.30)
-      quasar: 2.18.6
+      quasar: 2.20.0
       vite: 7.3.1(@types/node@25.4.0)(sass-embedded@1.98.0)(sass@1.98.0)(terser@5.46.0)(yaml@2.8.2)
       vue: 3.5.30
 
@@ -5181,7 +5181,7 @@ snapshots:
 
   quansync@0.2.11: {}
 
-  quasar@2.18.6: {}
+  quasar@2.20.0: {}
 
   randombytes@2.1.0:
     dependencies:
